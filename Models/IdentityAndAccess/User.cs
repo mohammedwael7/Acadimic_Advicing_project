@@ -1,4 +1,4 @@
-﻿namespace AcademicAdvisingProject.Models.IdentityAndAccess
+namespace AcademicAdvisingProject.Models.IdentityAndAccess
 {
     public class User
     {
@@ -11,6 +11,7 @@
         public DateTime? EmailVerifiedAt { get; set; }
         public bool NotifyByEmail { get; set; }
         public bool MustChangePassword { get; set; }
+
         public short FailedLoginCount {  get; set; }
         public DateTime? LockedUntil { get; set; }
         public bool IsActive { get; set; }
