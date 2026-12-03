@@ -10,5 +10,9 @@
         public int ProgramId { get; set; } //FK→Programs
         public int AdmissionSemesterId { get; set; } //FK→Semesters
         public string Status { get; set; } //Default  'Active'
+
+        public DateOnly? GraduationDate { get; set; }
+        public DateTime CreatedAt { get; set; } //Default : SYSUTCDATETIME()
+        public DateTime? UpdatedAt { get; set; } 
     }
 }
