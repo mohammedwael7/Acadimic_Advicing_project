@@ -1,0 +1,72 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+المرحلة القرار والسبب السؤال
+.) CHECK تنتمي ألحدهما ( StudyPlans بعد التشعيب؛ Program للمستوى األول و Division
+1 الشعبة والبرنامج
+حتى التشعيب. ProgramId NULL إلزامي و Students.DivisionId
+الدفعات القديمة : StudyPlans (VersionNo، Effective From/To، Status) + StudentStudyPlans
+1 إصدارات المنهج
+.) Snapshot على نسختها والجديدة على األحدث؛ تغيير الساعات ال يمس الماضي (
+؛ االستعالم ) PrerequisiteCourseId التابع، CourseId بمعرف عالقة وتاريخ سريان ( CoursePrerequisites
+1 المتطلبات السابقة
+. Backend ومنع الدورات في الـ CHECK يأخذ الفعالة في فصل التسجيل؛ المنع الذاتي بـ
+؛ Semesters.Status=RegistrationOpen حدود) بدل + State نوع + مواعيد + ( RegistrationPeriods
+1 فتح/إغالق التسجيل
+ألن الحدود تختلف حسب النوع (عادي/متأخر/إضافة وحذف/صيفي).
+النشر، ولكل ≠ GPA تسجيل الدرجة ≠ حساب : Summaries و Enrollments منفصل عن GradePublications
+1 نشر النتائج
+نوع نتيجة نشر مستقل.
+) مقابل 22 القرار الرسمي لمادة ( AcademicWarnings الحالة الحالية بدورة حياة) مقابل ( AcademicRisks
+1 الرصد واإلشعار
+صف لكل قناة لتتبع التسليم واإلعادة. Notifications التسليم): ثالثة كيانات بدورات حياة مختلفة. ( Notifications
+اختياري ألن النظام ال مرشد له؛ ال ربط AdvisorId بنسخة مرتبطة؛ ) Advisor ويعدّلها المرشد ( ) System تُولَّد آليًا (
+1 خطة التحسين
+باللقاءات.
+كيف ( StudyPlanCourses.CategoryId/IsRequired جهة الطرح) مقابل ( Courses.CourseScope
+1 فئة المقرر وصنفه
+؛ المقرر قد يكون اختياريًا في خطة وإجباريًا في أخرى. ) 2 NF يُحتسب في الخطة:
+ينفّذ . IsPassing=0 بتقدير Completed ؛ الرسوب = Enrollments حاالت في Deprived و Withdrawn Withdrawal / Fail /
+1
+.) CourseWithdrawalRequests االنسحاب بعد قرار ( Deprived
+، Roles للمراجع القابلة للتهيئة ( Lookup لقيم قليلة ثابتة مرتبطة بالكود؛ CHECK Constraints
+1 ) Status الحاالت (
+.) RequirementCategories، GradeScales، AcademicStandings
+، Notifications، AuditLogs للسجالت سريعة النمو: Surrogate INT Identity (BIGINT
+فريدة: Alternate Keys و ،) AcademicRisks، RiskDetectionRuns، ValidationResults
+1 المفاتيح
+ال . AcademicStandings و GradeScales مفاتيح طبيعية لـ . StudentNumber، CourseCode، Email
+. GUID
+، Effective From/To: AdvisorAssignments، StudentStudyPlans، ProgramCoordinators
+1 الكتالوج: . AuditLogs المالحظات والتوصيات واإلنذارات والخطط و : CoursePrerequisites. Append - only التاريخ
+بدل الحذف. IsActive
+) Stored vs Calculated المخزَّن مقابل المحسوب ( 8.5
+تُخزَّن الدرجة النهائية 1 ؛ في المرحلة 2 ونسبة الغياب وبلوغ الحدود تخص جداول المرحلة U الصفوف المتعلقة بمجموع األعمال الفصلية وغياب
+وتُحمَّل كاملة. Enrollments (TotalScorePct، GradeLetter، GradePoints) المحسوبة في
+عند حدث رسمي (إغالق فصل، تأكيد تسجيل، Snapshots ال تُخزَّن القيم المشتقة الحية ألنها تتغير مع كل تقدير أو تغيير سياسة. االستثناء:
+إصدار إنذار، تسجيل مقرر، رصد تقدير).
+مالحظات القرار الصيغة / المنطق Attribute
+ال يُخزَّن؛ يُستخدم في الحساب والعرض Calculated ) 20 أو 30 للتسجيل (حتى Σ CourseworkGrades Coursework Total
+عند اكتمال ( Stored + Σ CourseworkGrades + PracticalScore
+Enrollments.TotalScorePct Total Score %
+المكونات) ) 19 مادة ( FinalWrittenScore
+في Snapshot ال يُخزَّن إال التي ليس لها Absent بحالة AttendanceRecords عدد Unexcused Absences
+Calculated
+AbsenceThresholdEvents Approved بعذر ExcuseId (U)
+Calculated + إن لم يُحدد U ÷ PlannedSessions × 100 (NULL
+% 25 غيابات = 5 ال يُفترض أن Absence %
+Snapshot المقام)
+واقعة مرة ( Stored
+AbsenceThresholdEvents Absence % ≥ 25 أو U ≥ 2/4/5 Threshold Reached
+واحدة)
+؛ Enrollments.GradeLetter/GradePoints Stored (Snapshot بالنسبة؛ النقطة داخل النطاق خطيًا GradeScales الرمز من
+Grade & Points
+% من النهائي النظري 30 % أو 60 راسب إن عند الرصد) (افتراض)
+؛ الرسوب المتكرر CountsInGpa=1 المحاوالت التي
+CGPA [REGULATION Art.20(2)] أساس Calculated Counted Attempts
+يُحتسب مرة واحدة والنجاح األخير (افتراض)
+÷ Σ( GradePoints × CreditHoursAtEnrollment)
+عند اإلغالق (عادي أو صيفي) Snapshot لمقررات الفصل، تقريب Σ CreditHoursAtEnrollment Semester GPA
+رقمين
+Calculated + نفس الصيغة على كل المحاوالت المحتسبة بقاعدة الرسوب مرة
+Students ال عمود في CGPA
+Snapshot واحدة
+Page 64 / 107

@@ -1,0 +1,46 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+ImprovementPlans (Historical) {S}
+ويجوز للمرشد/المنسق مراجعتها وتعديلها ،) SourceType = System خطة التحسين: يولّدها النظام تلقائيًا لكل طالب معرّض للخطر (
+فتُحفظ نسخة جديدة مرتبطة باألصل. ال يتوقف توليدها وال ظهورها للطالب على لقاء أو تدخل بشري. ) Advisor (
+نسخ) ( Advisor / Coordinator : 2 المرحلة | Plan Generator (System) قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+ImprovementPlanId int PK معرّف
+StudentId int FK→Students الطالب
+WarningId int NULL FK→AcademicWarnings اإلنذار المرتبط (اختياري)
+SourceType nvarchar(8) 'System' System / Advisor
+RiskId bigint NULL FK→AcademicRisks الخطر الذي ولّد الخطة
+BasedOnPlanId int NULL FK→ImprovementPlans الخطة األصلية عند التعديل (يحفظ االختالف)
+nvarchar(1000)
+Rationale مبرر التعديل األكاديمي
+NULL
+AdvisorId int NULL FK→Advisors للنظام) NULL المرشد الذي عدّل الخطة (
+Goals nvarchar(max) أهداف الخطة
+بعد مراجعة ( Active من النظام) / ( Proposed
+Status nvarchar(15) 'Proposed' Completed / Cancelled مرشد أو قبول) /
+Superseded /
+StartDate date بداية الخطة
+TargetDate date NULL التاريخ المستهدف للمراجعة
+ClosedAt datetime2 NULL وقت اإلغالق
+nvarchar(1000)
+OutcomeNote نتيجة الخطة
+NULL
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+ImprovementPlanItems (Supporting) {S}
+بنود الخطة: إعادة مقرر راسب، تقديم متطلب، مقرر صيفي مؤهَّل، تعديل العبء، لقاء اختياري… كل بند مستند إلى قاعدة وسبب.
+Advisor / Coordinator : 2 المرحلة | Plan Generator قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+PlanItemId int PK معرّف البند
+ImprovementPlanId int FK→ImprovementPlans الخطة
+RepeatCourse / PrioritizePrereq /
+ActionType nvarchar(20) SummerCourse / AdjustLoad /
+OptionalMeeting / Other
+CourseId int NULL FK→Courses المقرر المعني
+TargetSemesterId int NULL FK→Semesters الفصل المستهدف
+ReasonText nvarchar(300) سبب البند
+nvarchar(10)
+ChangeType Added / Removed / Changed في خطة المرشد:
+NULL
+AdvisingMeetings (Transaction) {A}
+شد/المنسق. لقاءات اإلرشاد. اختيارية دائمًا: ال يُشترط لقاء لمشاهدة الطالب إشعاره أو توصياته أو خطة تحسينه. يطلبها الطالب أو يقترحها المر
+Page 85 / 107

@@ -1,0 +1,68 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Screens & Features . الشاشات والمزايا ( 6
+أو لقطات، فلم تُختلق تصاميم؛ الجداول تحدد لكل شاشة ما يحتاجه Figma : لم يُرفق تصميم 1.3 كما في ] UI/UX PLACEHOLDER [
+. API وإخفاء األزرار حسب الدور ال يغني عن حماية الـ ، Backend كاملة، ورسائل التحقق تأتي من الـ RTL المصمم والمطور. الواجهة
+( Student Portal) [PHASE 1] شاشات بوابة الطالب 6.1
+API نقاط الـ ) Entities البيانات ( المحتوى واإلجراءات الشاشة
+، StudentSemesterSummaries والساعات المكتسبة (المنشورة)، المرشد، CGPA كروت:
+GET /students/{id}/dashboard* ، AcademicRisks، Notifications حالة التسجيل، األخطار النشطة، آخر اإلشعارات؛ تنبيه بريد Dashboard
+AdvisorAssignments غير صالح/غير متحقق
+Profile /
+الشعبة/البرنامج والمستوى والحالة؛ نتائج كل فصل دراسي
+، Students، Enrollments Transcript
+GET /students/{id}، /transcript كاملة: كل مقرر بتقديره ونقاطه وكل المحاوالت (الرسوب
+GradePublications (Semester
+واإلعادة) والمعدل الفصلي والتراكمي، للمنشور فقط
+Results)
+الخطة الرسمية وحالة كل مقرر
+،* GET /students/{id}/study - plan ، StudyPlans، StudyPlanCourses Study Plan &
+واإلجباري ) Passed/Registered/Remaining (
+courses / CoursePrerequisites Courses
+واالختياري والمتطلبات
+System - Recommended قسمان منفصالن:
+GET Academic Advis or و Courses Recommended
+CourseRecommendationSets/Items
+/students/{id}/recommendations مع النوع والسبب والمبرر Recommendations Courses
+؛ زر "أضف للتسجيل" ) Added/Removed والفروق (
+registration - requests / ، RegistrationRequests، Items اختيار المقررات من المؤهَّل والتوصيات، مؤشر الحمل
+، POST/PUT، validate، confirm ( ، ValidationResults في األسبوع Add/Drop )، تحقق فوري، تأكيد، 19 – 14 ( Registration
+) cancel RegistrationPeriods األول، حالة الفترة
+، CourseOfferings س.م.، 6 توصيات الصيف، المقررات المطروحة، حد Summer
+registration - requests نفس /
+RegistrationPeriods، Enrollments التسجيل والتأكيد Registration
+، withdrawal - requests (POST /
+CourseWithdrawalRequests ) وحالته 6 طلب االنسحاب (حتى األسبوع Withdrawal
+) GET
+، GraduationRequirements Graduation
+GET /students/{id}/progress النسبة وأشرطة الفئات والمتبقي والتدريب والبحثان
+Enrollments Progress
+، risks، /warnings / ، AcademicRisks
+، improvement - plans / ، AcademicWarnings األخطار وسببها، اإلنذار، خطة التحسين (نظام/مرشد)،
+Advising
+meetings، /notes، /advisor - / ، ImprovementPlans التوصيات، اللقاءات (اختيارية) وطلب لقاء
+recommendations AdvisingMeetings، AdvisingNotes
+Program
+PUT /students/me/program- ، StudentProgramChoices
+تسجيل رغبات التشعيب مرتبة وعرض األهلية Preferences
+choices* ProgramDivisions
+(Streaming)
+، notifications (GET، mark - read /
+Notifications Email قائمة داخل النظام بالتصنيف وحالة القراءة؛ تفضيل Notifications
+) preferences
+وتقديم العذر؛ المسارات 5 / 4 / 2 حضوري وغيابي وإنذارات ( Attendance & Excuses تُؤجَّالن بقرار المشروع: 1.3 شاشتان من ] PHASE 2 [
+؛ Midterm/Coursework األعمال الفصلية المنشورة ( Coursework Grades و ) absence - excuses و/ students/me/attendance /
+.) 13.3 ( 2 بياناتهما في جداول المرحلة .) students/{id}/cour sework المسار /
+مستقل لها)؛ وُسم لتمييزه عن المسارات المنصوص Resource لم يُذكر ( V1.3 من 7.1 * مسار مشتق من الشاشة وليس مذكورًا حرفيًا في جدول
+.) 13 (قسم 2 تؤجَّل بالكامل للمرحلة 1.3 في Admin شاشات المرشد والمنسق والـ .] DESIGN DECISION عليها [
+) Frontend Behavior سلوك الواجهة العام ( 6.2
+األساس السلوك المطلوب الجانب
+7 + 6 قسم 1.3 داخل النص. ( CourseCode، RuleCode) LTR ؛ األرقام والرموز i18n كامل عبر RTL االتجاه واللغة
+؛ ال تُكتب حدود أو أرقام رسمية في Backend (ProblemDetails + RuleCode) رسائل التحقق من الـ
+7.1 و 3 قسم 1.3 مصدر الرسائل
+الواجهة.
+6 قسم 1.3 .) Policies ملكية + ( API إخفاء األزرار حسب الدور تحسين تجربة فقط؛ الحماية في الـ الصالحية
+بحسب النشر ("قيد No - Data إعادة المحاولة)، و ( Error حالة إيجابية)، ( Loading، Empty لكل شاشة:
+[DESIGN DECISION] حاالت الشاشة
+النشر").
+Result Visibility النتائج غير المنشورة ال تصل الواجهة أص ًلا ؛ تُعرض كخانة "قيد النشر". الحجب
+Page 43 / 107

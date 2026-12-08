@@ -1,0 +1,7 @@
+Software Project Documentation
+نظام اإلرشاد األكاديمي
+Academic Advising Management System
+) Student Portal المرحلة األولى: بوابة الطالب ( — وثيقة التحليل والتصميم
+Phase 1: Complete Student Experience — Database, Backend, Frontend
+مع قسم التكامل المستقبلي للمرحلة الثانية — (المصدر الوحيد للحقيقة) 1.3 مشتقة من اإلصدار
+2026 نوفمبر

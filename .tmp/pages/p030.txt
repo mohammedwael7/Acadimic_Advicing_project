@@ -1,0 +1,33 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.6 View Transcript & Published Results (Complete Semester Results)
+Student Actor
+Supporting /
+—
+System
+ج الوحيدة عرض نتائج كل فصل دراسي كاملة: كل مقرر بتقديره ونقاطه (وبدرجاته النهائية) والمعدل الفصلي والتراكمي، للمنشور فقط. هذه هي النتائ
+Goal
+) Result Visibility قاعدة ، View Transcript / Dashboard 5.35 . (المصدر: 1 المعروضة للطالب في المرحلة
+. Enrollments للطالب تسجيالت في Preconditions
+. Transcript . يفتح الطالب 1
+. تُجمَّع المقررات حسب الفصل بكل محاوالتها (الرسوب القديم يبقى). 2
+والمعدل الفصلي ،) Final . لكل مقرر: الساعات، النهائي النظري والعملي (إن وُجد)، المجموع %، التقدير، النقاط، رقم المحاولة؛ حسب نشر النوع ( 3 Main Flow
+. CumulativeGpa والتراكمي حسب ، SemesterGpa حسب
+والمستوى. ) Standing . تُعرض الحالة األكاديمية ( 4
+• نتيجة غير منشورة: تظهر الخانة كـ "قيد النشر" بال قيمة.
+Alternative Flows
+. Withdrawal تظهر بوسمها (من/مح) وفق قاعدة : Withdrawn/Deprived •
+Validation &
+وليس في الواجهة). Backend أي رقم غير منشور (الحجب في الـ Frontend ال يُرسَل للـ
+Failures
+ال تغيير. Postconditions
+لنفسه. Student Permissions
+قراءة فقط. Database Effects
+Result Visibility، Failed Course & Repeats، Withdrawal، CGPA Calculation، Semester GPA Business Rules
+Enrollments، GradePublications، StudentSemesterSummaries، AcademicStandings، GradeScales، Semesters Entities
+GradePublications (SemesterId، ResultType، ProgramId بـ Enrollments استعالم يربط : GET /students/{id}/transcript
+قبل التسلسل. المعدالت من ) GradeLetter، TotalScorePct، GradePoints ويُفرغ الحقول غير المنشورة ( ) IsPublished = 1 أو الكل، Backend Logic
+المنشورة. StudentSemesterSummaries
+في GPA اب جدول لكل فصل بأعمدة الرمز واالسم والساعات والتقدير والنقاط وعدد المحاولة؛ شريط المعدالت؛ حالة "قيد النشر" بصريًا مميزة؛ ال حس
+Frontend Behavior
+] PHASE 1 الواجهة. [
+Page 30 / 107

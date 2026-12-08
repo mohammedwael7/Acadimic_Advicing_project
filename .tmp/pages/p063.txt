@@ -1,0 +1,69 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+بيانات العالقة الحل العالقة المنطقية
+IsActive عالقة ذاتية بتاريخ سريان و CoursePrerequisite Course ↔ Course
+البرامج المتاحة لكل شعبة ProgramDivision Division ↔ Program
+ترتيب الرغبة والنتيجة StudentProgramChoice تشعيب) ( Student ↔ Program
+EffectiveFrom/To، Reason، AssignedBy AdvisorAssignment Student ↔ Advisor
+يحفظ نسخة المنهج لكل طالب) ( EffectiveFrom/To StudentStudyPlan Student ↔ StudyPlan
+المسجِّل ، Present/Absent، ExcuseId AttendanceRecord Enrollment ↔ ClassSession
+Enrollment ↔
+Score، MaxScoreAtEntry، IsAbsentFromExam CourseworkGrade
+AssessmentComponent
+السعة والتفعيل CourseOffering طرح) ( Course ↔ Semester
+وأُسقطت من الجدول أعاله ألن االبن غير منفَّذ بعد: 2 بجداول المرحلة 1 عالقات تربط جداول المرحلة
+، ProgramCoordinators.ProgramId/UserId، AdvisorCourseAssignments.(AdvisorId، OfferingId
+، AssignedByUserId، RevokedByUserId)، AbsenceDecisions.(EnrollmentId، EventId، BasisExcuseId
+DecidedByUserId)، EnrollmentSuspensions.(StudentId، FromSemesterId، ToSemesterId، CreatedByU serId)
+، AssessmentComponents، CourseworkGrades، ClassSessions وكذلك جداول األعمال الفصلية والحضور والغياب الستة ( —
+→ Notifications.AbsenceEventId وعالقة ) AttendanceRecords، AbsenceExcus es، AbsenceThresholdEvents
+، 2 في المرحلة ALTER صادرة من الجداول الجديدة إلى جداول قائمة (ما عدا األخيرة التي يضيفها FK ؛ جميعها AbsenceThresholdEvents
+. 1 ) فال تغيّر المرحلة 13.3 انظر
+قرارات التصميم المهمة 8.4
+المرحلة القرار والسبب السؤال
+حالية أم Student – Course
+1 استعالم عليه. Transcript دائم، والـ Enrollment تاريخية: كل محاولة صف
+تاريخية؟
+يمنع التكرار في الفصل نفسه؛ اإلعادة صف جديد في فصل الحق (عادي Unique(Student, Course, Semester)
+1 تكرار المقرر واإلعادة؟
+.) 2 بند 20 يُثبَّت عند اإلنشاء ليوثّق عدد مرات األداء (مادة AttemptNo أو صيفي) وال يُحذف الرسوب.
+؛ وتسجيله CourseOfferings ؛ مقرراته من الكتالوج العام نفسه عبر Term=Summer بـ Semesters صف في
+1 الفصل الصيفي
+ال جداول صيفية مكررة. . Summer نفسها بحدود فترة RegistrationRequests/Enrollments عبر
+التوصية ال تنشئ : RegistrationRequests جداول مستقلة عن CourseRecommendationSets/Items
+1 توصية مقابل تسجيل
+مصدر االختيار فقط. RegistrationRequestItems.SourceRecItemId ًلا وال تتحول إليه، ويربط تسجي
+) ChangeType توصية المرشد نسخة جديدة تشير لألصل وتحفظ الفروق ( : SourceType + BasedOnSetId
+1 توصية النظام مقابل المرشد
+عند التحديث). Superseded والمبرر؛ واألصلية ال تُعدَّل (
+AdvisorCourseAssignments طالب ← مرشد: اإلرشاد) و ( AdvisorAssignments جدوالن مستقالن:
+1 (مرشد ← طرح مقرر: األعمال الفصلية والحضور). ال استنتاج أحدهما من اآلخر؛ فالمقرر المشترك بين أقسام ال يرتبط مسؤوليتا المرشد
+بقسم المرشد.
+فقط (الطالب والمقرر والفصل EnrollmentId يحمالن AttendanceRecords و CourseworkGrades
+ربط الدرجات والحضور بالطالب
+2 مع OfferingId تحمل أيضًا AttendanceRecords تُستخرج منه) فال يمكن أن تنتميا لطالب أو مقرر غير تسجيلهما.
+والمقرر
+ح نفسه. ين مركبين (جلسة، طرح) و(تسجيل، طرح) لضمان أن الجلسة والتسجيل من الطر FK
+بدل االكتفاء بفحص ) CourseOfferings إلى SemesterId و CourseId مركب مع FK ( OfferingId أُضيف
+1 والطرح Enrollments
+.) Exempted بوضع CHECK للمقاصة/المستورد التاريخي فقط ( NULL ؛ يبقى Backend
+مكوّن لكل صف) لتتغير الحدود باإلعداد؛ النهائي النظري والعملي ( CourseworkGrades األعمال الفصلية صفوف
+2 (النهائي) / 1
+وحيدان لكل تسجيل. ال يُخزَّن الغياب كنسبة في Coordinator ألنهما مُدخالن من Enrollments أعمدة الدرجات المستمرة مقابل النهائية
+(المستمر)
+. Enrollments
+ExcuseId يُربط بالغيابات عبر AbsenceExcuses ؛ العذر كيان مستقل AttendanceRecords الغياب حقيقة في
+2 الحضور والعذر
+.) Approved عذر + Absent (عذر واحد لغيابات كثيرة). الغياب بعذر مقبول ليس حالة جديدة بل مشتق (
+في Unique(EnrollmentId, ThresholdCode) + DedupKey بـ AbsenceThresholdEvents
+2 منع تكرار اإلشعار
+ال يحذف الواقعة. Cleared إلى Status ؛ التصحيح يغيّر Notifications
+إلى Enrollments.Status إلزامي: النظام ال يغيّر DecisionRef سجل مستقل بـ AbsenceDecisions
+2 قرار الغياب
+من تلقاء نفسه. Deprived/Withdrawn
+1 (Self) / 2 بعد تحقق آلي. التسجيل نيابة ً عن RegistrationRequest = Draft ← Confirmed / Cancelled أُلغي كشرط:
+اعتماد المرشد
+(Assisted) . RuleOverrides وسبب؛ واالستثناء من قاعدة سجل مستقل ActingUserId مع Mode=Assisted الطالب
+وكل فعل مفوَّض يُسجَّل بـ ، Backend للترتيب فقط، والصالحيات في الـ RoleLevel ال أدوار إضافية وال وراثة جداول:
+2 (بنية) / 1 الهرمية والتفويض
+. AuditLogs (ActionCategory + AffectedUserId + Reason)
+Page 63 / 107

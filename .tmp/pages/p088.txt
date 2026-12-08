@@ -1,0 +1,52 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Notifications (Core) {A}
+يُرسل للبريد المسجل) لكل حدث. تحفظ التصنيف وحالة ( Email يظهر في لوحة الطالب) وصف ( InApp إشعارات النظام لكل قناة: صف
+التسليم والمحاوالت والمفتاح المانع للتكرار؛ ال تتوقف على مراجعة بشرية.
+: كل األدوار (مستقبِلة ومُطلِقة) 2 المرحلة | Notification Service قراءة وتعليم مقروء | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+NotificationId bigint PK معرّف
+UserId int FK→Users المستلم
+، RISK_NEW نوع الحدث التفصيلي (مثل
+Type nvarchar(40)
+) RISK_ESCALATED، PLAN_PROPOSED
+Channel nvarchar(8) InApp / Email
+RISK / WARNING /
+IMPROVEMENT_PLAN /
+Category nvarchar(25) RECOMMENDATION / REGISTRATION /
+MEETING / RESULTS / ABSENCE /
+COURSE_ASSIGNMENT / SYSTEM
+بريد غير ( Pending / Sent / Failed / Skipped
+DeliveryStatus nvarchar(10) 'Pending'
+صالح أو مفقود أو معطَّل)
+nvarchar(256)
+ToEmail ) Snapshot عنوان البريد وقت اإلرسال (
+NULL
+AttemptCount tinyint 0 محاوالت اإلرسال (حد أقصى مُهيأ)
+LastAttemptAt datetime2 NULL
+SentAt datetime2 NULL
+nvarchar(300)
+FailureReason
+NULL
+nvarchar(120) , UserId مرشَّح ( Unique مفتاح منع التكرار؛
+DedupKey
+NULL ) Channel, DedupKey
+RiskId bigint NULL FK→AcademicRisks الخطر المرتبط
+) Category=ABSENCE واقعة الغياب المرتبطة (
+AbsenceEventId bigint NULL Reserved ؛ يُضاف FK : عمود محجوز بال 1 (المرحلة
+) 2 في المرحلة FK→AbsenceThresholdEvents
+Title nvarchar(200) العنوان
+Body nvarchar(1000) النص
+nvarchar(50)
+RelatedEntity اسم الكيان المرتبط
+NULL
+RelatedEntityId int NULL معرّفه
+IsRead bit 0 مقروء
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء
+ReadAt datetime2 NULL وقت القراءة
+AuditLogs (Historical) {D}
+. Append - only سجل التدقيق لكل عملية حساسة أو منفَّذة بالنيابة: المنفِّذ والمتأثر والتصنيف (عرض/نيابة/تغيير خطة/استثناء/إداري) والسبب.
+بحث) ( Admin : 2 | الكاتب: كل الخدمات | المرحلة — — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+AuditLogId bigint PK معرّف
+UserId int NULL FK→Users النظام) = NULL المنفِّذ (
+Page 88 / 107

@@ -1,0 +1,45 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+المطلوب تأكيده االفتراض / التفسير الحالي الموضوع
+تأكيد ال طلبات معلّقة بعد إلغاء االعتماد؛ التوصيات تبقى مرتبطة بكاتبها تغيير المرشد
+] DESIGN ASSUMPTION [ 1 افتراضات وأسئلة خاصة بالمرحلة
+المطلوب تأكيده االفتراض / التفسير الحالي الموضوع
+المصدر الفعلي (نظام الجامعة؟ ملفات؟) مستخدمون، منهج، فترات، طرح، تسجيالت ( Seed/Import تُحمَّل بالـ 1 في المرحلة
+مصدر بيانات غير الطالب
+وصيغة االستيراد نفسها ويُدقَّق 1.3 تاريخية، درجات، حضور، نشر، تعيين المرشدين)؛ يخضع لقيود
+Admin من يملك قرار النشر قبل بناء شاشات ؛ الحجب يُطبَّق في االستعالم كما هو GradePublications أعالم Loader يضع الـ 1 نشر النتائج في المرحلة
+هل تصل الدرجات النهائية محتسبة من ، PracticalScore، FinalWrittenScore تُحمَّل كاملة ونهائية (
+بقواعد Loader مصدرها أم يحتسبها الـ ويُنشر Enrollments في ) TotalScorePct، GradeLetter، GradePoints 1 درجات الفصول في المرحلة
+GradeScales ؛ ال أعمال فصلية وال غياب CumulativeGpa و SemesterGpa و Final
+التواتر المعتمد الرصد والتوصية تُشغَّالن بجدولة وبعد كل استيراد؛ تواتر الجدولة قابل للضبط تشغيل العمليات اآللية
+واحد غير مدمِّر في ALTER تأكيد قبول عمود
+) 13.3 ( 2 ويُضاف قيده في المرحلة 1 في المرحلة FK يبقى محجوزًا بال
+2 المرحلة Notifications.AbsenceEventId
+إشعار الطالب بحالة "بانتظار المراجعة" إلى
+معالجتها؛ ال مهلة تلقائية 2 إلى أن يفعّل دور المرحلة Pending تُحفظ طلبات الطالب المعلّقة (انسحاب، لقاء)
+ذلك الحين
+آليًا للطالب قبل Semester Close هل يُنفَّذ
+(ال إغالق فصل آلي) 1 المستوى والبرنامج والحالة تأتي من التحميل في المرحلة تنقّل الطالب بين الفصول
+2 المرحلة
+مخاطر ونقاط مراقبة
+عند تصحيح تقدير قديم: يتطلب إعادة حساب مدققة. Summaries اتساق
+. DB ال في الـ Backend تُفحص في الـ : TotalRequiredCredits مع MinCredits واتساق مجموع Prerequisites دورات
+وحد التذكير؛ ومراقبة طابور البريد. DedupKey حجم اإلشعارات وتكرارها: يعالجه
+دوريًا. AuditLogs (OnBehalf/Override) تجاوز الصالحيات المفوَّضة: يُراقب بتقارير
+تضخم األخطار: عتبات قابلة للضبط ومراجعة بعد أول فصل.
+مُعالَج بالفهارس المدرجة. : Notifications و Enrollments نمو
+. Nullable (Enrollments.SectionId) ًلا تعيد تعريف المحاولة جزئيًا لكنها تُضاف بعمود مستقب CourseSections إضافة
+وتقارير جودة بيانات قبل التشغيل. Loader : اعتماد العمليات اآللية على جودة البيانات المحمَّلة؛ يُعالَج بفحوص 1 خطر خاص بالمرحلة •
+. 2 بال معالج؛ يُعالَج بإظهار الحالة بوضوح ثم تفعيل المعالجة في المرحلة Pending : ظهور طلبات 1 خطر خاص بالمرحلة •
+] FUTURE التوسعات المستقبلية [
+نقطة التوسع الميزة
+؛ ال يمس الجداول الحالية Rules Engine جدول مستقل يقرأ من AI Assistant / AiRecommendations
+Course و Course Conflict ثم تفعيل CourseSections + Enrollments.SectionId (NULL) ، Course Sections، Instructors، Classrooms
+Availability Timetables، Waitlists
+CourseEquivalencies ؛ جدول CoursePrerequisites في GroupId (NULL) Prerequisite Groups / Course Equivalencies
+كما هو API ؛ الـ Notifications.Channel قنوات جديدة في SMS، Mobile Push
+Enrollments تُشتق منها أعمدة Assessments و AttendanceRecords Attendance / Early Warning / Analytics
+فوق األدوار األربعة RolePermissions و Permissions تفصيلية Permissions
+) 25 ) ونظام االستماع (مادة 26 التدريب والرحالت (مادة
+كيانات جديدة؛ ال تأثير على التصميم الحالي
+والدراسات العليا
+Page 94 / 107

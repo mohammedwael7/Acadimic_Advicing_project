@@ -1,0 +1,41 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+GraduationDate date NULL تاريخ التخرج الفعلي إن حدث
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+StudentProgramChoices (Transaction) {S}
+): الرغبة، ثم المعدل التراكمي، ثم القدرة االستيعابية للقسم. يُحفظ الترتيب والنتيجة. 4 – 3 بند 11 رغبات الطالب مرتبة عند التشعيب (مادة
+نتيجة التشعيب) ( Coordinator : 2 إنشاء/تعديل الرغبات | الكاتب: الطالب | المرحلة — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+ChoiceId int PK معرّف الرغبة
+StudentId int FK→Students الطالب
+ProgramId int FK→Programs لشعبته) ProgramDivisions البرنامج المرغوب (ضمن
+, Unique(StudentId = األعلى)؛ 1 ترتيب الرغبة (
+PreferenceOrder tinyint
+) PreferenceOrder
+RoundSemesterId int FK→Semesters فصل التشعيب (بعد الفصل الصيفي)
+Outcome nvarchar(12) 'Pending' Pending / Assigned / NotAssigned
+DecidedAt datetime2 NULL وقت القرار
+Advisors (Core) {S}
+) إرشاد طالبه عبر 1 ملف المرشد األكاديمي (عضو هيئة تدريس) المسؤول عن مجموعة طالب. للمرشد مسؤوليتان مستقلتان: (
+. AdvisorCourseAssignments إدارة األعمال الفصلية والحضور لمقررات أُسندت إليه عبر AdvisorAssignments، (2)
+Admin : 2 المرحلة | Seed قراءة (عرض مرشده) | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+AdvisorId int PK معرّف المرشد
+UserId int FK→Users UQ ) 1:1 حساب دخول المرشد (
+DepartmentId int FK→Departments القسم
+nvarchar(50)
+AcademicTitle اللقب العلمي
+NULL
+IsActive bit 1 يقبل طالبًا جددًا
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+AdvisorAssignments (Historical) {S}
+) مع االحتفاظ بالتاريخ. مرشد حالي واحد لكل طالب بفهرس فريد 12 تعيين المرشد األكاديمي للطالب (اإلرشاد: مسؤولية قسمية قائمة، مادة
+. AdvisorCourseAssignments مُرشَّح. **ال عالقة له بإدارة المقررات**: صالحية األعمال الفصلية والحضور تأتي حصرًا من
+Coordinator / Admin : 2 المرحلة | Seed قراءة (مرشده الحالي) | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+AssignmentId int PK معرّف التعيين
+StudentId int FK→Students الطالب
+AdvisorId int FK→Advisors المرشد
+Page 77 / 107

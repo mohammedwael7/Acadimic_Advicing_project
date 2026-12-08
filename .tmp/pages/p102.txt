@@ -1,0 +1,49 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+≤ CHECK 0 ≤ Score الدرجة؛
+Score decimal(5,2)
+MaxScoreAtEntry
+للحد األقصى وقت اإلدخال Snapshot
+MaxScoreAtEntry decimal(5,2)
+) HasPractical (حسب
+غاب عن االختبار: تُرصد صفر مع تسجيل
+IsAbsentFromExam bit 0
+) 4 بند 19 الغياب (مادة
+RecordedByUserId int FK→Users نيابةً) Coordinator/Admin المرشد (أو
+RecordedAt datetime2 SYSUTCDATETIME()
+UpdatedByUserId int NULL FK→Users آخر معدِّل
+datetime2
+UpdatedAt
+NULL
+Table Columns Type Why / Query
+CourseworkGrades EnrollmentId, ComponentCode Unique درجة واحدة لكل مكوّن
+جلسات المقرر المنعقدة ← أساس حساب الحضور — ClassSessions (Transaction)
+شد جلسة (محاضرة/عملي) في مقرر مطروح؛ هي وحدة الحضور. ال تُكرَّر لكل طالب. بنية الجداول الزمنية خارج النطاق فتُنشأ الجلسة من المر
+عند التسجيل. Coordinator المُسند أو الـ
+Column Type Key Default Purpose
+SessionId int PK معرّف الجلسة
+OfferingId int FK→CourseOfferings المقرر في الفصل
+SessionType nvarchar(10) 'Lecture' Lecture / Practical
+, Unique(OfferingId رقم الجلسة؛
+SessionNo smallint
+) SessionType, SessionNo
+SessionDate date تاريخ الجلسة
+الملغاة ال تُحسب في المقام وال ( Held / Cancelled
+Status nvarchar(10) 'Held'
+الغياب)
+CreatedByUserId int FK→Users
+CreatedAt datetime2 SYSUTCDATETIME()
+Table Columns Type Why / Query
+OfferingId, SessionType,
+ClassSessions Unique جلسات المقرر وترقيمها
+SessionNo
+حضور/غياب الطالب في كل جلسة ← أساس الغياب بال عذر — AttendanceRecords (Transaction)
+يغيّر حالة حضور طالب في جلسة: صف لكل (جلسة، تسجيل). الغياب هنا حقيقة تُسجَّل مرة واحدة؛ أما العد ّ والنسبة فمحسوبان. العذر المقبول ال
+. ExcuseId الحالة بل يُربط عبر
+Column Type Key Default Purpose
+AttendanceId bigint PK معرّف السجل
+SessionId int FK→ClassSessions الجلسة
+, Unique(SessionId تسجيل الطالب؛
+EnrollmentId int FK→Enrollments
+) EnrollmentId
+Page 102 / 107

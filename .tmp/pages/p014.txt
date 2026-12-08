@@ -1,0 +1,86 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+المرحلة األساس الوصف القاعدة
+؛ مكوّن غير منطبق ) PracticalHours>0 ≤ الدرجة ≤ الحد األقصى للمكوّن (بحسب 0
+[REGULATION
+2 ؛ الغياب عن االختبار = صفر MaxScoreAtEntry (دوري لمقرر عملي) مرفوض؛ يُحفظ Limits & Validation
+Art.19(4)]
+. IsAbsentFromExam مع
++ TotalScorePct = Σ CourseworkGrades اإلدخال المستمر ال يحسب التقدير:
+(التقدير النهائي 1 [REGULATION تُحسب فقط عند اكتمال كل المكونات PracticalScore + FinalWrittenScore Relation to Final
+2 المحمَّل) / Art.19 – 20] % من المجموع أو 60 الراسب: . GradeScales (5.10) المنطبقة، ثم يُشتق التقدير من Grade
+% من النهائي النظري. 30 <
+DESIGN [
+االمتحانات ( Coordinator النهائي النظري والنهائي العملي ال يدخلهما المرشد؛ يدخلهما Final & Practical
+2 ] ASSUMPTION
+.)) 3 ( 19 العملية والشفهية بلجنة من القائمين بالتدريس، مادة Not Advisor
+(يحتاج تأكيدًا)
+[DESIGN يدخله المرشد المُسند؛ هل يدخله CourseworkGrades اختبار منتصف الفصل مكوّن في Midterm
+2
+ASSUMPTION] .) 12 ؟ غير محدد (قسم Coordinator المرشد أم Ownership
+؛ كل إدخال Semesters.ResultsLocked=0 و InProgress التعديل مسموح والفصل
+[DESIGN Locking &
+2 بإعادة Coordinator/Admin ؛ بعد اإلغالق التصحيح لـ ) Coursework أو تعديل يُدقَّق (
+DECISION] Corrections
+حساب مدققة.
+؛ المرشد يرى ما Coursework وباقي األعمال بنوع ، Midterm يُنشر بنوع Midterm
+1 [REVISION REQ] Visibility
+أدخله فورًا.
+الحضور والغياب
+المرحلة األساس الوصف القاعدة
+في مقرر مطروح؛ لكل (جلسة، تسجيل) صف ) ClassSessions يُسجَّل الحضور لجلسة (
+Session-Based
+2 [REVISION REQ] الجلسة الملغاة ال تُحتسب. . Absent أو Present بحالة AttendanceRecords
+Attendance
+الحضور مستقل تمامًا عن الدرجات.
+, Unique(SessionId مركب)؛ FK جلسة وتسجيل من نفس الطرح دائمًا (
+[DESIGN
+2 ؛ ال جلسة بتاريخ Registered ؛ ال تسجيل حضور لمن ليس تسجيله ) EnrollmentId Integrity
+DECISION]
+مستقبلي.
+[REGULATION
+Art.17(2)] + Pending العذر المعلّق . Approved التي ليس لها عذر Absent عدد سجالت = U Unexcused
+2
+[DESIGN يُحتسب غيابًا بال عذر حتى االعتماد. Absences (U)
+DECISION]
+[REGULATION %: المقام 25 ال يُفترض أن خمسة غيابات = . U ÷ PlannedSessions × 100 النسبة =
+Art.17(2)] + غير محدد تُحسب العدّادات المطلقة فقط PlannedSessions يختلف بين المقررات. إن كان Absence
+2
+[DESIGN ويظهر تنبيه للمنسق. المقام الصحيح ، PCT_25 ) وال تُحتسب النسبة وال يُنشأ 5 / 4 / 2 ( Percentage
+ASSUMPTION] .) 12 املة ً العملي) لم تحدده الالئحة (قسم (جلسات أم ساعات مقرر، ش
+[REVISION REQ] + إشعار يطلب تقديم عذر : U = 5 إشعار ثانٍ؛ : U = 4 إشعار أول؛ : U = 2 عند بلوغ
+2 [REGULATION معامالت في 5 / 4 / 2 يستدعي القرار). األعداد ( PCT_25 :% 25 ؛ نسبة ≥ ) ABS_5 ( Thresholds
+Art.17] . AcademicRules
+وإشعار AbsenceThresholdEvents (Unique) لكل (تسجيل، حد) صف واحد في
+[DESIGN Notification Once
+2 إعادة الحساب أو إعادة .)> DedupKey = ABS:<EnrollmentId>:<Code واحد (
+DECISION] Only
+بلوغ الحد بعد تصحيح ال تكرر اإلشعار.
+دون ( Cleared إن نزل تحت الحد → : Transaction في U تصحيح غياب يعيد حساب
+[DESIGN
+2 (إعادة الحساب) / 1 دون إشعار جديد. اإلشعار األول يبقى صحيحًا Active إشعار تلقائي)؛ وإن ارتفع ثانية ً → Corrections
+DECISION]
+تاريخيًا.
+[REGULATION يربط به غياباته؛ المراجعة ) Pending يصبح للطالب تقديم عذر ( ABS_5 عند
+2 (التقديم) / 1 Art.17(3 – 4)] + يسجل قرار Coordinator من الجهة المخوّلة: االفتراض ) Approved/Rejected (
+Excuse Flow
+(المراجعة) [DESIGN ؛ رفض العذر يتطلب سببًا. الموعد النهائي للعذر غير محدد DecisionRef اللجنة/المجلس بـ
+ASSUMPTION] اختياري). ExcuseDueDate (
+ال حرمان وال انسحاب آلي. بعد مراجعة . Coordinator تُنشأ حالة في قائمة PCT_25 عند
+← Deprived قرار الجهة المختصة: Coordinator/Admin األعذار المعلّقة يسجّل
+[REGULATION Academic
+2 من (ال يُحتسب) أو ← Withdrawn مح (راسب في المعدل) أو = GradeLetter
+Art.17(3 – 4)] Consequence
+في Enrollments إلزامي، ويطبَّق على DecisionRef مع ، NoAction
+. Transaction
+غيابات يطلب العذر فقط؛ ال يقصي الطالب من المقرر وال يرسّبه. العالقة الدقيقة بين حد 5 بلوغ Five Absences ≠
+1 [REVISION REQ]
+.) 12 % لم تُحسم (قسم 25 الخمسة وحد Exclusion
+[DESIGN ليظهر HIGH_ABSENCE من نوع AcademicRisk فأعلى يُنشأ/يُحدَّث ABS_4 عند
+2 Risk Link
+DECISION] في لوحات المرشد والمنسق، دون إشعار ثان ٍ للطالب (اإلشعار بالغياب كافٍ).
+قناتان ، Category=ABSENCE القائم ( Notifications كل إشعار غياب صف في
+Notifications
+2 [REVISION REQ] لبريد غير صالح)؛ ال آلية Skipped إعادة محاولة، ، Email، DedupKey و InApp
+Integration
+إشعار مستقلة.
+Page 14 / 107

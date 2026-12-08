@@ -1,0 +1,54 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+2 الكاتب في المرحلة 1 الكاتب في المرحلة وصول الطالب النوع الجدول
+Admin Seed / Import قراءة Supporting CoursePrerequisites
+Admin Seed / Import قراءة Core StudyPlans
+Admin Seed / Import قراءة Supporting StudyPlanCourses
+Admin Seed / Import قراءة Supporting PlanElectiveGroups
+Admin Seed / Import قراءة Core GraduationRequirements
+Admin / Coordinator
+Seed / Import قراءة ملفه Core Students
+(تشعيب)
+نتيجة التشعيب) ( Coordinator الطالب إنشاء/تعديل الرغبات Transaction StudentProgramChoices
+Admin Seed قراءة (عرض مرشده) Core Advisors
+Coordinator / Admin Seed قراءة (مرشده الحالي) Historical AdvisorAssignments
+Coordinator / Admin Seed قراءة Historical StudentStudyPlans
+Admin Seed / Import قراءة Reference GradeScales
+Admin Seed / Import قراءة Reference AcademicStandings
+Admin Seed / Import قراءة Core AcademicRules
+من األدوار Assisted + الطالب وتأكيد وإلغاء Draft إنشاء/تعديل Transaction RegistrationRequests
+— الطالب إنشاء/تعديل Transaction RegistrationRequestItems
+— Rules Engine قراءة (نتائج التحقق) Historical RegistrationValidationResults
+النظام + Data تسجيل الطالب + قراءة (المنشور) + إنشاء بالتسجيل
+Core Enrollments
+Coordinator/Admin للدرجات Loader Add/Drop و
+Coordinator / Admin فارغ (يقرؤها المحرك) — Historical RuleOverrides
+Advisor / Coordinator
+الطالب إنشاء وقراءة Transaction CourseWithdrawalRequests
+(رأي وقرار)
+Semester Close
+Data Loader قراءة (المنشور) Historical StudentSemesterSummaries
+(Coordinator)
+Advisor / Coordinator /
+Data Loader قراءة Historical AcademicWarnings
+Semester Close
+تشغيل يدوي) ( Coordinator Risk Monitor — Historical RiskDetectionRuns
+Risk Monitor Risk Monitor قراءة Historical AcademicRisks
+Advisor / Coordinator Plan Generator
+قراءة Historical ImprovementPlans
+(نسخ) (System)
+Advisor / Coordinator Plan Generator قراءة Supporting ImprovementPlanItems
+جدولة) ( Advisor الطالب طلب لقاء وقراءة Transaction AdvisingMeetings
+Advisor فارغ قراءة المشارَك فقط Historical AdvisingNotes
+Advisor فارغ AcknowledgedAt قراءة + Historical AdvisorRecommendations
+Recommendation
+تأليف) ( Advisor قراءة Transaction CourseRecommendationSets
+Engine
+Recommendation
+Advisor قراءة Transaction CourseRecommendationItems
+Engine
+كل األدوار (مستقبِلة ومُطلِقة) Notification Service قراءة وتعليم مقروء Core Notifications
+بحث) ( Admin كل الخدمات — Historical AuditLogs
+ال يغيّر قواعد .] DESIGN ASSUMPTION [ 1 هو مصدر البيانات التي ينتجها غير الطالب في المرحلة " Seed / Import / Data Loader "
+تحل الشاشات محل أوامر التحميل دون 2 وللتدقيق، وفي المرحلة ) CHECK، FK، Unique : المحمَّل يخضع للقيود نفسها ( 1.3 الكتابة المذكورة في
+لجداول. تغيير ا
+Page 49 / 107

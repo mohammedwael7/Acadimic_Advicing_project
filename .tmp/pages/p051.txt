@@ -1,0 +1,3 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+ERD 1 — Identity & Access: Users، Roles، UserRoles، Students، Advisors، AdvisorAssignments
+Page 51 / 107

@@ -1,0 +1,29 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Table Columns Type Why / Query
+CourseRecommendationItems SetId, Priority NC ترتيب البنود
+CourseRecommendationItems CourseId NC FK index
+StudentId, SemesterId,
+RuleOverrides NC االستثناءات الفعالة وقت التحقق
+Status
+CourseWithdrawalRequests EnrollmentId NC FK index
+CourseWithdrawalRequests Status NC طابور لجنة شئون التعليم
+RiskDetectionRuns SemesterId, StartedAt NC آخر تشغيل لكل فصل
+StudentId, RiskType, Filtered Unique
+AcademicRisks خطر مفتوح واحد لكل مفتاح
+ScopeKey (Status<>'Resolved')
+AcademicRisks SemesterId, Status, Severity NC لوحات المرشد والمنسق
+AcademicRisks StudentId, Status NC أخطار الطالب
+ImprovementPlanItems ImprovementPlanId NC FK index
+UserId, Channel, IsRead,
+Notifications NC InApp عدّاد غير المقروء وقائمة
+CreatedAt
+Channel, DeliveryStatus,
+Notifications NC طابور إعادة محاولة البريد
+LastAttemptAt
+Filtered Unique
+Notifications UserId, Channel, DedupKey (DedupKey IS NOT منع اإلشعار المكرر
+NULL)
+AuditLogs AffectedUserId, OccurredAt NC ما نُفِّذ بالنيابة على مستخدم
+AuditLogs ActionCategory, OccurredAt NC OnBehalf و Publish و Override مراجعة
+.) 13.3 (قسم 2 المرحلة Migration )؛ تُضاف فهارسها مع 8.1 حُذفت من جدول الفهارس صفوف الجداول العشرة المؤجَّلة (انظر
+Page 68 / 107

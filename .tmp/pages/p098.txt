@@ -1,0 +1,8 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+: جداول األدوار والقرارات (بنفسجي منقط). 2 الشكل
+Business Meaning Cardinality جديد) ( Child.FK قائم) ( Parent
+البرنامج 1:N · required ProgramCoordinators.ProgramId Programs
+المستخدم المنسق (دوره
+1:N · required ProgramCoordinators.UserId Users
+) ProgramCoordinator
+Page 98 / 107

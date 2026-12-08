@@ -1,0 +1,49 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+من) / ( Withdrawn مح) / ( Deprived
+Outcome nvarchar(10)
+NoAction
+BasisExcuseId int NULL FK→AbsenceExcuses العذر المعتمد/المرفوض الذي بُني عليه
+رقم قرار لجنة شئون التعليم والطالب/مجلس
+DecisionRef nvarchar(100)
+الكلية (إلزامي)
+DecidedByUserId int FK→Users من سجّل القرار
+DecidedAt datetime2 SYSUTCDATETIME()
+واحد Final ؛ قرار Final / Revoked
+Status nvarchar(8) 'Final'
+لكل تسجيل
+nvarchar(500)
+Note
+NULL
+Table Columns Type Why / Query
+Filtered Unique
+AbsenceDecisions EnrollmentId قرار نهائي واحد لكل تسجيل
+(Status='Final')
+Students وقف قيد طالب لفصل/فصول بقرار المجلس ← يرجع إلى — EnrollmentSuspensions (Historical)
+Semesters و
+): فصل واحد لكل طلب وبحد أقصى أربعة فصول، بموافقة مجلس الكلية، وتُحسب مدة االنقطاع من 6 بند 13 ومادة 7 – 6 بند 10 وقف القيد (مادة
+مدد الوقف.
+Column Type Key Default Purpose
+SuspensionId int PK معرّف الوقف
+StudentId int FK→Students الطالب
+FromSemesterId int FK→Semesters أول فصل موقوف
+ToSemesterId int NULL FK→Semesters ممتد) = NULL آخر فصل موقوف (
+Reason nvarchar(300) السبب القهري
+DecisionRef nvarchar(100) رقم قرار مجلس الكلية
+CreatedByUserId int FK→Users من سجّل القرار
+CreatedAt datetime2 SYSUTCDATETIME()
+Table Columns Type Why / Query
+EnrollmentSuspensions StudentId, ToSemesterId NC فصول) 4 مدد الوقف المتاحة (حد
+درجات األعمال الفصلية لكل تسجيل ← مصدر عرض الطالب لألعمال — CourseworkGrades (Transaction)
+الفصلية
+يُدخلها المرشد المُسند إليه المقرر. صف لكل (تسجيل، مكوّن). تفصل عن ) Enrollment درجة مكوّن من األعمال الفصلية لتسجيل واحد (
+الحضور والنهائيين.
+Column Type Key Default Purpose
+CourseworkGradeId bigint PK معرّف الدرجة
+تسجيل الطالب في المقرر: يحدد الطالب
+EnrollmentId int FK→Enrollments
+والمقرر والفصل معًا
+, Unique(EnrollmentId المكوّن؛
+ComponentCode nvarchar(15) FK→AssessmentComponents
+) ComponentCode
+Page 101 / 107

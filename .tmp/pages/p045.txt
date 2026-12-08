@@ -1,0 +1,44 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+طبقات النظام 7.0
+المرحلة المسؤولية مكانه المكوّن
+حسب الدور؛ فحص الملكية Policies لمستخدمين مسجَّلين فقط؛ JWT
+1 تقبل نطاقات Scope Resolver والنطاق (الطالب لنفسه)؛ بنية API + Application Authentication / Authorization
+المرشد/المنسق الحقًا.
+Academic Rules Engine
+والواجهة، تقرأ معامالتها من DB مستقلة عن الـ Rules
+1 Domain (Prerequisites, Credit Load,
+وتخدم التوصية والتحقق معًا. AcademicRules
+Levels, Summer)
+1 (Self) / 2 بمعاملة واحدة؛ يقبل المنفِّذ Draft ← validate ← confirm
+Application Registration Service
+(Assisted) والمتأثر منفصلين. ) ActingUserId (
+؛ تأليف المرشد CourseRecommendationSets (System) يولّد
+1 / 2 Application + Domain Recommendation Service
+يستخدم الجداول نفسها. ] PHASE 2 [
+% مرة واحدة ويغذي 25 / 5 / 4 / 2 يحسب الغياب بال عذر والنسبة ويطلق وقائع Application +
+2 Absence Evaluator
+. HIGH_ABSENCE Background Job
+Background Job + Risk Monitor & Improvement
+1 وخطط وإشعارات. Idempotent رصد آلي
+Domain Plan Generator
+والخطة وتعيد GradeScales و Enrollments خدمات صرفة تأخذ
+1 Domain Services CGPA / Graduation Tracking
+؛ سهلة االختبار. 20 النتائج وفق مادة
+& Course Assessment
+2 يفرض إسناد المقرر قبل أي إدخال ويتحقق من حدود المكوّنات. Application + Domain
+كتابة) ( Attendance Service
+Application
+2 . Transactionally وإصدار اإلنذارات والرصد Summaries حساب Semester Close
+(Command/Job)
+SMS إعادة محاولة)؛ ، DedupKey صف لكل قناة، ( Email و InApp Application +
+1 Notifications
+.] FUTURE [ Infrastructure
+Read بـ Dashboards ؛ Unit of Work و EF Core
+1 Infrastructure Data Access
+. Models/Views
+تحميل/استيراد البيانات التي ينتجها غير الطالب (مستخدمون، منهج، فترات،
+(يُستبدل تدريجيًا 1 Infrastructure
+DESIGN طرح، درجات، حضور، نشر) بتحقق صارم ومدقَّق [ Phase 1 Data Loader
+) 2 بشاشات (Commands)
+.] ASSUMPTION
+Page 45 / 107

@@ -1,0 +1,31 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.4 View Study Plan
+Student Actor
+Supporting /
+Recommendation Engine
+System
+، الجزء الخاص بالطالب) 5.3 عرض ما تبقى من الخطة الرسمية للطالب والخطة المقترحة للفصول القادمة. (المصدر: Goal
+.) StudentStudyPlans.IsCurrent للطالب خطة دراسية حالية ( Preconditions
+ومعها مقررات الفصل المقترحة. ، Passed، Registered، Remaining . يعرض النظام مقررات الخطة بحالتها: 1
+. يعيد المحرك حساب التوصيات بعد كل درجة أو إغالق فصل. 2 Main Flow
+.) 5.8 . يطّلع الطالب على التوصيات ويطلب من مرشده مراجعة الخطة عند الحاجة (لقاء اختياري 3
+• مقرر خارج الخطة: ال يُوصى به.
+Alternative Flows
+ال تتغير بتغيير التوصيات. ) StudyPlans • الخطة الرسمية (
+Validation &
+ًلا وال تتجاوز فحصه. التوصية ليست تسجي
+Failures
+الخطة الرسمية كما هي. Postconditions
+لنفسه. Student Permissions
+قراءة فقط. Database Effects
+Course in Study Plan، No Repeat of Passed Course، System Recommendation، Versions Business Rules
+، StudentStudyPlans، StudyPlans، StudyPlanCourses، PlanElectiveGroups، Enrollments
+Entities
+CourseRecommendationSets
+أعلى محاولة ناجحة) مع ( Enrollments ثم حالة كل مقرر من ) VersionNo ربط الخطة الحالية بنسختها ( : GET /students/{id}/study - plan
+Backend Logic
+مجموعات االختياري.
+جدول/شبكة حسب المستوى والفصل بألوان الحالة؛ مجموعات االختياري تعرض عدد المطلوب والمنجز؛ شارة "مقترح" لمقررات الفصل القادم.
+Frontend Behavior
+] PHASE 1 [
+Page 28 / 107

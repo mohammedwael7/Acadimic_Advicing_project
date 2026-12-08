@@ -1,0 +1,6 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Monitoring, Warning & Improvement الرصد واإلنذار وخطة التحسين ( 4.3
+AcademicRisk تقييم القواعد ← ← Trigger ← RiskDetectionRuns (Idempotent) الرصد آلي بالكامل وال يعتمد على بشر:
+تظهر للطالب فورًا. System (Proposed) خطة تحسين ← ) DedupKey عند الجديد/المصعَّد فقط ( Email و InApp ← إشعاران
+اللقاء اختياري دائمًا. .] PHASE 2 رتبطة باألصل) [ م SourceType=Advisor مراجعة المرشد (نسخة
+Page 18 / 107

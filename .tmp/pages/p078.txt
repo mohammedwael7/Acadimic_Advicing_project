@@ -1,0 +1,42 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+EffectiveFrom date بداية اإلرشاد
+EffectiveTo date NULL حالي) = NULL نهاية اإلرشاد (
+AssignedByUserId int FK→Users من أجرى التوزيع
+nvarchar(300)
+Reason سبب التغيير
+NULL
+StudentStudyPlans (Historical) {S}
+ربط الطالب بنسخة الخطة (الالئحة) التي يخضع لها، مع إمكانية التحويل بين الخطط.
+Coordinator / Admin : 2 المرحلة | Seed قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+StudentStudyPlanId int PK معرّف الربط
+StudentId int FK→Students الطالب
+StudyPlanId int FK→StudyPlans الخطة
+EffectiveFrom date بداية السريان
+EffectiveTo date NULL حالية) = NULL نهاية السريان (
+GradeScales (Reference) {A}
+نقطة. المنصوص عليه في الالئحة مُدخَل كما 0 : كل تقدير له نطاق نسبة مئوية ونطاق نقاط، ورموز ر/غ/من/مح = 20 سلم التقديرات وفق مادة
+.) 12 هو؛ وطريقة تحديد النقطة داخل النطاق غير منصوصة فهي افتراض موثّق (قسم
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+GradeLetter nvarchar(3) PK الرمز: أ، ب، ج، د، ر، غ، من، مح
+NameAr nvarchar(20) ممتاز / جيد جدًا / جيد / مقبول / راسب / راسب / منسحب / محروم
+decimal(5,2)
+MinPct ) 60 ، 65 ، 75 ، 85 أدنى نسبة (
+NULL
+decimal(5,2)
+MaxPct ) 64 ، 74 ، 84 ، 100 أعلى نسبة (
+NULL
+MinPoints decimal(3,2) ) 0 ، 1.0 ، 1.5 ، 2.5 ، 3.5 أدنى نقاط (
+MaxPoints decimal(3,2) ) 0 ، 1.4 ، 2.4 ، 3.4 ، 5.0 أعلى نقاط (
+IsPassing bit 0 ؛ ر، غ، من، مح = 1 د = – أ
+CountsInGpa bit 1 ) 17 (مادة 1 ؛ مح (محروم) = 0 من (منسحب) =
+AcademicStandings (Reference) {A}
+إنذار ثان ٍ = مراقب ( PROBATION إنذار أول)، ( WARNING_1 ،) 1.0 معدل ≥ ( GOOD : 22 و 14 الحاالت األكاديمية وفق مادة
+عند اإلغالق. Snapshot الحالة تُشتق من المعدل وعدد اإلنذارات المتتالية وتُحفظ . DISMISSAL ساعة فقط)، 14 أكاديميًا:
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+StandingCode nvarchar(20) PK Good | Warning | Probation
+NameAr nvarchar(60) االسم بالعربية
+Page 78 / 107

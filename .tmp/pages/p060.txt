@@ -1,0 +1,51 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Relationships العالقات ( 8.3
+من األب إلى االبن؛ Cardinality (األب واالبن كالهما منفَّذ). 1 ومقصور على عالقات جداول المرحلة 1.3 مولّد من المفاتيح الخارجية في
+. NOT NULL إن كان العمود Required
+Business Meaning Cardinality Child.FK Parent
+المستخدم 1:N · required UserRoles.UserId Users
+الدور الممنوح 1:N · required UserRoles.RoleId Roles
+القسم الذي يتبعه البرنامج 1:N · required Programs.DepartmentId Departments
+الشعبة 1:N · required ProgramDivisions.DivisionId Divisions
+البرنامج المتاح لها 1:N · required ProgramDivisions.ProgramId Programs
+الفصل (عادي أو صيفي) 1:N · required RegistrationPeriods.SemesterId Semesters
+آخر من غيّر الحالة 1:N · optional RegistrationPeriods.OpenedByUserId Users
+المقرر (من الكتالوج العام نفسه) 1:N · required CourseOfferings.CourseId Courses
+الفصل 1:N · required CourseOfferings.SemesterId Semesters
+الفصل 1:N · required GradePublications.SemesterId Semesters
+كل البرامج = NULL 1:N · optional GradePublications.ProgramId Programs
+الذي نشر/سحب النشر Admin 1:N · optional GradePublications.PublishedByUserId Users
+القسم المالك للمقرر 1:N · optional Courses.DepartmentId Departments
+المقرر الذي له شرط 1:N · required CoursePrerequisites.CourseId Courses
+المقرر المطلوب اجتيازه أول ًا 1:N · required CoursePrerequisites.PrerequisiteCourseId Courses
+أول فصل يسري فيه 1:N · required CoursePrerequisites.EffectiveFromSemesterId Semesters
+ساري) = NULL آخر فصل ( 1:N · optional CoursePrerequisites.EffectiveToSemesterId Semesters
+البرنامج 1:N · optional StudyPlans.ProgramId Programs
+شعبة المستوى األول (لخطة المستوى األول
+1:N · optional StudyPlans.DivisionId Divisions
+المشتركة)
+= NULL آخر فصل تقبل فيه دفعات جديدة (
+1:N · optional StudyPlans.EffectiveToSemesterId Semesters
+ساري)
+أول فصل تسري فيه الخطة 1:N · required StudyPlans.EffectiveFromSemesterId Semesters
+الخطة 1:N · required StudyPlanCourses.StudyPlanId StudyPlans
+المقرر 1:N · required StudyPlanCourses.CourseId Courses
+فئة المقرر داخل هذه الخطة 1:N · required StudyPlanCourses.CategoryId RequirementCategories
+مجموعة االختيار إن كان اختياريًا (مثل:
+1:N · optional StudyPlanCourses.ElectiveGroupId PlanElectiveGroups
+مقرران من ستة ثقافية)
+الخطة 1:N · required PlanElectiveGroups.StudyPlanId StudyPlans
+الخطة 1:N · required GraduationRequirements.StudyPlanId StudyPlans
+الفئة 1:N · required GraduationRequirements.CategoryId RequirementCategories
+) 1:1 حساب دخول الطالب ( 1:1 · required Students.UserId Users
+) 8 شعبة القبول (مادة 1:N · required Students.DivisionId Divisions
+البرنامج الحالي 1:N · optional Students.ProgramId Programs
+فصل االلتحاق 1:N · required Students.AdmissionSemesterId Semesters
+الطالب 1:N · required StudentProgramChoices.StudentId Students
+البرنامج المرغوب (ضمن
+1:N · required StudentProgramChoices.ProgramId Programs
+لشعبته) ProgramDivisions
+فصل التشعيب (بعد الفصل الصيفي) 1:N · required StudentProgramChoices.RoundSemesterId Semesters
+) 1:1 حساب دخول المرشد ( 1:1 · required Advisors.UserId Users
+القسم 1:N · required Advisors.DepartmentId Departments
+Page 60 / 107

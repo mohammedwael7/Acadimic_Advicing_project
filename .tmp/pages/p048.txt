@@ -1,0 +1,53 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Database Design . تصميم قاعدة البيانات ( 8
+ًلا منه بتعريفها الحرفي (أعمدة، مفاتيح، قيود) دون أي تعديل، وال تُنشأ عشرة جدو 45 تنفّذ 1 هو المرجع. المرحلة 1.3 المخطط الكامل في
+AbsenceDecisions و AdvisorCourseAssignments و ProgramCoordinators ( 2 جداول: أربعة تخص أدوار المرحلة
+تخص األعمال الفصلية والحضور والغياب واألعذار المؤجَّلة بقرار المشروع وستة ) EnrollmentSuspensions و
+AttendanceRecords و ClassSessions و CourseworkGrades و AssessmentComponents (
+Enrollments يرى الطالب نتائج كل فصل دراسي كاملة من 1 في المرحلة .) AbsenceThresholdEvents و AbsenceExcuses و
+1 يدخل الجدول المرحلة :] DESIGN DECISION معيار اإلدراج [ . GradePublications و Studen tSemesterSummaries و
+Rules أو قاعدة في FK للطالب قراءة ً أو كتابةً، أو (ب) كتبته/قرأته عملية آلية تخدم الطالب، أو (ج) أشار إليه Feature إذا (أ) استعمله
+يشير إليه). Enrollments.OverrideId ألن RuleOverrides من الجداول السابقة (مثل Engine
+1 تصنيف الكيانات ومصفوفة الوصول في المرحلة 8.1
+1 الكيانات المنفَّذة في المرحلة ) 1.3 النوع (كما في
+Roles، RequirementCategories، GradeScales، AcademicStandings Reference
+، Users، StudyPlans، GraduationRequirements، Students، Advisors، AcademicRules، Enrollments
+Core
+Notifications
+، UserRoles، ProgramDivisions، CoursePrerequisites، StudyPlanCourses، PlanElectiveGroups
+Supporting
+ImprovementPlanItems
+، Departments، Divisions، Programs، Semesters، RegistrationPeriods، CourseOfferings
+Master
+GradePublications، Courses
+، StudentProgramChoices، RegistrationRequests، RegistrationRequestItems
+، CourseWithdrawalRequests، AdvisingMeetings، CourseRecommendationSets Transaction
+CourseRecommendationItems
+، AdvisorAssignments، StudentStudyPlans، RegistrationValidationResults، RuleOverrides
+، StudentSemesterSummaries، AcademicWarnings، RiskDetectionRuns، AcademicRisks Historical
+ImprovementPlans، AdvisingNotes، AdvisorRecommendations، AuditLogs
+، [ PHASE 2] (10): ProgramCoordinators (Historical)، EnrollmentSuspensions (Historical) 2 الجداول المؤجَّلة للمرحلة
+AdvisorCourseAssignments (Supporting)، AbsenceDecisions (Historical)، AssessmentComponents
+(Reference)، CourseworkGrades (Core)، ClassSessions (Core)، AttendanceRecords (Core)،
+. AbsenceExcuses (Core)، AbsenceThresholdEvents (Core)
+مفتاح خارجي إلى 1.3 في Notifications.AbsenceEventId عمود :] DESIGN DECISION نقطة تنبّه [
+فارغ دائمًا) ويظهر في القاموس ، bigint NULL بالعمود نفسه ( 1 في المرحلة Notifications المؤجَّل. تنفَّذ AbsenceThresholdEvents
+على عمود كله ALTER ... ADD CONSTRAINT عليه بعد إنشاء الجدول ( FK قيد الـ 2 المرحلة Migration ثم تضيف ، Reserved بمفتاح
+. Additive Only غير مدمِّر وال يغيّر بنية العمود). هذا هو االستثناء الوحيد لقاعدة — NULL
+2 الكاتب في المرحلة 1 الكاتب في المرحلة وصول الطالب النوع الجدول
+Admin Seed / Import قراءة Reference Roles
+NotifyByEmail قراءة ملفه + تحديث
+Admin Seed + AuthService Core Users
+وكلمة المرور
+Admin Seed — Supporting UserRoles
+Admin Seed / Import قراءة Master Departments
+Admin Seed / Import قراءة Master Divisions
+Admin Seed / Import قراءة Master Programs
+Admin Seed / Import قراءة Supporting ProgramDivisions
+Admin Seed / Import قراءة Master Semesters
+Admin Seed / Import قراءة Master RegistrationPeriods
+Admin Seed / Import قراءة Master CourseOfferings
+Admin Seed / Import قراءة Master GradePublications
+Admin Seed / Import قراءة Reference RequirementCategories
+Admin Seed / Import قراءة Master Courses
+Page 48 / 107

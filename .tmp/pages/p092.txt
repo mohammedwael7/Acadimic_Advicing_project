@@ -1,0 +1,88 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+المتوقع القاعدة السيناريو
+القائم Notifications عبر InApp Sent و Email Skipped Notifications Integration ABS_2 بريد الطالب غير صالح عند
+Backend رفض في الـ Prerequisite Cycles إضافة متطلب يشكّل دورة
+) Traceability . مصفوفة التتبع ( 11
+). صفوف 5 ؛ أرقام حاالت االستخدام هي أرقام هذه الوثيقة (قسم 1 مصفوفة التتبع مقصورة على متطلبات المصدر المنفَّذة للطالب في المرحلة
+. 2 وتُنفَّذ في المرحلة 1.3 األدوار األخرى ترد في
+قيود قاعدة البيانات الكيانات / الجداول حاالت االستخدام القواعد متطلب المصدر
+Unique RoleName + CHECK
+، Roles، UserRoles، Users ، Data Access Boundaries أربعة أدوار وهرمية وتفويض
+مركب؛ PK من األربعة؛ 5.1
+AuditLogs Provisioned Users Only ] REVISION REQ [
+AuditLogs.ActionCategory
+System/Advisor
+؛ CHECK SourceType
+، CourseRecommendationSets ، 5.4 ، 5.3 Recommendation، Distinct توصيات النظام والمرشد
+للمرشد؛ BasedOnSetId
+CourseRecommendationItems 5.15.1 ≠ Views، Eligibility ] REVISION REQ [
+إلزامي Rationale
+Recommendation
+, Unique(Request واحد؛ Draft ، RegistrationRequests، Items
+، Eligible & Offered، Level
+, Unique(Student ؛ ) Course ، ValidationResults التسجيل بال اعتماد إلزامي
+5.12 ، 5.2 ، Prerequisites، Credit Load
+؛ ) Course, Semester ، Enrollments ) Art.12 – 15 (
+Add/Drop
+Assisted ⇒ AssistReason CourseWithdrawalRequests
+، AcademicRisks
+خطر مفتوح؛ Filtered Unique ، RiskDetectionRuns ، Academic Risk Monitoring
+الرصد اآللي واإلشعارات
+⇒ Resolved ؛ DedupKey ، Notifications 5.15.2 ، 5.9 Notifications، Improvement
+] REVISION REQ [
+ResolvedAt ، ImprovementPlans Plan
+ImprovementPlanItems
+، AcademicWarnings
+إنذار فعّال واحد؛ Academic Standing &
+، AcademicStandings 5.9 ) Art.22 اإلنذار األكاديمي (
+WarningNumber 1 – 2 Warnings
+StudentSemesterSummaries
+، AdvisingMeetings
+Scheduled ؛ CHECK Status
+، AdvisingNotes 5.10 Meetings Optional لقاءات اختيارية
+ScheduledAt ⇒
+AdvisorRecommendations
+, Unique(Student, Course Course Pass Rule، Grade – Art.17 الدرجات والمعدل (
+Enrollments، GradeScales 5.6
+التقدير CHECK ؛ ) Semester Scale، CGPA، Honors ) 21
+، Semesters (Summer)
+MaxCredits ؛ Term CHECK ، Summer Term Definition
+، CourseOfferings ) Art.6 الفصل الصيفي (
+, Unique(Course عبر قاعدة؛ 6 ≤ 5.15.1 ، 5.11 Summer Eligibility، Attempts
+، RegistrationPeriods ] REVISION REQ [
+) Semester Model
+Enrollments
+، Divisions، Programs
+، StudyPlans
+برنامج/شعبة؛ CHECK Versions، Prerequisite
+، StudyPlanCourses ، Art.9 المنهج الديناميكي (
+CHECK ؛ Unique(VersionNo) 5.4 → Changes، Divisions
+، PlanElectiveGroups ) 29 ، 27
+≠ ذاتي Programs
+، CoursePrerequisites
+StudentStudyPlans
+Continuous Assessment
+, Unique(Enrollment ، AssessmentComponents ] PHASE 2 [ Components، Grade
+≤ CHECK 0 ؛ ) Component ، CourseworkGrades يعرض 5.6 ( & Association، Limits ) Art.19 التقييم المستمر (
+Score ≤ Max Enrollments النهائي فقط) Validation، Final & Practical
+Not Advisor
+، ClassSessions ، Session - Based Attendance
+, Unique(Session
+، AttendanceRecords ، Unexcused Absences
+؛ ) Enrollment ، 5.8 ، 5.7 الحضور والغياب واألعذار
+، AbsenceThresholdEvents ، Absence Percentage
+, Unique(Enrollment 5.15.3 (Art.17) [REVISION
+، AbsenceExcuses Thresholds، Notification
+مركب؛ FK ؛ ) Threshold ] PHASE 2 [ ] REQ
+، AbsenceDecisions ، Once Only، Excuse Flow
+إلزامي DecisionRef
+Notifications Academic Consequence
+، StudyPlans ، Graduation Progress
+؛ MinCredits ≥ 0 مركب؛ PK Graduation progress
+، GraduationRequirements 5.5 Eligibility، Expected
+TotalRequiredCredits > 0 (Art.9)
+RequirementCategories Graduation
+(عرض 5.3 Advisor Assigned، Advisor
+Filtered Unique ؛ FK Advisors، AdvisorAssignments Advisor role (Art.12)
+المرشد) Review
+Page 92 / 107

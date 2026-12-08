@@ -1,0 +1,53 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+جدول المحتويات
+4 . نظرة عامة على المشروع 1
+4 ) Source Requirements ما يحدده المصدر ( 1.1
+4 النطاق 1.2
+5 مرحلتا التنفيذ والقاعدة الحاكمة بينهما 1.3
+5 ) Actors & Permissions . األطراف والصالحيات ( 2
+6 ) Delegated Capabilities مبدأ الهرمية والتفويض ( 2.1
+6 ) Assisted Registration قرار التسجيل المساعَد ( 2.2
+7 ) Role - based Navigation القائمة الجانبية والتنقل ( 2.3
+7 ) Business Rules . القواعد األعمالية ( 3
+7 قواعد الهيكل والتسجيل 3.1
+8 قواعد السجل األكاديمي والمتابعة والتخرج 3.2
+9 ) Academic Rules Engine محرك القواعد ( 3.3
+12 ) System vs Advisor Recommendations قواعد التوصيات ( 3.4
+12 ) Risk Monitoring & Notifications الرصد اآللي للمخاطر واإلشعارات ( 3.5
+13 ) Summer Term قواعد الفصل الصيفي ( 3.6
+13 ) Administrative Controls الضوابط اإلدارية ونشر النتائج ( 3.7
+14 ) Curriculum & Versioning المنهج وإصداراته ( 3.8
+14 ) Regulation Coverage مطابقة مواد الالئحة الثالثين ( 3.9
+15 مؤجَّل] — PHASE 2 المقررات المُسندة والتقييم المستمر والحضور والغياب [ 3.10
+18 ) Workflows . مسارات العمل ( 4
+18 ) Student Journey رحلة الطالب األكاديمية ( 4.1
+20 ) Recommendations & Registration التوصية والتسجيل ( 4.2
+21 ) Monitoring, Warning & Improvement الرصد واإلنذار وخطة التحسين ( 4.3
+23 ) Graduation Tracking تتبع التخرج ( 4.4
+24 ) Summer Term الفصل الصيفي ( 4.5
+26 ) Semester Results نتائج الطالب في كل فصل دراسي ( 4.6
+26 مؤجَّل] — PHASE 2 [ ) Absence & Excuse الغياب والعذر ( 4.7
+27 ) Use Cases . حاالت االستخدام ( 5
+28 Authenticate Existing User 5.1
+29 Register Courses 5.2
+31 View System & Advisor Recommendations 5.3
+32 View Study Plan 5.4
+33 View Graduation Progress 5.5
+34 View Transcript & Published Results (Complete Semester Results) 5.6
+35 مؤجَّلة] — PHASE 2 [ View Attendance & Absences 5.7
+36 مؤجَّلة] — PHASE 2 [ Submit Absence Excuse 5.8
+37 View Risks, Warning & Improvement Plan 5.9
+38 Request Advising Meeting (Optional) 5.10
+39 Register Summer Courses 5.11
+40 Request Course Withdrawal 5.12
+41 Submit Program Preferences (Streaming) 5.13
+42 Manage Notifications 5.14
+42 ( System Processes) [PHASE 1] حاالت استخدام العمليات اآللية المغذية لتجربة الطالب 5.15
+45 ) Simple Use Cases حاالت االستخدام البسيطة للطالب ( 5.16
+47 ) Screens & Features . الشاشات والمزايا ( 6
+47 ( Student Portal) [PHASE 1] شاشات بوابة الطالب 6.1
+48 ) Frontend Behavior سلوك الواجهة العام ( 6.2
+48 2 عمود الطالب وأثر المرحلة — المزايا حسب الدور 6.3
+49 ) Architecture . المعمارية والتقنيات ( 7
+49 طبقات النظام 7.0
+Page 2 / 107

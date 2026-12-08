@@ -1,0 +1,49 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+RequirementCategories (Reference) {S}
+وفئات أخرى تُهيأ بال ، Elective متطلبات التخصص)، ( Major س.م.)، 30 ( College س.م.)، 8 ( University فئات متطلبات التخرج:
+وتُعدَّل باإلعداد. 9 تغيير في الجداول. القيم تأتي من مادة
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+CategoryId int PK معرّف الفئة
+Code nvarchar(20) UQ UNIV | COLL | MAJOR | ELECT | GRADPROJ
+NameAr nvarchar(100) االسم بالعربية
+NameEn nvarchar(100) االسم باإلنجليزية
+DisplayOrder tinyint 0 ترتيب العرض
+Courses (Master) {S}
+ويُعاد استخدامه عبر األقسام والبرامج والخطط والفصول العادية والصيفية ) CourseId كتالوج المقررات العام الوحيد: لكل مقرر هوية ثابتة (
+ال المقرر. ) StudyPlanCourses دون نسخ. التصنيف إجباري/اختياري يخص الخطة (
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+CourseId int PK معرّف المقرر
+: حرف القسم + مئات (المستوى) 24 رمز المقرر وفق مادة
+CourseCode nvarchar(20) UQ
++ عشرات (المجال) + آحاد (الفصل)
+TitleAr nvarchar(200) العنوان بالعربية
+nvarchar(200)
+TitleEn العنوان باإلنجليزية
+NULL
++ CreditHours = Lecture الساعات المعتمدة (
+CreditHours tinyint
+) Admin ؛ يضبطها 7 حسب معيار مادة Practical
+جهة الطرح : University / College / Department
+CourseScope nvarchar(12) 'Department'
+والجداول) 9 العامة (مادة
+LectureHours tinyint 0 ) 7 ساعات نظرية أسبوعية (مادة
+يطبَّق توزيع ⇒ 0 ساعات عملية/تدريبية أسبوعية؛
+PracticalHours tinyint 0
+) 19 الدرجات "مقرر له عملي" (مادة
+CourseLevel tinyint ) 24 من رقم المئات في الرمز (مادة 4 – 1 المستوى
+= فصل ثان ٍ (آحاد 2 = فصل أول (آحاد فردي) / 1
+DefaultTermParity tinyint
+زوجي)
+DepartmentId int NULL FK→Departments القسم المالك للمقرر
+IsActive bit 1 متاح لالستخدام في الخطط والتسجيل
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+CoursePrerequisites (Supporting) {S}
+بتاريخ سريان لحفظ االتساق N:M عالقة ذاتية .) PrerequisiteCourseId والمتطلب ( ) CourseId عالقة المتطلب السابق: المقرر التابع (
+عند تغيير الخطة؛ التغيير ال يعدّل ما مضى.
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+PrerequisiteId int PK معرّف العالقة
+Page 74 / 107

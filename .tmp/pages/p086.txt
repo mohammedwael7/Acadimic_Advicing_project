@@ -1,0 +1,43 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+جدولة) ( Advisor : 2 طلب لقاء وقراءة | الكاتب: الطالب | المرحلة — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+MeetingId int PK معرّف اللقاء
+StudentId int FK→Students الطالب
+AdvisorId int FK→Advisors المرشد
+SemesterId int NULL FK→Semesters الفصل
+RequestedByUserId int FK→Users من طلب اللقاء
+Topic nvarchar(200) موضوع اللقاء
+RiskId bigint NULL FK→AcademicRisks الخطر الذي دعا للقاء (اختياري)
+nvarchar(300)
+CancelReason سبب اإللغاء
+NULL
+/ Requested / Scheduled / Completed
+Status nvarchar(15) 'Requested' Cancelled / NoShow (+ Rescheduled
+الجديد والتدقيق) ScheduledAt عبر
+ScheduledAt datetime2 NULL الموعد
+nvarchar(200)
+Location المكان/الرابط
+NULL
+CompletedAt datetime2 NULL وقت االنتهاء
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+AdvisingNotes (Historical) {A}
+للحفاظ على السجل. ) Append - only مالحظات المرشد على الطالب (داخل لقاء أو خارجه). غير قابلة للحذف منطقيًا (
+Advisor : 2 قراءة المشارَك فقط | الكاتب: فارغ | المرحلة — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+NoteId int PK معرّف
+StudentId int FK→Students الطالب
+AdvisorId int FK→Advisors كاتب المالحظة
+MeetingId int NULL FK→AdvisingMeetings اللقاء المرتبط
+NoteText nvarchar(max) نص المالحظة
+IsVisibleToStudent bit 0 هل تظهر للطالب
+CreatedAt datetime2 SYSUTCDATETIME() وقت الكتابة
+AdvisorRecommendations (Historical) {S}
+توصيات المرشد النصية المرتبطة بلقاء أو بملف الطالب (إرشاد عام). توصيات المقررات والخطة الدراسية تُسجَّل في
+لتتميّز عن توصيات النظام. CourseRecommendationSets/Items
+Advisor : 2 الكاتب: فارغ | المرحلة | AcknowledgedAt قراءة + — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+RecommendationId int PK معرّف
+StudentId int FK→Students الطالب
+AdvisorId int FK→Advisors المرشد
+Page 86 / 107

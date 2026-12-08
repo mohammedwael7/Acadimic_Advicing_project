@@ -1,0 +1,31 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.15.2 Detect Academic Risks & Notify Student
+Risk Monitor (System Process، Scheduler) Actor
+Supporting /
+Email Service، Notifications Store
+System
+جزء النظام) 5.7 + 5.18 رصد المخاطر آليًا وإشعار الطالب وتوليد خطة تحسين دون أي تدخل بشري. (المصدر: Goal
+فصل جار ٍ أو مغلق حديثًا؛ بيانات الدرجات متاحة. Preconditions
+1. Trigger ← RiskDetectionRuns.
+.) 3.5 يقيّم القواعد ( Active . لكل طالب 2
+. Resolved ؛ زوال → Escalated ؛ شدة أعلى → Ongoing ؛ استمرار → New . خطر جديد → 3 Main Flow
+. DedupKey بـ ) Email و InApp . للجديد/المصعَّد: إشعاران ( 4
+. ImprovementPlan (System، Proposed) . يُولَّد/يُحدَّث 5
+يبقى. InApp و Skipped • بريد مفقود/غير صالح:
+ثم إعادة محاولة. Failed • فشل اإلرسال: Alternative Flows
+• تكرار بال تغيير: ال إشعار مكرر.
+Validation &
+. Active فريد؛ حد المحاوالت؛ ال إشعار لطالب غير DedupKey
+Failures
+أخطار محدثة وإشعارات وخطط. Postconditions
+حساب نظام. Permissions
+، INSERT/UPDATE: RiskDetectionRuns، AcademicRisks، Notifications، ImprovementPlans
+Database Effects
+. ImprovementPlanItems
+Academic Risk Monitoring، Notifications Business Rules
+AcademicRisks، RiskDetectionRuns، Notifications، ImprovementPlans Entities
+منفصل بإعادة Dispatcher مجدول يوميًا + نقاط تشغيل عند االستيراد؛ فهرس فريد على الخطر المفتوح؛ إرسال البريد عبر Hosted Service
+Backend Logic
+محاولة تصاعدية.
+] PHASE 1 [ . 5.14 و 5.9 ال واجهة؛ يُعرض في Frontend Behavior
+Page 40 / 107

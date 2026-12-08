@@ -1,0 +1,47 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+NameEn nvarchar(60) االسم باإلنجليزية
+MinCgpa decimal(3,2) ) 22 وفق مادة 1.00 عتبة المعدل التراكمي (
+أو CGPA < 1.0 إن 14 للعادي؛ 19 أقصى ساعات مسموحة (
+MaxCreditLoad tinyint
+مراقب أكاديميًا)
+MinCreditLoad tinyint 14 PROBATION )؛ يساوي األقصى في 14 مادة 14 أدنى ساعات (
+IsActive bit 1 مفعّلة
+AcademicRules (Core) {S}
+وما لم تحدده ) SourceRef مع تاريخ سريان). القيم الرسمية مأخوذة من الالئحة ( Current State معامالت القواعد األكاديمية القابلة للضبط (
+. Frontend ال قيم أكاديمية في الـ . Admin يعدّله IsOfficial = 0 الالئحة افتراض موسوم
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+RuleId int PK معرّف
+RuleCode nvarchar(50) REPEAT_POLICY كود القاعدة مثل
+ProgramId int NULL FK→Programs عام لكل البرامج = NULL
+EffectiveFromSemesterId int NULL FK→Semesters بداية السريان
+ValueType nvarchar(10) int | decimal | string | bool
+RuleValue nvarchar(100) القيمة كنص
+nvarchar(300)
+Description شرح
+NULL
+nvarchar(50)
+SourceRef لالفتراض NULL أو ) Art.14 المرجع في الالئحة (مثل
+NULL
+= افتراض/سياسة 0 = منصوص عليه في الالئحة؛ 1
+IsOfficial bit 0
+تنفيذية
+IsActive bit 1 مفعّلة
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+RegistrationRequests (Transaction) {S}
+لم يعد اعتماد المرشد شرطًا: النظام يتحقق من القواعد ويؤكد التسجيل مباشرة عند نجاح التحقق. .) Draft ← Confirmed عملية التسجيل (
+بسبب موثّق. ) Assisted المرشد قد يكتب التوصيات أو يسجّل نيابة ً عن الطالب (
+من األدوار Assisted + : 2 وتأكيد وإلغاء | الكاتب: الطالب | المرحلة Draft إنشاء/تعديل — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+RequestId int PK معرّف الطلب
+StudentId int FK→Students الطالب
+SemesterId int FK→Semesters فصل التسجيل
+PeriodId int FK→RegistrationPeriods فترة التسجيل التي تمت فيها
+Assisted الطالب) / ( Self
+Mode nvarchar(10) 'Self'
+نيابة ً عنه) Admin (مرشد/منسق/
+ActingUserId int FK→Users ) Self المنفِّذ الفعلي (= الطالب في
+ConfirmedAt datetime2 NULL وقت التأكيد بعد نجاح التحقق
+Page 79 / 107

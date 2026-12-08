@@ -1,0 +1,6 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Recommendations & Registration التوصية والتسجيل ( 4.2
+Confirmed تكتب ) Transaction التوصية ليست تسجي ًلا ؛ يختار الطالب ويؤكد، والتحقق يسبق التأكيد ويُعاد عنده. التأكيد معاملة واحدة (
+تبقى عند الرفض (فترة أُغلقت أثناء الجلسة). دورة حالة Draft معًا؛ والمسودة AuditLogs و ValidationResults و Enrollments و
+. Add/Drop في أسبوع Enrollments ال تتغير إال بحذف/إضافة عبر Confirmed ؛ Cancelled أو Draf t ← Confirmed العملية:
+Page 17 / 107

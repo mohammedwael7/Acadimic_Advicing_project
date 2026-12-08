@@ -1,0 +1,6 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+الشاشة / API نقطة الـ الوصف الحالة
+View Recommendations /
+— . 5.10 و 5.14 و 5.9 و 5.3 مفصَّلة في Risks & Plan / Notifications /
+Request Meeting
+Page 42 / 107

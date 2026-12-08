@@ -1,0 +1,51 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+Scheduled / GradePosted / SemesterClose
+TriggerType nvarchar(15)
+/ Manual
+SemesterId int FK→Semesters الفصل
+StartedAt datetime2 SYSUTCDATETIME()
+FinishedAt datetime2 NULL
+StudentsEvaluated int 0
+RisksCreated int 0
+RisksResolved int 0
+AcademicRisks (Historical) {S}
+إنذار، رسوب متكرر، متطلب ناقص، تأخر عن الخطة…). الخطر الواحد المفتوح ، CGPA المخاطر األكاديمية المرصودة آليًا لطالب (انخفاض
+. New ← Ongoing ← Resolved / Escalated لكل (طالب، نوع، نطاق) وتتغير حالته بدورة حياة:
+Risk Monitor : 2 المرحلة | Risk Monitor قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+RiskId bigint PK معرّف الخطر
+StudentId int FK→Students الطالب
+SemesterId int FK→Semesters فصل الرصد
+LOW_CGPA / WARNING_STATUS
+/ REPEATED_FAILURE /
+/ MISSING_PREREQ
+RiskType nvarchar(30) / BEHIND_PLAN / LOW_MIDTERM
+يُنشأ من ( HIGH_ABSENCE
+وال يرسل AbsenceThresholdEvents
+DISMISSAL_RISK إشعارًا ثانيًا) /
+) CourseId مقرر أو مقياس يحدد الخطر (مثل
+ScopeKey nvarchar(50) ''
+لمنع التكرار
+Severity nvarchar(8) Low / Medium / High
+New / Ongoing / Resolved /
+Status nvarchar(10) 'New'
+Escalated
+nvarchar(30)
+MetricName )… CGPA، FailedCount المقياس (
+NULL
+decimal(6,2)
+MetricValue قيمته عند الرصد
+NULL
+ReasonText nvarchar(500) سبب الخطر المعروض للجميع
+nvarchar(300)
+RecommendedNextStep الخطوة المقترحة (للوحة المرشد والطالب)
+NULL
+FirstDetectedRunId bigint FK→RiskDetectionRuns أول تشغيل رصده
+LastEvaluatedRunId bigint FK→RiskDetectionRuns آخر تشغيل قيّمه
+OccurrenceCount tinyint 1 عدد التشغيالت المتتالية التي وُجد فيها
+DetectedAt datetime2 SYSUTCDATETIME()
+datetime2
+ResolvedAt
+NULL
+Page 84 / 107

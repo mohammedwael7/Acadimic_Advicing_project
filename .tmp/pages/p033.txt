@@ -1,0 +1,31 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.9 View Risks, Warning & Improvement Plan
+Student Actor
+Supporting /
+Risk Monitor، Plan Generator (System)
+System
+) 5.35 ، 5.18 ، 5.7 ، 5.6 رؤية األخطار المرصودة واإلنذار األكاديمي وخطة التحسين (نظام/مرشد) بال شرط لقاء. (المصدر: Goal
+— Preconditions
+عند خطر جديد أو مصعَّد. ) Email و InApp . يستلم الطالب إشعارًا ( 1
+فيرى األخطار (النوع، الشدة، الحالة، الفصل). Advising ← Risks . يفتح 2
+Main Flow
+عند اإلصدار). CGPA . يرى اإلنذار الحالي (رقمه و 3
+.] PHASE 2 . يرى خطة التحسين: بنود (مقرر مُعاد، متطلب، صيفي، عبء، لقاء اختياري) وحالتها؛ ويرى نسخة المرشد إن وُجدت [ 4
+• ال أخطار: حالة فارغة إيجابية.
+Alternative Flows
+. Completed يُعرض كمُغلق والخطة : Resolved • خطر
+Validation &
+—
+Failures
+ال تغيير. Postconditions
+لنفسه. Student Permissions
+قراءة فقط. Database Effects
+Academic Standing & Warnings، Risk lifecycle، Improvement Plan (System vs Advisor) Business Rules
+، AcademicRisks، AcademicWarnings، ImprovementPlans، ImprovementPlanItems، RiskDetectionRuns
+Entities
+Notifications
+مع SourceType لكل Superseded ؛ تُعرض الخطة األحدث غير GET /students/{id}/risks، /warnings، /improvement - plans
+Backend Logic
+بنودها.
+] PHASE 1 نظام/مرشد)؛ عرض ال يتطلب لقاءً. [ ( SourceType لوحة تُظهر الخطر والشدة بألوان، والخطة كقائمة مهام بحاالت؛ شارة Frontend Behavior
+Page 33 / 107

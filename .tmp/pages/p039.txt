@@ -1,0 +1,29 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.15.1 Generate System Recommendations
+Recommendation Engine (System Process) Actor
+Supporting /
+Notification Service
+System
+لكل طالب ولكل فصل (عادي/صيفي): إجباري الفصل، اختياري مؤهَّل، CourseRecommendationSet (SourceType = System) توليد
+Goal
+) 5.22 ، 5.2 إعادة راسب/منسحب، متطلب أول، ما يؤخر التخرج. (المصدر:
+فصل مستهدف وخطة ومنهج؛ بيانات الدرجات متاحة. Preconditions
+بعد رصد درجات/إغالق فصل/فتح الصيفي/تشغيل مجدول. : Trigger . 1
+نفسه. Rules Engine . يحسب المقررات المؤهَّلة بالـ 2
+. ReasonCode و Kind . يرتّبها باألولوية ويحدد 3 Main Flow
+. Superseded ويحوّل القديمة Active . يحفظ مجموعة جديدة 4
+. يُخطر الطالب (توصية صيفية). 5
+• ال مقرر مؤهَّل: ال توصية.
+Alternative Flows
+• مقرر غير مطروح: ال يُوصى به.
+Validation &
+التوصية ال تضيف غير مؤهَّل أبدًا.
+Failures
+نشطة. System مجموعة Postconditions
+حساب نظام. Permissions
+السابق. UPDATE: Status ؛ INSERT: CourseRecommendationSets، CourseRecommendationItems، Notifications Database Effects
+System Recommendation، Eligibility ≠ Recommendation، Summer Eligibility Business Rules
+CourseRecommendationSets، CourseRecommendationItems، Enrollments، CourseOfferings Entities
+وال يكرر منطقه. Rules Engine ؛ يعيد استخدام ) Idempotent بوحدة عمل لكل طالب ( Background Job Backend Logic
+] PHASE 1 [ . 5.3 ال واجهة؛ مخرجه يُعرض في Frontend Behavior
+Page 39 / 107

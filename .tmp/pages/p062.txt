@@ -1,0 +1,49 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Business Meaning Cardinality Child.FK Parent
+أول تشغيل رصده 1:N · required AcademicRisks.FirstDetectedRunId RiskDetectionRuns
+آخر تشغيل قيّمه 1:N · required AcademicRisks.LastEvaluatedRunId RiskDetectionRuns
+الطالب 1:N · required ImprovementPlans.StudentId Students
+اإلنذار المرتبط (اختياري) 1:N · optional ImprovementPlans.WarningId AcademicWarnings
+الخطر الذي ولّد الخطة 1:N · optional ImprovementPlans.RiskId AcademicRisks
+الخطة األصلية عند التعديل (يحفظ االختالف) 1:N · optional ImprovementPlans.BasedOnPlanId ImprovementPlans
+المرشد الذي وضعها 1:N · optional ImprovementPlans.AdvisorId Advisors
+الخطة 1:N · required ImprovementPlanItems.ImprovementPlanId ImprovementPlans
+المقرر المعني 1:N · optional ImprovementPlanItems.CourseId Courses
+الفصل المستهدف 1:N · optional ImprovementPlanItems.TargetSemesterId Semesters
+الطالب 1:N · required AdvisingMeetings.StudentId Students
+المرشد 1:N · required AdvisingMeetings.AdvisorId Advisors
+الفصل 1:N · optional AdvisingMeetings.SemesterId Semesters
+من طلب اللقاء 1:N · required AdvisingMeetings.RequestedByUserId Users
+الخطر الذي دعا للقاء (اختياري) 1:N · optional AdvisingMeetings.RiskId AcademicRisks
+الطالب 1:N · required AdvisingNotes.StudentId Students
+كاتب المالحظة 1:N · required AdvisingNotes.AdvisorId Advisors
+اللقاء المرتبط 1:N · optional AdvisingNotes.MeetingId AdvisingMeetings
+الطالب 1:N · required AdvisorRecommendations.StudentId Students
+المرشد 1:N · required AdvisorRecommendations.AdvisorId Advisors
+اللقاء المرتبط 1:N · optional AdvisorRecommendations.MeetingId AdvisingMeetings
+الفصل المعني 1:N · optional AdvisorRecommendations.SemesterId Semesters
+الطالب 1:N · required CourseRecommendationSets.StudentId Students
+الفصل المستهدف (عادي أو صيفي) 1:N · required CourseRecommendationSets.SemesterId Semesters
+النظام = NULL 1:N · optional CourseRecommendationSets.CreatedByUserId Users
+توصية النظام التي عدّلها المرشد 1:N · optional CourseRecommendationSets.BasedOnSetId CourseRecommendationSets
+المجموعة 1:N · required CourseRecommendationItems.SetId CourseRecommendationSets
+المقرر 1:N · required CourseRecommendationItems.CourseId Courses
+المستلم 1:N · required Notifications.UserId Users
+الخطر المرتبط 1:N · optional Notifications.RiskId AcademicRisks
+النظام) = NULL المنفذ ( 1:N · optional AuditLogs.UserId Users
+ًلا ) عند التنفيذ المستخدم المتأثر (الطالب مث
+1:N · optional AuditLogs.AffectedUserId Users
+بالنيابة أو االطالع المفوَّض
+:) 1.3 المنطقية وحلّها (من M:N عالقات
+بيانات العالقة الحل العالقة المنطقية
+الساعات، وضع Snapshot التقدير، الدرجات، الحضور، ، Status Enrollment (Student + Course +
+Student ↔ Course
+) Self/Assisted/Override التسجيل ( Semester)
+) SourceRecItemId مصدر االختيار ( RegistrationRequestItem RegistrationRequest ↔ Course
+CourseRecommendationSet ↔
+ChangeType النوع، األولوية، السبب، CourseRecommendationItem
+Course
+نوع اإلجراء والفصل المستهدف والسبب ImprovementPlanItem ImprovementPlan ↔ Course
+AssignedAt UserRole User ↔ Role
+المستوى والترم، مجموعة االختيار ، IsRequired الفئة، StudyPlanCourse StudyPlan ↔ Course
+Page 62 / 107

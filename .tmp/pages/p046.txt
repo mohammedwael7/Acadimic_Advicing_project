@@ -1,0 +1,51 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+السبب التقنية المقترحة الطبقة
+C# + ASP.NET Core Web API + EF Core (Migrations) +
+Filtered Indexes و Policies منطق أعمال قابل لالختبار ودعم Backend
+FluentValidation
+Capability Groups مكونات مشتركة وقائمة جانبية مبنية على ) i18n عبر RTL ( React + TypeScript Frontend
+التصميم محايد لكليهما PostgreSQL األول) أو ( SQL Server Database
+تجزئة كلمات المرور واألدوار جاهزة ASP.NET Core Identity + JWT Auth
+قابل لالستبدال؛ الفشل ال يعطل العملية األكاديمية واحدة Interface خدمة بريد عبر / SMTP Email
++ xUnit + Testcontainers ؛ Hosted Service أو Hangfire
+الرصد اآللي والبريد؛ اختبار القواعد وقاعدة البيانات الحقيقية Jobs / Testing
+Playwright
+مبالغة لهذا الحجم. : Message Brokers وال Microservices ال
+API مجموعات الـ 7.1
+مع إضافة مسارات مشتقة من الشاشات (موسومة بـ "مشتق") لتكتمل تجربة الطالب. V1.3 في 7.1 ): مأخوذ من 1 جدول الطالب (المرحلة
+المصدر الصالحية العمليات Resource
+ال ( login، refresh، logout، change - password
+V1.3 الكل Admin [PHASE يطلقه reset - password ؛ register /auth
+)] 2
+مشتق نفسه) ( Student الطالب نفسه) = id الملف األكاديمي ( GET /students/{id}
+مشتق نفسه) ( Student ملخص اللوحة GET /students/{id}/dashboard
+V1.3 نفسه) ( Student المنشور للطالب) ( GET students/{id}/transcript، /progress /
+مشتق نفسه) ( Student الخطة وحالة المقررات GET /students/{id}/study-plan
+V1.3 قراءة Student GET (system / advisor) /students/{id}/recommendations
+، courses، /study - plans، /semesters /
+القراءة للكل) ( V1.3 قراءة Student فقط (الكتالوج والخطط والفترات) GET
+registration - periods، /programs /
+POST/PUT (draft)، validate، confirm، cancel
+V1.3 Student /registration-requests
+) mode=self (
+جزء الطالب) ( V1.3 الطلب) ( Student POST، GET /withdrawal-requests
+مشتق Student GET، PUT /students/me/program-choices
+V1.3 قراءة Student لألخطار؛ آلية) POST ال ( GET risks، /warnings، /improvement - plans /
+طلب/قراءة Student meetings، /notes، /advisor - /
+V1.3 acknowledge ؛ GET طلب لقاء؛ POST
+(المشارَك فقط) r ecommendations
+V1.3 الكل لنفسه GET، mark - read، preferences /notifications
+users، /roles، /departments، /divisions، /courses (CRUD مجموعات تُضاف دون تغيير ما سبق: / ] PHASE 2 [
+، registration - periods (CRUD) / ،) close و CRUD ( offerings)، /study - plans (CRUD)، /semesters و prerequisites و
+، academic - rules، /grade - scales، /standings، /grade - publications، /rule - overrides، /advisor/dashboard /
+advisor/students، /assignments، /advisors/{id}/course - assignments، /course - offerings/{id}/students، / course - /
+offerings/{id}/coursework - grades، /course - offerings/{id}/sessions، /students/me/attendance، /abse nce -
+، students/{id}/coursework، /absence - excuses/{id}/review، /absence - cases للطالب)، / POST/PATCH ( e xcuses
+. absence - decisions، /grades/import، /streaming، /reports/*، /dashboards/*، /audit - logs /
+في ردود التحقق، RuleCode برسائل عربية مع ProblemDetails للقوائم، api/v1، Pagination ): إصدار / 1.3 االتفاقات العامة (من
+ويُسجَّل Reason تنفيذ بالنيابة يُمرِّر Endpoint كل . Enrollments و RegistrationRequests على Concurrency Token و
+وال Rules Engine يستهلك نتائج : AI [FUTURE] دون تفعيل. 1 منذ المرحلة Registration Service في يُجهَّز — (المنفِّذ والمتأثر)
+يقترح مقررًا غير مؤهَّل، وتبقى توصيته مقترحًا.
+) Agile / Scrum ( 1 خطة التسليم المقترحة للمرحلة 7.2
+بعد استبعاد ما يخص األدوار األخرى وإضافة تحميل البيانات. V1.3 في 7.2 مشتقة من
+Page 46 / 107

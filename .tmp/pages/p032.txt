@@ -1,0 +1,34 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+مؤجَّلة] — PHASE 2 [ Submit Absence Excuse 5.8
+. 1 مؤجَّلة بقرار المشروع؛ التصميم محفوظ هنا للتكامل المستقبلي وال يُنفَّذ في المرحلة — 2 المرحلة Phase
+] PHASE 2 يسجل القرار) [ ( Program Coordinator يقدم) / ( Student Actor
+Supporting /
+؛ لجنة شئون التعليم/مجلس الكلية (خارج النظام) Notification Service
+System
+) 5.33 ). (المصدر: 2 ) ومراجعته: قبول أو رفض (المرحلة 1 تقديم عذر للغياب (المرحلة Goal
+. ABS_5 للطالب غيابات بال عذر في المقرر؛ يُفضَّل وجود Preconditions
+. Attendance & Excuses ويفتح ABS_5 . يستلم الطالب إشعار 1
+. Pending بحالة AbsenceExcuses . يختار الغيابات المقصودة ويكتب السبب ويرفق مستندًا فيُنشأ 2
+والسبب إلزامي عند الرفض). ( DecisionRef بـ Rejected أو Approved يُخطَر المنسق ويسجل ] PHASE 2 [ . 3 Main Flow
+. U ): الموافق عليه يُستبعد من 5.15.3 . يعيد النظام تقييم الغياب ( 4
+. يُخطَر الطالب بالنتيجة. 5
+. Withdrawn • سحب العذر قبل المراجعة:
+يُقبل ويُعلَّم متأخرًا إن حُدد موعد (سياسة تحتاج تأكيدًا). : ExcuseDueDate • عذر بعد
+Alternative Flows
+.) 12 • إعادة التقديم بعد الرفض: غير محدد (قسم
+• طالب لم يعد مسج ًلا : مرفوض.
+Validation &
+. Pending غياب واحد ال ينتمي لعذرين فعّالين؛ كل غياب مشمول لنفس التسجيل؛ ال قرار قبل
+Failures
+.) 2 ) أو بقرار (المرحلة 1 المرحلة ( Pending عذر Postconditions
+لنفسه. Student Permissions
+. INSERT/UPDATE: AbsenceExcuses، AttendanceRecords.ExcuseId، Notifications، AuditLogs Database Effects
+Excuse Flow، Unexcused Absences، Corrections Business Rules
+AbsenceExcuses، AttendanceRecords، AbsenceThresholdEvents، Enrollments Entities
+لنفس Absent مستند) ← تحقق الملكية وأن كل سجل ، EnrollmentId، AbsenceRecordIds[]، Reason ( POST /absence - excuses
+AttendanceRecords.ExcuseId وتحديث AbsenceExcuses (Pending) إنشاء : Transaction التسجيل وغير مرتبط بعذر فعّال ← Backend Logic
+. Status/DecisionRef فقط). ال يحدّث الطالب Pending عذر ( لسحب ال DELETE/PUT ← تشغيل المقيِّم.
+بال عذر حتى نموذج اختيار غيابات (قائمة محددة) وسبب ومرفق؛ حالة العذر بشارات؛ إخفاء زر السحب بعد المراجعة؛ توضيح أن الغياب المعلّق يُحتسب
+Frontend Behavior
+] PHASE 2 االعتماد. [
+Page 32 / 107

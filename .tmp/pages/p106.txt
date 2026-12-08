@@ -1,0 +1,54 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+الكامل مع حفظ عالقات الطالب ERD تطور مخطط 13.6
+) 1.3 (الكامل = 2 المرحلة 1 المرحلة المقياس
+55 (+10) 45 عدد الجداول
+) Notifications قيد على عمود محجوز في 1 صادرة من الجداول الجديدة، + 31 +( 140 108 عدد المفاتيح الخارجية
+فقط) FK إضافة قيد : Notifications ال شيء ( — جداول عُدِّلت أعمدتها
+ال شيء — عالقات طالب مكسورة أو معاد تعريفها
+، Enrollments، CourseWithdrawalRequests، AdvisingMeetings
+، AdvisingNotes، AdvisorRecommendations
+، CourseRecommendationSets/Items، ImprovementPlans/Item s
+— جداول تتغير طبيعة كتّابها فقط
+، AcademicWarnings، StudentSemesterSummaries، GradePublications
+، RuleOverrides، AdvisorAssignments، StudentStudyPlans، Students
+RegistrationRequests
+← Enrollments بأسهم صادرة فقط، مثل 1 يعرض ذلك بصريًا: الجداول العشرة المنقطة بنفسجي تتصل بالمرحلة 8.2 المخطط الشامل في
+← CourseOfferings و ) EnrollmentId عبر ( AbsenceExcuses و AttendanceRecords و CourseworkGrades
+← Students و AdvisorCourseAssignments و AssessmentComponents و ClassSessions
+. Programs ← ProgramCoordinators و EnrollmentSuspensions
+تفصيلية، التدريب…) AI، Course Sections، Prerequisite Groups، SMS، Permissions ( 1.3 في ] FUTURE بنود [
+، وال تؤثر على أي عالقة من عالقات الطالب. 12 أو جداول جديدة كما في قسم Nullable وتُضاف بأعمدة 2 تتجاوز المرحلة
+2 خطة االنتقال إلى المرحلة 13.7
+يعتمد على المحتوى الخطوة
+Feature الجديدة خلف Policies والـ Scope Resolvers إضافي: الجداول األربعة وفهارسها؛ تفعيل Migration
+1 اكتمال المرحلة P2-0
+Flags
+، Curriculum Versions، Semesters، Periods البيانات األساسية، ، Admin Portal: Users & Roles
+P2-0 P2-1
+تدريجيًا) Seed/Import تحل محل ( Offerings، Rules، Results Publication، Audit Log
+Assigned Students، Recommendations Editor، Improvement اإلرشاد): ( Advisor Portal
+توزيع المرشدين ، P2 - 0 P2-2
+Plans، Meetings & Notes، Warnings، Assist Student
+Coordinator Portal: Advisors & Assignments، Overrides، Excuses & Absence
+P2 - 0، P2 - 2 P2-3
+Cases/Decisions، Grades Import & Semester Close، Streaming، Reports
+، Advisor Portal (Course Assignments، My Courses األعمال الفصلية والحضور والغياب:
+P2 - 0 جداول
+، Attendance & Excuses شاشتا الطالب ( + ) Coursework Grades، Attendance Sheet P2-4
+AdvisorCourseAssignments و
+مراجعة األعذار وقرارات الغياب + Coursework Grades) + Absence Evaluator
+كل ما سبق اختبار انحدار كامل لتجربة الطالب مع تفعيل كل دور؛ إيقاف أوامر التحميل الزائدة P2-5
+؛ ترتيبها قابل للتعديل ألن الجداول مستقلة. 2 ) ألدوار المرحلة 7.2 ( 1.3 هذه الخطوات مشتقة من خطة
+) Readiness & Non - Breaking Checklist قوائم التحقق ( 13.8
+] PHASE 1 READINESS [ 2 لتسهيل المرحلة 1 ما يجب أن تحققه المرحلة
+Mode و BasedOnPlanId و BasedOnSetId و SourceType الحرفي (بما فيها أعمدة 1.3 بتعريف 45 تنفيذ الجداول الـ •
+حتى لو بقيت ) Notifications.AbsenceEventId والعمود المحجوز ، DecisionRef و AssistReason و ActingUserId و
+فارغة.
+للترتيب فقط. RoleLevel منذ البداية؛ واالعتماد على UserRoles و Roles إنشاء األدوار األربعة في •
+. Controllers واحد، وعدم كتابة شروط الملكية داخل Scope Resolver تغليف كل وصول للبيانات عبر •
+تقبل المنفِّذ والمتأثر وسبب الفعل. State Machines والـ Registration Service جعل •
+. Reason و AffectedUserId و ActionCategory بـ AuditLogs تسجيل كل فعل رسمي في •
+فال تتغير الواجهة عند بدء النشر. ، Backend إبقاء حجب النتائج غير المنشورة في الـ •
+. AcademicRules/RegistrationPeriods ؛ كلها من Frontend عدم استخدام أرقام أو حدود رسمية في الـ •
+التي ستستخدمها الشاشات الحقًا. Application Services بالقيود نفسها، واستدعاؤه لنفس Data Loader بناء •
+Page 106 / 107

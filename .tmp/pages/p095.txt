@@ -1,0 +1,71 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Future Integration, Phase 2 المرحلة الثانية ( — . التكامل المستقبلي 13
+دون 1 وميزاتها فوق ما بُني في المرحلة Admin و Program Coordinator و Academic Advisor هذا القسم يشرح كيف تُضاف أدوار
+(الجداول والعالقات والقواعد وحاالت االستخدام الخاصة بهذه األدوار) وال يضيف ميزة 1.3 مشتق من ] PHASE 2 إعادة تصميم. كل ما فيه [
+ًلا جدو 45 = 1 ) المرحلة 1 ( : 2 بعد قرار تأجيل األعمال الفصلية والحضور والغياب للمرحلة 1.3 جة المتحقَّقة من مخطط جديدة. ملخص النتي
+، 1.3 كما في 140 = 1 + 31 + 108 ) 2 صادرة إلى جداول قائمة؛ ( FK 31 جداول تحمل 10 تضيف 2 مفاتيح خارجية، والمرحلة 108 و
+باستثناء هذا العمود 2 إلى جداول المرحلة 1 من جداول المرحلة FK ) ال يوجد أي 3 ؛ ( Notifications.AbsenceE ventId هو 1 والـ
+. 1 ) ال يتغير أي عمود في جداول المرحلة 4 ؛ ( 2 غير مدمِّر في المرحلة ALTER بال قيد ويُضاف قيده بـ 1 المحجوز، الذي يُنفَّذ في المرحلة
+) Extension Principles مبادئ االمتداد ( 13.1
+التطبيق المبدأ
+. 1 من المرحلة Endpoint ووحدات واجهة؛ ال تعديل وال حذف لعمود/جدول/ Endpoints ًلا و تضيف جداو 2 المرحلة Additive Only
+، SourceType، BasedOnSetId، Mode نفسها (التي بُنيت لها أعمدتها منذ البداية: 1 معظم ميزات األدوار تكتب في جداول المرحلة
+Same Tables, New Writers
+ما يتغير هو من يحق له الكتابة. .)… ActingUserId، ReviewedByUserId
+)، المرشد لطالبه الحاليين عبر 1 يُفرض في طبقة االستعالم: الطالب لنفسه (المرحلة ) Scope الوصول يحدده نطاق (
+، ProgramCoordinators المنسق لبرنامجه عبر ، AdvisorCourseAssignments المرشد لمقرره عبر ، AdvisorAssignments عبر االستعالم Scope
+بال قرارات أكاديمية. Admin
+صريحة، وكل فعل مفوَّض يُدقَّق بالمنفِّذ والمتأثر والسبب. Policies ال وراثة تلقائية للصالحيات؛ كل دور يضيف ال وراثة Policies
+.) Backward - compatible الطالب وسلوك شاشاته ال تتغير؛ ما يُضاف حقول اختيارية فقط ( DTOs ثابت Student Contract
+تُفعِّل االنتقاالت فقط. 2 ؛ المرحلة 1.3 في الجداول مكتملة كما في ) Status للحاالت ( CHECK قيم الحاالت مكتملة من البداية
+كيف تتصل األدوار الجديدة بجداول الطالب 13.2
+) التي سيقرؤها أو يكتب فيها، ونطاق الوصول، وبالجداول الجديدة التي يعتمد عليها. 1 الجدول يربط كل دور بالجداول القائمة (من المرحلة
+نطاق الوصول / الجدول الجديد 1 يكتب في جداول المرحلة ) 1 يقرأ من جداول الطالب (المرحلة الدور
+AdvisorAssignments
+CourseRecommendationSets/Items
+EffectiveTo IS NULL ( ، Students، Enrollments
+← SourceType=Advisor، BasedOnSet Id (
+المرشد). مقرراته: = AdvisorId و ، StudentSemesterSummaries
+نسخة ( ImprovementPlans/Items توصية النظام)؛
+AdvisorCourseAssignments ، AcademicRisks
+الجدولة والحاالت)؛ ( AdvisingMeetings ؛ ) Advisor Academic
+← CourseOfferings (جديد) ← ، AcademicWarnings
+؛ AdvisorRecommendations ؛ AdvisingNotes Advisor
+لكتابة Enrollments ، ImprovementPlans
+يدوي)؛ ( AcademicWarnings [PHASE 2]
+CourseworkGrades ، RegistrationRequests
+RegistrationRequests/Enrollments
+ClassSessions و ، AdvisingMeetings
+ActingUserId مع Mode=Assisted (
+جداول ( AttendanceRecords و طالبه فقط) ( StudentStudyPlans
+) AssistReason و
+جديدة).
+جديد) ( ProgramCoordinators
+AbsenceExcuses لتحديد برنامجه؛
+(جديد؛ المراجعة)؛ توزيع/نقل)؛ ( AdvisorAssignments
+كل جداول الطالب لبرنامجه عبر
+جديد) ← ( AbsenceDecisions Enrollments ؛ RuleOverrides
+؛ Students.ProgramId
+Enrollments Status و ، PracticalScore، FinalWrittenScore ( Program
+المصعَّدة؛ AcademicRisks
+AbsenceThresholdEvents و الرأي ( CourseWithdrawalRequests بقرار)؛ Coordinator
+AbsenceThresholdEvents
+؛ AbsenceExcuses و StudentSemesterSummaries والقرار)؛ [PHASE 2]
+؛ ) PCT_25 (
+جديد) ( EnrollmentSuspensions ؛ Semester Close عند AcademicWarnings و
+StudentProgramChoices
+؛ Semesters و Students ← عند التشعيب Students/StudentStudyPlans
+AdvisorCourseAssignments
+(جديد) لإلسناد.
+Users، UserRoles، Students، Advisors
+، Departments، Divisions ؛ ) Provisioning (
+، Programs، Courses، CoursePrerequisites
+، Semesters وتوابعها، StudyPlans
+ال نطاق؛ التدقيق إلزامي ألفعال النيابة كل الجداول (دون قرارات أكاديمية)، Admin [PHASE
+، RegistrationPeriods، CourseOfferings
+والنشر والتجاوز. AuditLogs 2]
+، AcademicRules، GradeScales
+، AcademicStandings
+؛ AssessmentComponents
+النشر) ( GradePublications
+Page 95 / 107

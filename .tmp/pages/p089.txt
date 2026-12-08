@@ -1,0 +1,28 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+Action nvarchar(50) نوع اإلجراء
+EntityName nvarchar(100) اسم الجدول/الكيان
+EntityId nvarchar(50) معرّف السجل
+ًلا ) عند التنفيذ بالنيابة أو االطالع المستخدم المتأثر (الطالب مث
+AffectedUserId int NULL FK→Users
+المفوَّض
+ViewDelegated / OnBehalf / PlanChange /
+ActionCategory nvarchar(12) 'Admin' Override / Admin / Grades / Coursework /
+Attendance / Publish
+nvarchar(300)
+Reason ) Override و OnBehalf السبب (إلزامي في
+NULL
+uniqueidentifier
+CorrelationId يربط خطوات العملية الواحدة
+NULL
+nvarchar(max)
+OldValues ) JSON القيم قبل (
+NULL
+nvarchar(max)
+NewValues ) JSON القيم بعد (
+NULL
+nvarchar(45)
+IpAddress IP عنوان
+NULL
+OccurredAt datetime2 SYSUTCDATETIME() وقت الحدث
+Page 89 / 107

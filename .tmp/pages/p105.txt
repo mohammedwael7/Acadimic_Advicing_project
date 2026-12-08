@@ -1,0 +1,70 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+2 ما يُضاف في المرحلة 1 حالة المرحلة نقطة االمتداد
+AdvisorScope (AdvisorAssignments)، CourseScope
+(AdvisorCourseAssignments)، ProgramScope واجهة واحدة تُرجِع نطاق االستعالم؛ التنفيذ الوحيد:
+Scope Resolver
+تار حسب الدور والـ ؛ تُخ (ProgramCoordinators)، AdminScope ) Token من الـ StudentId ( StudentScope
+Endpoint
+، OnBehalf تفويض صريحة ( Policy جديدة لكل دور و Policies
+الدور Policies للطالب + Ownership Policy Authorization Policies
+مع إلزام السبب والتدقيق ) Override، PlanChange، Publish
+؛ ال تغيير في القواعد وال في التأكيد Mode=Assisted تفعيل ويفعّل ) Subject، Actor، Mode، Reason يقبل (
+Registration Service
+واحدة) Transaction ( فقط Mode=Self
+ال تغيير؛ يبدأ باحترام االستثناءات الفعالة عند وجودها فارغة) ( RuleOverrides قراءة Rules Engine
+االنسحاب، ، Pending ← Approved/Rejected انتقاالت األدوار: العذر
+حاالت كاملة؛ انتقاالت الطالب مفعلة State Machines
+الخطر ، Proposed ← Active/Superseded اللقاء، الخطة
+أحداث جديدة (إسناد، قرارات، جدولة) وإشعار المرشد/المنسق دون تغيير
+؛ اإلرسال للطالب CHECK متاحة في Categories كل Notification Service
+الجدول
+Provisioning و Grades Import يبقى لالستيراد الجماعي؛ شاشات
+يغذي بيانات غير الطالب Data Loader
+نفسها Application Services تستدعي
+وإعادة الحساب Semester Close Job و Absence Evaluator
+الرصد والتوصية والبريد Background Jobs
+المدققة؛ ال تغيير في الجداول الزمنية الحالية
+، Students Requiring Attention لوحات المرشد/المنسق ( Views
+الطالب Dashboard Read Models
+المتابعة، التقارير)
+. المخطط التالي يلخص اإلسناد إلى 7.1 نفسه، دون المساس بمسارات الطالب): انظر قائمة api/v1 المضافة (تُنشأ تحت / API مجموعات
+األدوار:
+1.3 المرجع في جديدة Controllers / Services الدور
+، advisor/dashboard، /advisor/students، /recommendations (POST advisor /
+– 5.29 ، 5.17 ، 5.9 – 5.5 ، 5.2 يدوي)، ( warnings ومالحظاتها، / meetings مراجعة)، / ( regenerate)، /improvement - plans
+Advisor
+5.31 +( course - offerings/{id}/students، /coursework - grades، /sessions تسجيل مساعَد، /
+) attendance
+assignments، /rule - overrides، /advisors/{id}/course - assignments، /absence - /
+، 5.28 ، 5.27 ، 5.24 ، 5.12 – 5.9 Program
+، e xcuses/{id}/review، /absence - cases، /absence - decisions، /grades/import
+5.34 ، 5.33 Coordinator
+semesters/{id}/close، /streaming، /reports، /dashboards /
+، users، /roles، /departments، /divisions، /programs، /courses، /study - plans /
+، 5.21 – 5.19 ، 5.14 ، 5.13
+، semesters، /registration - periods، /academic - rules، /grade - scales، /standings / Admin
+5.25
+grade - publications، /audit - logs /
+Frontend امتداد الـ 13.5
+2 المرحلة 1 المرحلة العنصر
+Lazy - تُحمَّل عند الحاجة ( Advisor/Coordinator/Admin وحدات
+Student Portal وحدة + App Shell هيكل التطبيق
+admin و/ coordinator و/ advisor تحت مسارات / ) l oaded
+، Advisor Tools، Coordinator Tools، Admin مجموعات جديدة (
+للطالب Capability Groups القائمة الجانبية
+تُعرض حسب مستوى الدور؛ ال تعديل لمجموعة الطالب ) My Courses
+، Registration شاشة واحدة تعيد استخدام مكونات الطالب (
+بسياق "الطالب المعني" وسبب ) Recommendations، Study Plan — Assist Student
+إلزامي وإخطار؛ ال نسخ لشاشات الطالب
+System تُعاد بنفس الواجهات؛ إضافة مكونات الجدولة والمحرر والمقارنة ( Tables، Forms، Validation Display، Status
+المكونات المشتركة
+) vs Advisor Badges، Progress Bars
+ProblemDetails مع معالجة api/v1 عميل مولَّد/مُنمَّط لـ /
+األدوار؛ ال تغيير في عقد الطالب Resources يُضاف إليه API طبقة الـ
+RuleCode و
+API حرس إضافي لكل وحدة؛ تبقى الحماية الحقيقية في الـ بحسب الدور Route Guards الصالحيات في الواجهة
+تُضافان إلى Coursework Grades و Attendance & Excuses
+Capability وحدة الطالب بالمكونات المشتركة نفسها وتظهران في القائمة كـ — شاشات الطالب المؤجَّلة
+1 جديدة دون المساس بشاشات المرحلة Group
+تتحول تلقائيًا للحالة الجديدة عند معالجة الدور المختص تعرض "بانتظار المراجعة" النسحاب/لقاء حاالت الطالب المعلّقة
+Page 105 / 107

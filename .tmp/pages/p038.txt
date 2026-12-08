@@ -1,0 +1,28 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.14 Manage Notifications
+Student Actor
+Supporting /
+Notification Service
+System
+) View Notifications 5.35 عرض اإلشعارات داخل النظام وتعليمها مقروءة وضبط تفضيل البريد. (المصدر: Goal
+— Preconditions
+أو الجرس. Notifications . يفتح الطالب 1
+.)… Risk، Registration، Recommendation . يرى القائمة بالتصنيفات ( 2
+Main Flow
+. يعلّم إشعارًا أو كلها كمقروء. 3
+. NotifyByEmail . يضبط 4
+. Skipped كـ Email • بريد غير صالح: يبقى اإلشعار الداخلي ويُسجَّل Alternative Flows
+Validation &
+اإلشعار الداخلي ال يُعطَّل.
+Failures
+محدَّث. ReadAt Postconditions
+إلشعاراته. Student Permissions
+. UPDATE: Notifications.ReadAt، Users.NotifyByEmail Database Effects
+Notifications (3.5) Business Rules
+Notifications، Users Entities
+. GET /notifications، POST /notifications/{id}/read، PUT /users/me/preferences Backend Logic
+] PHASE 1 شارة عدد غير المقروء؛ تصفية بالتصنيف؛ مفتاح تفضيل البريد. [ Frontend Behavior
+( System Processes) [PHASE 1] حاالت استخدام العمليات اآللية المغذية لتجربة الطالب 5.15
+ألن الطالب يستهلك مخرجاتهما؛ 1 ) تُنفَّذان في المرحلة 5.15.2 و 5.15.1 هذه عمليات النظام (وليست أدوارًا بشرية). عمليتا التوصية والرصد (
+) ولم تتغير. 5.32 ، 5.22 ، 5.18 ( 1.3 مع بقية الغياب. التفاصيل الكاملة في 2 ) فمؤجَّل للمرحلة 5.15.3 أما مقيِّم الغياب (
+Page 38 / 107

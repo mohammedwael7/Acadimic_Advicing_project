@@ -1,0 +1,64 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Table Columns Type Why / Query
+AdvisorAssignments AdvisorId, EffectiveTo NC ) Dashboard قائمة الطالب الحاليين للمرشد (
+AdvisorAssignments StudentId, EffectiveFrom NC تاريخ مرشدي الطالب
+StudentStudyPlans StudyPlanId NC FK index
+AcademicRules RuleCode, IsActive NC تحميل القاعدة الفعالة عند التحقق
+RegistrationRequests SemesterId, Status NC Admin إحصاءات التسجيل للمنسق/
+RegistrationRequestItems CourseId NC FK index
+RegistrationValidationResults RequestId NC عرض نتائج الفحص لطلب
+NC (INCLUDE CourseId,
+وفحص CGPA وحساب Transcript
+Enrollments StudentId, Status SemesterId, GradeLetter,
+Prerequisites
+CreditHoursAtEnrollment)
+Enrollments CourseId, SemesterId NC إحصاءات المقرر في فصل
+Enrollments SemesterId, Status NC قوائم الفصل الجاري (متابعة منتصف الفصل)
+StudentSemesterSummaries SemesterId, StandingCode NC ) Admin إحصاءات اإلنذارات لكل فصل (المنسق/
+AcademicWarnings SemesterId, Status NC Academic Warning Statistics
+ImprovementPlans StudentId, Status NC خطط الطالب الفعالة
+ImprovementPlans AdvisorId, Status NC متابعة المرشد لخططه المعدَّلة
+ImprovementPlans WarningId NC FK index
+AdvisorId, Status,
+AdvisingMeetings NC جدول لقاءات المرشد
+ScheduledAt
+AdvisingMeetings StudentId, ScheduledAt NC لقاءات الطالب
+AdvisingNotes StudentId, CreatedAt NC سجل مالحظات الطالب
+AdvisingNotes MeetingId NC FK index
+AdvisorRecommendations StudentId, CreatedAt NC توصيات الطالب
+AuditLogs EntityName, EntityId NC تتبع تاريخ سجل معين
+AuditLogs UserId, OccurredAt NC نشاط مستخدم
+Students DivisionId NC قوائم المستوى األول / FK index
+ProgramId, Status,
+StudyPlans NC اختيار النسخة الفعالة للبرنامج
+VersionNo
+StudyPlans DivisionId, Status NC خطة المستوى األول للشعبة
+StudyPlanCourses ElectiveGroupId NC مجموعات االختيار / FK index
+متطلبات مقرر لحظة التحقق (+
+, Unique(CourseId
+CoursePrerequisites CourseId, IsActive NC
+, PrerequisiteCourseId
+)) EffectiveFromSemesterId
+SemesterId, PeriodType,
+RegistrationPeriods NC إيجاد فترة التسجيل المفتوحة
+State
+, Unique(CourseId المقررات المطروحة (
+CourseOfferings SemesterId, IsActive NC
+)) SemesterId
+, Unique(SemesterId ما نُشر للطالب (
+GradePublications SemesterId, ResultType NC
+)) ProgramId, ResultType
+INCLUDE كشف طالب المقرر المُسند (مع
+Enrollments OfferingId, Status NC
+) StudentId
+RoundSemesterId, , Unique(StudentId ترتيب التشعيب (+
+StudentProgramChoices NC
+ProgramId, Outcome )) PreferenceOrder, RoundSemesterId
+StudentId, SemesterId, Filtered Unique
+RegistrationRequests واحد لكل طالب وفصل Draft
+Status (Status='Draft')
+RegistrationRequests PeriodId NC FK index
+StudentId, SemesterId,
+CourseRecommendationSets NC عرض قسمي النظام والمرشد للطالب
+SourceType, Status
+Page 67 / 107

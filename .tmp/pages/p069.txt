@@ -1,0 +1,51 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Data Dictionary . قاموس البيانات ( 9
+). المفتاح 9.1 في PostgreSQL التحويل لـ ( SQL Server لكل جدول: سبب وجوده ونوعه، األعمدة، المفاتيح والقيود. األنواع بصيغة
+أعمدة التدقيق. Audit يعني قيمة محسوبة مخزنة عمدًا، و Snapshot و . IDENTITY األساسي التسلسلي
+SQL Server / PostgreSQL جاهزية التحويل إلى 9.1
+SQL Server PostgreSQL SQL Server PostgreSQL
+integer / bigint GENERATED
+int / bigint IDENTITY nvarchar(n) / (max) varchar(n) / text
+ALWAYS AS IDENTITY
+bit boolean tinyint smallint
+datetime2 timestamptz (UTC) SYSUTCDATETIME() (now() at time zone 'utc')
+decimal(p,s) numeric(p,s) Filtered index بنفس الشرط Partial index
+األب (مع استثناءات واضحة مثل PK بنفس اسم Entity>Id، FK باسم PK الجداول بالجمع، ، PascalCase االصطالحات:
+على Unique للقيود. _ CK_/UQ_/FK و ،> AdmissionSemesterId)، IX_<Table>_<Cols و PrerequisiteCourseId
+يعتبرها مختلفة (استخدم PostgreSQL متساوية، و NU LL يعتبر القيم NULL (AcademicRules): SQL Server أعمدة بها
+.)+ 15 في NULLS NOT DISTINCT
+CREATE TABLE Enrollments (
+EnrollmentId int IDENTITY(1,1) NOT NULL CONSTRAINT PK_Enrollments PRIMARY KEY,
+StudentId int NOT NULL CONSTRAINT FK_Enrollments_Students REFERENCES Students(StudentId),
+CourseId int NOT NULL CONSTRAINT FK_Enrollments_Courses REFERENCES Courses(CourseId),
+SemesterId int NOT NULL CONSTRAINT FK_Enrollments_Semesters REFERENCES Semesters(SemesterId), -- Term = First /
+Second / Summer
+OfferingId int NULL, -- required unless RegistrationMode = Exempted
+RegistrationRequestItemId int NULL CONSTRAINT FK_Enrollments_Items REFERENCES RegistrationRequestItems(ItemId),
+Status nvarchar(15) NOT NULL CONSTRAINT DF_Enrollments_Status DEFAULT 'Registered',
+GradeLetter nvarchar(3) NULL CONSTRAINT FK_Enrollments_GradeScales REFERENCES GradeScales(GradeLetter),
+CreditHoursAtEnrollment tinyint NOT NULL, AttemptNo tinyint NOT NULL,
+PracticalScore decimal(5,2) NULL, FinalWrittenScore decimal(5,2) NULL, TotalScorePct decimal(5,2) NULL, GradePoints
+decimal(3,2) NULL,
+RegistrationMode nvarchar(10) NOT NULL DEFAULT 'Self', RegisteredByUserId int NOT NULL REFERENCES Users(UserId),
+WithdrawnAt datetime2 NULL, GradeEnteredAt datetime2 NULL,
+CreatedAt datetime2 NOT NULL DEFAULT SYSUTCDATETIME(), UpdatedAt datetime2 NULL,
+CONSTRAINT UQ_Enrollments_Student_Course_Semester UNIQUE (StudentId, CourseId, SemesterId),
+CONSTRAINT FK_Enrollments_Offering FOREIGN KEY (OfferingId, CourseId, SemesterId) REFERENCES
+CourseOfferings(OfferingId, CourseId, SemesterId), -- no course/term mismatch
+CONSTRAINT UQ_Enrollments_Id_Offering UNIQUE (EnrollmentId, OfferingId), -- target of AttendanceRecords composite FK
+CONSTRAINT CK_Enrollments_Grade CHECK ((Status IN ('Completed','Withdrawn','Deprived') AND GradeLetter IS NOT NULL) OR
+(Status IN ('Registered','Dropped') AND GradeLetter IS NULL)),
+CONSTRAINT CK_Enrollments_Offering CHECK (OfferingId IS NOT NULL OR RegistrationMode = 'Exempted')
+);
+مثال توضيحي مكتوب يدويًا للتحقق من إمكانية التحويل (ليس سكريبتًا كام ًلا ).
+الجداول 9.2
+حرفيًا؛ أُضيف سطر "الوصول" لكل جدول يبيّن من يكتب فيه في 1.3 كما وردت في 1 ًلا لتنفيذ المرحلة جدو 45 الجداول المدرجة هنا هي الـ
+. 13.3 العشرة ترد في 2 . جداول المرحلة 1 المرحلة
+Roles (Reference) {S}
+. RBAC لتطبيق ) Admin، ProgramCoordinator، AcademicAdvisor، Student تعريف األدوار األربعة الوحيدة في النظام (
+يعبّر عن الهرمية. RoleLevel وألن ، FK ألن ربط المستخدم بدور يحتاج Enum وليست Table بقيت
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+RoleId int PK معرّف الدور
+Page 69 / 107

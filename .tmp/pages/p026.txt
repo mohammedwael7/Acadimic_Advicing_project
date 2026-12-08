@@ -1,0 +1,46 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.2 Register Courses
+Student Actor
+Supporting /
+Academic Rules Engine (System)، Notification Service (System)
+System
+) 5.1 اختيار المقررات من األهلية والتوصيات ثم تأكيد تسجيلها آليًا بعد التحقق، دون اعتماد مرشد. (المصدر: Goal
+Draft ؛ للطالب خطة دراسية؛ ال Open (Regular/Late/AddDrop) بحالة RegistrationPeriod ولديه مرشد حالي؛ توجد Active الطالب
+Preconditions
+مفتوح آخر للفصل.
+Academic Advisor و System - Recommended Courses فيرى قائمتين: Registration . يفتح الطالب شاشة 1
+إن وُجدت)، وقائمة المقررات المؤهَّلة األخرى. ( Recommendations
+. يختار مقررات ويرى مؤشر الحمل مقابل حدود الفترة وحالته األكاديمية. 2
+.) Pass/Warning/Fail ويعرض كل قاعدة ( Rules Engine . يطلب التحقق: يشغّل 3
+Main Flow
+. Fail . يعالج أي 4
+Snapshot مع Enrollments (Registered) إنشاء ، Status = Confirmed واحدة: Transaction يُعاد التحقق، وفي Confirm . عند 5
+. CgpaAtSubmission الساعات، حفظ نتائج التحقق و
+. يُخطَر الطالب (داخل النظام). 6
+يمر مع تنبيه. ) NOT_RECOMMENDED فقط (مثل Warning •
+. SourceRecItemId • مقرر مختار من توصية: يُسجَّل
+Alternative Flows
+. AddDrop: Cancelled/Dropped أو تعديل خالل Draft • إلغاء
+قائم للفصل: يُعدَّل وال يُنشأ جديد. Draft •
+ج يمنع التأكيد: خارج الفترة، مقرر غير مطروح/غير مؤهَّل أو خارج المنهج، مستوى أعلى، متطلب لم يُجتز، متطلب في الفصل نفسه، عبء خار Fail Validation &
+المسودة. للصيفي)، تكرار، سعة ممتلئة، مجموعة اختيارية مخالفة. إغالق الفترة أثناء الجلسة: يُرفض التأكيد وتبقى 6 للمقيَّد، 14 (أو 19 – 14 Failures
+. ValidationResults و Enrollments مع RegistrationRequest Confirmed Postconditions
+لنفسه فقط (فحص الملكية). Student Permissions
+INSERT: RegistrationRequests، RegistrationRequestItems، RegistrationValidationResults، Enrollments (Mode
+Database Effects
+. Notifications للتأكيد؛ AuditLogs ؛ ) Self =
+Advisor Assigned، Registration Period Open، Eligible & Offered Course، Level Restriction، Prerequisites
+، Passed، No Repeat of Passed Course، Credit Load Limit، No Duplicate Course، Elective Selection Business Rules
+Recommendation ≠ Registration، Validation Before Confirmation
+، RegistrationRequests، RegistrationRequestItems، RegistrationValidationResults، Enrollments
+Entities
+RegistrationPeriods، CourseOfferings
+POST /registration - requests نفسه الذي يغذي التوصيات. Rules Engine استعالم األهلية عبر → GET /registration/eligible
+PUT items. POST /registration - الفترة المفتوحة) ثم = PeriodId المستخدم نفسه، = Draft: Mode = Self، ActingUserId (
+POST /registration - دون تغيير حالة. ) Severity تشغيل القواعد بترتيب ثابت وحفظ النتائج ( : r equests/{id}/validate Backend Logic
+فهرس فريد لمنع التكرار، كتابة ، CourseOfferings قفل تفاؤلي على سعة ( Transaction إعادة التحقق ثم : r equests/{id}/confirm
+مع قائمة القواعد. 422 الفشل ← .) Audi tLogs تحديث الحالة، ، CreditHoursAtEnrollment بـ Enrollments
+المؤهَّل اآلخر) مع شارة السبب والنوع؛ شريط حمل يعرض الحد األدنى واألقصى حسب الفترة والحالة؛ زر ، System، Advisor شاشة بثالثة أقسام (
+؛ رسالة واضحة عند إغالق الفترة مع إبقاء Fail معطَّل مع أي Confirm أصفر)؛ زر Warning أحمر، Fail يعرض النتائج مجمَّعة ( Validate Frontend Behavior
+] PHASE 1 [ .) API يُعرض من الـ ( Frontend االختيار؛ ال يُحسب أي حد في الـ
+Page 26 / 107

@@ -1,0 +1,8 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Use Cases . حاالت االستخدام ( 5
+Actor، Supporting/System، Goal، Preconditions، Main Flow، Alternative كل حالة استخدام معروضة بمخطط وجدول:
+، Flows، Validation & Failures، Postconditions، Permissions، Database Effects، Business Rules، Entities
+تُرتَّب . Phase اشتقاق تنفيذي من التدفق نفسه)، وصف ( Frontend Behavior و Backend Logic ثم صفّان إضافيان لتوجيه التنفيذ:
+مع اإلشارة إلى رقمها 1.3 العمليات اآللية المغذية للطالب، ثم الحاالت البسيطة. أسماء الحاالت كما في الحاالت: الدخول، ثم تجربة الطالب، ثم
+األصلي في وصف المصدر.
+Page 24 / 107

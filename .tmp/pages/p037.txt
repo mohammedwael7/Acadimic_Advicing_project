@@ -1,0 +1,27 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.13 Submit Program Preferences (Streaming)
+Program Coordinator [PHASE 2] يسجل الرغبات) / ( Student Actor
+Supporting /
+) 2 المرحلة ( Streaming Engine
+System
+، جزء الطالب) 5.27 ). (المصدر: 11 تسجيل رغبات الطالب مرتبة للتشعيب (مادة Goal
+س.م.) من المستوى األول (بدون متطلبات الجامعة)؛ ال ينطبق قبل انتهاء الصيفي. 24 مقررات ( 8 اجتاز ≥ Preconditions
+لشعبته. ProgramDivisions . يسجل الطالب رغباته مرتبة ضمن 1
+ثم السعة ويعتمد المنسق/المجلس النتيجة. CGPA بعد الصيفي يرتّبها النظام: الرغبة ثم ] PHASE 2 [ . 2 Main Flow
+. Transaction وتُسند خطة البرنامج في Students.ProgramId يُحدَّث ] PHASE 2 [ . 3
+• لم يستوف الشرط: ال تشعيب.
+Alternative Flows
+• سعة ممتلئة: الرغبة التالية.
+Validation &
+ال برنامج خارج الشعبة؛ ترتيب فريد.
+Failures
+مسجَّلة. StudentProgramChoices Postconditions
+لنفسه. Student Permissions
+INSERT/UPDATE: StudentProgramChoices. Database Effects
+التشعيب) ( Streaming Business Rules
+StudentProgramChoices، ProgramDivisions، Students، StudentStudyPlans Entities
+مقررات 8 بقائمة مرتبة؛ فحص شرط الـ PUT /students/me/program - choices لعرض البرامج المفعّلة؛ GET /programs?divisionId
+Backend Logic
+. Enrollments من
+] PHASE 1 قائمة قابلة للترتيب بالسحب؛ رسالة عدم األهلية مع المتبقي؛ تُقفل بعد قرار التشعيب. [ Frontend Behavior
+Page 37 / 107

@@ -1,0 +1,47 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+مؤجَّلة] — PHASE 2 [ Evaluate Absences & Send Warnings 5.15.3
+. 1 مؤجَّلة بقرار المشروع؛ التصميم محفوظ هنا للتكامل المستقبلي وال يُنفَّذ في المرحلة — 2 المرحلة Phase
+Absence Evaluator (System Process) Actor
+Supporting /
+Email Service، Notifications Store، Risk Monitor
+System
+) 5.32 حساب الغياب وبلوغ الحدود وإشعار الطالب مرة واحدة لكل حد. (المصدر: Goal
+سجل حضور حُفظ/صُحِّح أو قرار عذر أو تشغيل مجدول لمطابقة األرقام. Preconditions
+إن عُرف). ( U ÷ PlannedSessions × 100 ؛ النسبة = Approved بال عذر Absent عدد = U . لكل تسجيل متأثر: 1
+. AcademicRules % من 25 و 5 و 4 و 2 . يقارن بالحدود 2
+يضيف الحالة لطابور PCT_25 يضيف طلب العذر؛ ABS_5 ؛ DedupKey وإشعاران بـ AbsenceThresholdEvents . لكل حد جديد: 3
+Main Flow
+.] PHASE 2 المنسق [
+بال إشعار ثانٍ. HIGH_ABSENCE فأعلى ينشئ/يحدّث ABS_4 . 4
+بال إشعار جديد. Active ؛ عودته: U: Cleared . انخفاض 5
+. Idempotent • تشغيل مكرر:
+. Email Skipped • بريد غير صالح: Alternative Flows
+مع تنبيه. PCT_25 غير محدد: عدّادات فقط بال PlannedSessions •
+Validation &
+؛ ال إشعار لتسجيل غير فعّال. Unique(EnrollmentId, ThresholdCode)
+Failures
+وقائع وإشعارات متسقة مع الحضور. Postconditions
+حساب نظام. Permissions
+. INSERT/UPDATE: AbsenceThresholdEvents، Notifications، AcademicRisks Database Effects
+Absence Percentage، Thresholds، Notification Once Only، Corrections، Risk Link Business Rules
+AbsenceThresholdEvents، AttendanceRecords، AbsenceExcuses، Notifications، AcademicRisks Entities
+. Enrollment لكل Transaction يُستدعى بعد استيراد/حفظ الحضور وبعد تقديم العذر وبجدول للمطابقة؛ حساب داخل Backend Logic
+] PHASE 2 [ . 5.14 و 5.7 ال واجهة؛ يظهر أثره في Frontend Behavior
+) Simple Use Cases حاالت االستخدام البسيطة للطالب ( 5.16
+الشاشة / API نقطة الـ الوصف الحالة
+POST /auth/login . Sign Up )؛ ال 5.1 الدخول لمستخدم مسجَّل ( Login
+مشتق ( GET /students/{id}/dashboard والساعات والتقدم والخطر واإلشعارات وحالة التسجيل (للنتائج المنشورة CGPA
+View Dashboard
+من الشاشة) فقط).
+GET /students/{id} الشعبة/البرنامج والمرشد والمستوى والحالة األكاديمية. View Academic Profile
+GET /courses كتالوج المقررات والمتطلبات. View Courses
+View Registration Summary /
+GET/DELETE /registration-requests . Add/Drop و Draft حالة التسجيل وإلغاء
+Cancel Draft
+نتائج كل فصل دراسي كاملة (المنشورة): المقررات والتقديرات والنقاط والمعدل الفصلي
+GET /students/{id}/transcript View Semester Results
+.) 5.6 والتراكمي (
+View Coursework Grades /
+— مؤجَّلة. — ) 5.8 ، 5.7 األعمال الفصلية والحضور والغياب ( View Attendance & Absences
+[PHASE 2]
+Page 41 / 107

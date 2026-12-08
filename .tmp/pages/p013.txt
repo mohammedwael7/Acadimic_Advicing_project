@@ -1,0 +1,63 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+التطبيق في النظام الحكم المادة
+StudyPlans.VersionNo + StudentStudyPlans على المستجدين؛ األعلى بلوائحهم تطبيق الالئحة 29
+يُشار إليه؛ ال قاعدة مضافة قانون تنظيم الجامعات ما لم يرد نص 30
+مؤجَّل] — PHASE 2 المقررات المُسندة والتقييم المستمر والحضور والغياب [ 3.10
+، AssessmentComponents (جداولها: 2 بقرار المشروع تُؤجَّل األعمال الفصلية والحضور والغياب واألعذار بالكامل للمرحلة ] PHASE 2 [
+، CourseworkGrades، ClassSessions، AttendanceRecords، AbsenceExcuses، AbsenceThresholdEvents
+ة: تقدير كل مقرر ونقاطه يرى الطالب نتائج كل فصل دراسي كامل 1 في المرحلة .) AbsenceDecisions، AdvisorCourseAssignments
+، Enrollments (PracticalScore، FinalWrittenScore، TotalScorePct والمعدل الفصلي والتراكمي، وتُحمَّل األعمدة النهائية في
+وال تُنفَّذ اآلن. 2 لتصميم المرحلة 1.3 كاملة. القواعد التالية محفوظة كما في ) GradeLetter، GradePoints
+مسؤوليتين ال تُخلطان في البيانات وال الصالحيات وال الشاشات. األولى (اإلرشاد) مبنية Academic Advisor مسؤولية جديدة ومستقلة: يملك
+مرشد ← مقرر ( AdvisorCourseAssignments طالب ← مرشد). الثانية (إدارة المقرر) مبنية على ( AdvisorAssignments على
+طالب لدى المرشد في اإلرشاد ال يمنحه مقرراته، وإسناد مقرر ال يمنحه سجل طالبه األكاديمي. مطروح في فصل). وجود
+مسؤولية إدارة المقرر (جديدة) مسؤولية اإلرشاد (قائمة) البند
+مرشد ← ( AdvisorCourseAssignments
+طالب ← مرشد حالي) ( AdvisorAssignments مصدر الصالحية
+نشط) CourseOffering
+عند الضرورة) Admin و ( Program Coordinator ) 12 مادة ( Program Coordinator يحدده
+كل طالب المقرر المُسند (من أي قسم/برنامج) بتسجيل فعّال طالبه المعيَّنون فقط من يظهر للمرشد
+بيانات محدودة: رقم الطالب واالسم والقسم/البرنامج والمستوى وحالة
+وال CGPA التسجيل في هذا المقرر وحضوره ودرجات أعماله فيه (ال المخاطر، الخطة ، Transcript السجل األكاديمي الكامل، ما يراه
+مقررات أخرى وال مخاطر)
+يسجل األعمال الفصلية والحضور لهذا المقرر فقط توصيات، تسجيل مساعَد، خطط تحسين، لقاءات، مالحظات ما يفعله
+أي اطالع على باقي سجل الطالب أو إرشاده أي صالحية على مقررات الطالب ما ال يمنحه
+قواعد اإلسناد والوصول
+المرحلة األساس الوصف (المُشغِّل ← النتيجة) القاعدة
+في ) RevokedAt IS NULL ال وصول إلى مقرر إال بصف نشط (
+Explicit Course
+2 [REVISION REQ] ؛ ال يُستنتج من القسم وال من CourseOffering لنفس AdvisorCourseAssignments
+Assignment
+. 403 اإلرشاد ← غير ذلك
+[DESIGN ال للمقرر مطلقًا، ألن التسجيالت ) CourseOffering اإلسناد لمقرر في فصل محدد ( Assignment per
+2
+DECISION] والجلسات تخص الفصل؛ إسناد الفصل التالي يتكرر أو يُنسخ بقرار المنسق. Offering
+؛ OfferingId (Registered بنفس Enrollments قائمة الطالب = Cross-Department
+2 [REVISION REQ]
+للقراءة فقط) بال شرط على قسم الطالب أو قسم المرشد. Withdrawn/Deprived و Students
+[DESIGN ًلا نظري وعملي)؛ يسجل كل ٌّ ما يخصه وتُسجَّل هوية يجوز إسناد المقرر ألكثر من مرشد (مث
+2 Multiple Advisors
+ASSUMPTION] .) 12 كاتب كل سجل. تقييد كل مرشد بجلسات النوع (نظري/عملي) افتراض غير مُفعَّل (قسم
+[DESIGN
+2 سحب اإلسناد يمنع أي إدخال أو تعديل جديد؛ السجالت السابقة تبقى كما هي وتُعرض للمنسق. Revocation
+DECISION]
+.) CourseOfferings.IsActive يسند المقررات المطروحة ( Program Coordinator
+[DESIGN
+2 هل يقتصر على مقررات قسمه أم يشمل مقررات الخدمة المشتركة بين األقسام؟ غير محدد (قسم Who Assigns
+ASSUMPTION]
+)؛ االفتراض: أي مقرر مطروح، بتدقيق. 12
+التقييم المستمر (األعمال الفصلية)
+المرحلة األساس الوصف القاعدة
+، 10 ) ودوري ( 10 شفهي ( : AssessmentComponents التقييم المستمر = مكوّنات
+Continuous
+[REGULATION للمقرر الذي 20 للنظري و 30 ). مجموعها 10 للمقرر النظري فقط) واختبار منتصف الفصل (
+2 Assessment
+Art.19] الحدود من الالئحة وليست .) Coordinator = 40 نهائي عملي يدخله 20 له عملي (+
+Components
+مُخترَعة.
+فقط (ومنه الطالب والمقرر EnrollmentId مربوطة بـ CourseworkGrades كل درجة
+[DESIGN
+2 مستقل لها ← ال تُنسب لطالب أو مقرر خطأً. StudentId/CourseId والفصل)، وال يوجد Grade Association
+DECISION]
+. Unique(EnrollmentId, ComponentCode)
+Page 13 / 107

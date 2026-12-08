@@ -1,0 +1,50 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+تأثير كل ميزة جديدة على بيانات الطالب القائمة
+هل يتغير المخطط؟ 1 أثرها في جداول المرحلة 2 ميزة المرحلة
+يشير CourseRecommendationSets (SourceType=Advisor) صف جديد في
+ال توصية المرشد
+لألصل؛ تظهر تلقائيًا في القسم الثاني من شاشة الطالب BasedOnSetId
+ال مرتبطة باألصل؛ تظهر بجانب خطة النظام ImprovementPlans نسخة جديدة في مراجعة خطة التحسين
+وإضافة AdvisingMeetings (Requested ← Scheduled…) تحديث
+ال ؛ يراها AdvisorRecommendations و AdvisingNotes (IsVisibleToStudent) اللقاءات والمالحظات
+الطالب
+؛ RuleOverrides و RegistrationRequests.Mode=Assisted
+ال التسجيل المساعَد واالستثناء
+OverrideId و Enrollments.RegistrationMode
+AbsenceExcuses و AttendanceRecords جداول جديدة:
+واحد على FK إضافة جداول +
+ويغذي 2 ؛ المقيِّم اآللي يُضاف في المرحلة AbsenceThresholdEvents و الغياب واألعذار (كامل)
+Notifications.AbsenceEventId
+5 / 4 / 2 وإشعارات HIGH_ABSENCE
+عرض الطالب لألعمال الفصلية
+إضافة جداول فقط 1 شاشتان جديدتان في وحدة الطالب تقرآن الجداول الجديدة؛ ال تأثير على شاشات المرحلة
+والحضور
+LOW_MIDTERM نوعا الخطر
+ال CHECK ) بإنشائهما؛ قيمهما موجودة في 1 يبدأ الرصد اآللي (المعمول به منذ المرحلة
+HIGH_ABSENCE و
+Enrollments.Status ؛ ثم Enrollments الجديد يرجع إلى AbsenceDecisions جدول
+إضافة جدول فقط قرار الحرمان/االنسحاب
+GradeLetter و
+ثم CourseWithdrawalRequests (AdvisorOpinion، Status، DecisionRef)
+ال قرار االنسحاب من مقرر
+Enrollments.Status=Withdrawn
+Students.ProgramId النتيجة) ثم ( StudentProgramChoices
+ال التشعيب
+صف جديد) ( StudentStudyPlans و
+AcademicWarnings و StudentSemesterSummaries
+ال إغالق الفصل
+والرصد Semesters.ResultsLocked و
+ال ؛ يتغير ما يراه الطالب فورًا دون تعديل واجهته GradePublications.IsPublished النشر
+جداول جديدة) ( ClassSessions/AttendanceRecords/CourseworkGrades
+إضافة جداول فقط إدخال الحضور واألعمال الفصلية
+AdvisorCourseAssignments بصالحية
+وعالقاتها بالجداول القائمة 2 الجداول اإلضافية في المرحلة 13.3
+، ProgramCoordinators، AdvisorCourseAssignments : أربعة لألدوار ( 1.3 عشرة جداول، بتعريفها الحرفي من قاموس
+، AssessmentComponents وستة لألعمال الفصلية والحضور والغياب ( ) AbsenceDecisions، EnrollmentSuspensions
+، CourseworkGrades، ClassSessions، AttendanceRecords، AbsenceExcuses
+سوى العمود المحجوز FK بقيد 1 ال يشير إليها أي جدول من المرحلة .) AbsenceThresholdEvents
+(أو بينها). 1 ؛ وكلها تحمل مفاتيح خارجية صادرة إلى جداول المرحلة Notifications.AbsenceEventId
+ALTER TABLE Notifications ADD : 2 المرحلة Migration تُنفِّذ AbsenceThresholdEvents االستثناء الوحيد: عند إنشاء
+CONSTRAINT FK_Notifications_AbsenceEvent FOREIGN KEY (AbsenceEventId) REFERENCES
+. 1 في كل الصفوف، فال يتغير نوعه وال بياناته وال سلوك المرحلة NULL العمود موجود و . AbsenceThresholdEvents(EventId)
+Page 96 / 107

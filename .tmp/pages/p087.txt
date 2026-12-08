@@ -1,0 +1,46 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+MeetingId int NULL FK→AdvisingMeetings اللقاء المرتبط
+SemesterId int NULL FK→Semesters الفصل المعني
+RecommendationText nvarchar(1000) نص التوصية
+AcknowledgedAt datetime2 NULL وقت اطالع الطالب
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء
+CourseRecommendationSets (Transaction) {S}
+ًلا وال تتحول تعديل المرشد على توصية النظام). التوصية ليست تسجي ( Advisor آلية) أو ( System رأس توصية مقررات لطالب في فصل: إما
+إليه آليًا.
+تأليف) ( Advisor : 2 المرحلة | Recommendation Engine قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+SetId int PK معرّف المجموعة
+StudentId int FK→Students الطالب
+SemesterId int FK→Semesters الفصل المستهدف (عادي أو صيفي)
+SourceType nvarchar(8) System / Advisor
+CreatedByUserId int NULL FK→Users النظام = NULL
+BasedOnSetId int NULL FK→CourseRecommendationSets توصية النظام التي عدّلها المرشد
+nvarchar(1000) مبرر المرشد األكاديمي (إلزامي عند
+Rationale
+NULL ) Advisor
+Active / Superseded /
+Status nvarchar(10) 'Active'
+Withdrawn
+GeneratedAt datetime2 SYSUTCDATETIME()
+CourseRecommendationItems (Transaction) {S}
+ام. المقررات الموصى بها مع النوع واألولوية والسبب؛ وفي توصية المرشد يُبيَّن ما أُضيف أو حُذف أو غُيّرت أولويته مقارنة بتوصية النظ
+Advisor : 2 المرحلة | Recommendation Engine قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+RecItemId int PK معرّف البند
+SetId int FK→CourseRecommendationSets المجموعة
+CourseId int FK→Courses المقرر
+Mandatory / Elective / Retake /
+Kind nvarchar(12)
+Prerequisite / Summer / Improvement
+Priority tinyint = األعلى 1
+, PLAN_NEXT سبب النظام (
+ReasonCode nvarchar(30) , FAILED_RETAKE, PREREQ_FIRST
+)… GRAD_DELAY
+nvarchar(300)
+ReasonText نص السبب/المبرر
+NULL
+nvarchar(12) / Added / Removed في توصية المرشد:
+ChangeType
+NULL Reprioritized / Kept
+Page 87 / 107

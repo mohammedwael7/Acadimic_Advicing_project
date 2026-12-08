@@ -1,0 +1,42 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Departments (Master) {S}
+القسم/الكلية الحاضنة للبرامج والمرشدين والمقررات (األدمن يضيف ويدير).
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+DepartmentId int PK معرّف القسم
+Code nvarchar(20) UQ كود القسم
+NameAr nvarchar(150) االسم بالعربية
+nvarchar(150)
+NameEn االسم باإلنجليزية
+NULL
+IsActive bit 1 تفعيل/إيقاف
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+Divisions (Master) {S}
+). الطالب يُقبل في شعبة ويظل فيها حتى التشعيب على برنامج 9 و 8 الشُّعب الدراسية في المستوى األول (شعبة الرياضيات وشعبة العلوم، مادة
+). ال تُعد برنامجًا وال قسمًا. 11 (مادة
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+DivisionId int PK معرّف الشعبة
+Code nvarchar(20) UQ ) MATH / SCI رمز الشعبة (
+NameAr nvarchar(100) االسم بالعربية (شعبة الرياضيات / شعبة العلوم)
+nvarchar(100) – Science – Mathematics / Science االسم باإلنجليزية (
+NameEn
+NULL حسب التسمية المعتمدة) Biology
+IsActive bit 1
+Programs (Master) {S}
+ألنه يتغير StudyPlans ويتبعه الطالب. عدد الساعات المطلوبة ليس هنا بل في Program Coordinator البرنامج األكاديمي الذي يديره
+بتغير الالئحة.
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+ProgramId int PK معرّف البرنامج
+DepartmentId int FK→Departments القسم الذي يتبعه البرنامج
+Code nvarchar(20) UQ كود البرنامج
+NameAr nvarchar(150) االسم بالعربية
+nvarchar(150)
+NameEn االسم باإلنجليزية
+NULL
+ProgramType nvarchar(10) 'Single' 9 و 1 مزدوج) كما في مادة ( Double منفرد) أو ( Single
+IsActive bit 1 تفعيل/إيقاف
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+Page 71 / 107

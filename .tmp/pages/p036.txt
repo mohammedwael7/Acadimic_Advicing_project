@@ -1,0 +1,27 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.12 Request Course Withdrawal
+] PHASE 2 لجنة شئون التعليم ومجلس الكلية [ / Advisor يطلب) / ( Student Actor
+Supporting /
+—
+System
+) 5.26 )، ومتابعته. (المصدر: 15 طلب االنسحاب من مقرر لسبب اضطراري (مادة Goal
+؛ حتى نهاية األسبوع السادس. Registered تسجيل Preconditions
+. يقدم الطالب الطلب بسبب. 1
+.) DecisionRef يسجّل المرشد رأيه وتُحال الحالة للجنة فالمجلس ( ] PHASE 2 [ . 2 Main Flow
+ويرصد "من"؛ يُعاد التحقق من العبء. Enrollments.Status = Withdrawn . عند الموافقة: 3
+.) 2 المرحلة ، AbsenceDecisions • تجاوز الغياب (قبل اعتماد عذره): رفض؛ االنسحاب بسبب الغياب مسار آخر (
+: رفض. 6 • بعد األسبوع Alternative Flows
+• اإلخالل بالحد األدنى للعبء: رفض.
+Validation &
+المهلة والغياب والعبء تُفحص عند التقديم.
+Failures
+.) 1 المرحلة ( Pending طلب Postconditions
+لتسجيالته. Student Permissions
+. INSERT: CourseWithdrawalRequests، AuditLogs Database Effects
+Course Withdrawal، Withdrawal Business Rules
+CourseWithdrawalRequests، Enrollments Entities
+GET ؛ Pending والعبء والغياب ثم إنشاء طلب ) WITHDRAW_LAST_WEEK فحص األسبوع ( : POST /withdrawal - requests
+Backend Logic
+ممنوع من واجهة الطالب. Enrollments.Status لمتابعة الحالة. تغيير
+] PHASE 1 زر انسحاب على المقرر المسجَّل مع نموذج سبب؛ شارة حالة الطلب؛ رسالة صريحة عند فوات المهلة. [ Frontend Behavior
+Page 36 / 107

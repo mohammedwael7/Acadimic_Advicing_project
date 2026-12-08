@@ -1,0 +1,31 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.3 View System & Advisor Recommendations
+Student Actor
+Supporting /
+Recommendation Engine (System)
+System
+) 5.16 رؤية المقررات الموصى بها آليًا والموصى بها من المرشد كقسمين منفصلين مع األسباب. (المصدر: Goal
+ولديه خطة ومرشد. Active الطالب Preconditions
+. Recommended Courses . يفتح الطالب 1
+مرتبة باألولوية والنوع (إجباري/اختياري/إعادة/متطلب/صيفي) والسبب. System - Recommended . يرى 2
+Main Flow
+إن وُجدت) باإلضافات والحذف والمبرر. ( Advisor Recommendations . يرى 3
+)؛ اإلضافة ال تعني تسجي ًلا . 5.2 . يضيف مقررًا منها لعملية التسجيل ( 4
+• ال توصية مرشد: يظهر قسم النظام فقط.
+Alternative Flows
+مخفية مع سجل. : Superseded • توصية قديمة
+Validation &
+—
+Failures
+ال تغيير. Postconditions
+لنفسه. Student Permissions
+. CourseRecommendationSets/Items (Status = Active) قراءة فقط: Database Effects
+Distinct Views، Recommendation ≠ Registration، System Recommendation، Advisor Not Gatekeeper Business Rules
+CourseRecommendationSets، CourseRecommendationItems Entities
+لفصل التسجيل مع بنودها SourceType (System/Advisor) يعيد المجموعة النشطة لكل GET /students/{id}/recommendations
+Backend Logic
+ويُقرأ هنا بال تغيير. 2 تُنشأ في المرحلة Advisor . مجموعة 5.15.1 التوليد عبر .) Kind، Priority، ReasonCode/Text، ChangeType (
+قسم ( ] PHASE 1 دون تسجيل. [ 5.2 قسمان منفصالن بعنوانين ثابتين؛ ال دمج وال إخفاء لتوصية النظام؛ زر "إضافة للتسجيل" ينقل المقرر إلى مسودة
+Frontend Behavior
+) 2 المرشد يظهر فارغًا حتى المرحلة
+Page 27 / 107

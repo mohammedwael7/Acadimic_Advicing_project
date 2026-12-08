@@ -1,0 +1,5 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) Graduation Tracking تتبع التخرج ( 4.4
+لتخرج الفعلي يُحسب التقدم لكل فئة من المقررات الناجحة ضمن الخطة الحالية فقط، وتُستخرج المتطلبات المتبقية، وتُقيَّم األهلية والشرف. تسجيل ا
+. 1 أو للتحميل في المرحلة 2 إجراء للمرحلة ) GraduationDate و Status = Graduated (
+Page 20 / 107

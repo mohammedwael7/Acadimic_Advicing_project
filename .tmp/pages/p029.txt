@@ -1,0 +1,29 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.5 View Graduation Progress
+Student Actor
+Supporting /
+Academic Rules Engine
+System
+) 5.4 معرفة نسبة التقدم نحو التخرج والمتبقي في كل فئة. (المصدر: Goal
+للطالب خطة حالية. Preconditions
+من المقررات الناجحة ضمن الخطة. ) University 8، College 30، Major 108، Elective . يحسب النظام الساعات المنجزة لكل فئة ( 1
+. 100 المطلوب × Σ المنجز، المطلوب) ÷ ( Progress% = Σ min . 2
+. يستخرج المتبقي: ساعات كل فئة، المقررات اإللزامية غير المجتازة، التدريب والبحثين. 3 Main Flow
+بال رسوب). 3.0 والشرف (≥ ) CGPA ≥ 1.0 س.م.، 146 . يقيّم األهلية ( 4
+. يعرض أشرطة التقدم وقائمة المتبقي. 5
+• ال خطة حالية: رسالة بذلك.
+. Admin • مجموع حدود الفئات ≠ إجمالي الساعات: تحذير بيانات للـ Alternative Flows
+• مقررات خارج الخطة ال تُحتسب.
+Validation &
+. TotalRequiredCredits مجموع ساعات الفئات يساوي
+Failures
+ال تغيير. Postconditions
+لنفسه. Student Permissions
+قراءة فقط. Database Effects
+Graduation Progress، Graduation Eligibility، Honors، Data Access Boundaries Business Rules
+StudyPlans، GraduationRequirements، RequirementCategories، StudyPlanCourses، Enrollments Entities
+تجميع الساعات المكتسبة لكل : GET /students/{id}/progress ← GraduationProgressService (Domain Service)
+، Categories، Remaining، Eligibility المنجز، المطلوب)، حساب النسبة، وإرجاع كائن واحد ( ( min اقتطاع بـ ، CategoryId Backend Logic
+.) Calculated، 8.5 ال تخزين للنتيجة ( .) HonorsEligible
+] PHASE 1 ؛ بطاقتا األهلية والشرف؛ رسالة "ال خطة حالية" عند غيابها. [ Study Plan أشرطة تقدم لكل فئة وشريط عام؛ قائمة المتبقي مع روابط إلى Frontend Behavior
+Page 29 / 107

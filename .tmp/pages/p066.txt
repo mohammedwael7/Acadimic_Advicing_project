@@ -1,0 +1,67 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Frontend Backend Database القاعدة
+من األربعة، Not Null، Check (RoleName
+تجربة فقط ) FluentValidation كامل ( Validation Email، Term/Status، StudyPlans صيغة Domain Integrity
+Default برنامج أو شعبة)،
+واحد لكل Draft مرشد حالي واحد،
+(طالب، فصل)، خطة حالية واحدة، إنذار
+— ًلا ثم ينشئ الجديد يغلق القديم أو خط دفاع أخير) ( Filtered Unique
+فعّال واحد، خطر مفتوح واحد لكل (طالب،
+DedupKey نوع، نطاق)،
+⇒ Confirmed للحاالت المسموحة (مثل Check
+إخفاء األزرار غير ⇒ ConfirmedAt، Assisted
+صريح State Machine Valid Status Transitions
+الصالحة ⇒ AssistReason، Resolved
+) ResolvedAt
+، Prerequisites، Credit Load
+والخدمات (منطق يعتمد على تاريخ Rules Engine
+عرض النتائج فقط — ، Levels، Summer، Plan
+ومعامالت متغيرة)
+التخرج ، CGPA
+واتساق Prerequisites منع دورات
+— ومقارنة المجاميع Graph traversal للذاتية فقط CHECK
+MinCredits مجموع
+إلزامي مع JOIN
+AdvisorCourseAssignments
+— — وصول المرشد لمقرر
+في OfferingId على ) RevokedAt IS NULL (
+Advisor لمقرر؛ ال يكفي دور Endpoint كل
+) SessionId, OfferingId مركب ( FK
+FK و ) EnrollmentId, OfferingId و(
+في ) OfferingId, CourseId, SemesterId (
+تحقق انطباق المكوّن وحدوده وحالة التسجيل وقفل , Unique(SessionId ؛ Enrollments
+عرض الحدود اتساق الحضور والدرجات
+الفصل , EnrollmentId)، Unique(EnrollmentId
+CHECK 0 ≤ Score ؛ ) ComponentCode
+CHECK ؛ MaxScoreAtEntry ≤
+ExcuseId ⇒ Status=Absent
+— سحب ثم إعادة إسناد Filtered Unique (RevokedAt IS NULL) إسناد نشط واحد لكل (مرشد، طرح)
+داخل Absence Evaluator Idempotent ؛ Unique(EnrollmentId, ThresholdCode)
+— وقائع الغياب
+مع الحضور Transaction CHECK Status
+فحص عند التأكيد بحالة الفترة وقت التأكيد
+عرض الحالة — نافذة التسجيل والسعة
+Concurrency Token مع Capacity و
+في Enrollments + Audit تأكيد +
+— Transaction عند التأكيد Consistency
+واحدة Transaction
+إخفاء قدرات غير
+ملكية + سبب إلزامي للنيابة والتجاوز + Policies — الصالحيات والتفويض
+مصرَّح بها
+) Indexing الفهارس ( 8.8
+؛ كل فهرس يبطّئ الكتابة ) Dashboards ومسارات FKs تنشئ فهارس تلقائيًا. المدرج هنا فقط ما له استعالم واضح ( Unique و PK
+ويستهلك مساحة، والقراءة هنا أهم من الكتابة.
+Table Columns Type Why / Query
+UserRoles RoleId NC البحث العكسي: كل مستخدمي دور معين
+Programs DepartmentId NC FK index
+Semesters Status NC إيجاد الفصل الجاري/المطروح
+Courses DepartmentId NC FK index
+معرفة المقررات التي تعتمد على مقرر معين
+CoursePrerequisites PrerequisiteCourseId NC
+) Impact analysis (
+StudyPlanCourses CourseId NC معرفة الخطط التي تحتوي مقررًا
+StudyPlanCourses StudyPlanId, CategoryId NC حساب التقدم لكل فئة ومجموعات االختيار
+Students ProgramId, Status NC قوائم الطالب النشطين لكل برنامج وتقارير المنسق
+Students AdmissionSemesterId NC تقارير الدفعات / FK index
+Advisors DepartmentId NC FK index
+Page 66 / 107

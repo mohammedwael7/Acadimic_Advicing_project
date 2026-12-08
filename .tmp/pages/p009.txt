@@ -1,0 +1,63 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+المعامل القابل للضبط عند الفشل الفحص RuleCode
+— Fail Level Restriction LEVEL
+— Fail No Repeat of Passed Course ALREADY_PASSED
+قابل لـ ( Fail PREREQ /
+— ال مقرر ومتطلبه معًا) +( Prerequisites Passed
+للمتخرجين) Override PREREQ_SAME_TERM
+، MIN/MAX_CREDIT_LOAD س.م. بـ 3 زيادة ( Fail 6 أو مراقب؛ CGPA<1.0 عند 14 ؛ Credit Load Limit (14 – 19 CREDIT_MIN /
+SUMMER_MAX_CREDITS ) Override صيفي) CREDIT_MAX
+PlanElectiveGroups Fail ضمن مجموعة الخطة Elective Selection ELECTIVE_GROUP
+في *_ SUMMER
+Fail ) 3.6 أهلية الصيفي (قسم SUMMER_ELIGIBLE
+AcademicRules
+— للعلم فقط) ( Warning المقرر مؤهَّل لكنه خارج توصيات النظام/المرشد NOT_RECOMMENDED
+) Seed المبدئية ( AcademicRules قيم
+IsOfficial المصدر القيمة RuleCode
+MIN_CREDIT_LOAD /
+1 Art.14(1) 14 / 19
+MAX_CREDIT_LOAD
+MAX_CREDIT_LOAD_LOW_CGPA /
+1 Art.14(3)، 22(2) 14 / 14
+PROBATION_CREDIT_LOAD
+1 Art.14(2) ) Override (بـ 3 LAST_SEMESTER_EXTRA_CREDITS
+1 Art.6 6 SUMMER_MAX_CREDITS
+LOW_CGPA_THRESHOLD /
+1 Art.20(5)، 22 1.0 / 1.0
+MIN_CGPA_GRADUATION
+1 Art.21 3.0 HONORS_CGPA
+TOTAL_CREDITS / UNIV / COLLEGE /
+1 Art.9 146 / 8 / 30 / 108
+MAJOR
+مقررات/س.م.) / ( LEVEL2_MIN
+1 Art.10(2 – 4) 8 (24) / 10 (30) / 10 (30)
+LEVEL3_MIN / LEVEL4_MIN
+1 Art.17 بال عذر مقبول) ، PlannedSessions (من 25 MAX_ABSENCE_PCT
+ABSENCE_NOTICE_1_COUNT /
+0 متطلب المشروع (غيابات بال عذر مقبول) 5 / 4 / 2 ABSENCE_NOTICE_2_COUNT /
+ABSENCE_EXCUSE_COUNT
+0 يحتاج تأكيدًا غير محدد) ( NULL ABSENCE_EXCUSE_DEADLINE_DAYS
+في ( Art.19 COURSEWORK_MAX: ORAL /
+1 (له عملي) 10 / — / 10 (نظري)؛ 10 / 10 / 10
+) AssessmentComponents PERIODIC / MIDTERM
+MIN_PASS_TOTAL_PCT /
+1 Art.19(5 – 6) 60 / 30
+MIN_PASS_FINAL_THEORY_PCT
+ADD_DROP_LAST_WEEK /
+1 Art.15، 18 1 / 6 / 7 WITHDRAW_LAST_WEEK /
+MIDTERM_WEEK
+MAX_SUSPENSION_SEMESTERS /
+1 Art.10(6 – 7) 4 / 2
+MAX_ABSENCE_SEMESTERS
+0 لم تحدده الالئحة غير محدد) ( NULL MAX_COURSES_PER_TERM
+0 افتراض 0 SUMMER_ONLY_FOR_RETAKE
+0 ) 2 ( 20 تفسير مادة FailOnce_PlusPass CGPA_FAIL_COUNT_MODE
+RISK_CGPA_DROP_MARGIN /
+RISK_REPEAT_FAIL_COUNT /
+0 افتراض قابل للضبط 0.30 / 2 / 50 / 20
+RISK_MIDTERM_PCT /
+RISK_ABSENCE_EARLY_PCT
+ALREADY_PASSED ألن التسجيل وتوصيات الطالب يعتمدان عليه. قاعدتا 1 ًلا في المرحلة محرك القواعد يُنفَّذ كام ] PHASE 1 [
+، فال استثناءات فعالة إلى أن يُفعَّل 1 فارغ في المرحلة ( RuleOverrides تقرأ CREDIT_MAX ؛ و Enrollments تقرآن PREREQ و
+ير في المحرك). دون تغي 2 في المرحلة Override
+Page 9 / 107

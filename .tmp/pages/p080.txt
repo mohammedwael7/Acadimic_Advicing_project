@@ -1,0 +1,45 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+nvarchar(300) سبب التسجيل المساعَد (إلزامي عند
+AssistReason
+NULL ) Assisted
+؛ Draft / Confirmed / Cancelled
+Status nvarchar(15) 'Draft' ال يُعدَّل (التعديل = إضافة/حذف Confirmed
+) AddDrop خالل
+TotalCreditsAtSubmission tinyint NULL لمجموع الساعات عند التأكيد Snapshot
+decimal(3,2)
+CgpaAtSubmission للمعدل التراكمي عند التأكيد Snapshot
+NULL
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+RegistrationRequestItems (Transaction) {D}
+أو ال ينتمي لمنهج الطالب ولو أُوصي ) CourseOfferings المقررات المختارة (من الطالب) داخل عملية تسجيل؛ ال يُضاف مقرر لم يُطرح (
+به.
+— : 2 إنشاء/تعديل | الكاتب: الطالب | المرحلة — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+ItemId int PK معرّف
+RequestId int FK→RegistrationRequests الطلب
+CourseId int FK→Courses المقرر المطلوب
+اختيار = NULL التوصية التي اختير منها المقرر (
+SourceRecItemId int NULL FK→CourseRecommendationItems
+حر ضمن المؤهَّل)
+RegistrationValidationResults (Historical) {S}
+يمنع التأكيد. تُحفظ للتفسير والتدقيق. Fail ورسالة. أي RuleCode مع Pass / Warning / Fail لكل تحقق: Rules Engine نتائج
+— : 2 المرحلة | Rules Engine قراءة (نتائج التحقق) | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+ValidationId bigint PK معرّف
+RequestId int FK→RegistrationRequests الطلب
+ItemId int NULL FK→RegistrationRequestItems على الطلب كله) = NULL المادة المعنية (
+PREREQ | CREDIT_LOAD |
+RuleCode nvarchar(50) ALREADY_PASSED | DUPLICATE
+| NOT_IN_PLAN ...
+Severity nvarchar(10) Pass | Warning | Fail
+Message nvarchar(500) الرسالة المعروضة
+ValidatedAt datetime2 SYSUTCDATETIME() وقت الفحص
+Enrollments (Core) {S}
+كل محاولة طالب في مقرر في فصل (عادي أو صيفي) = صف دائم، وهو الربط الوحيد بين الطالب والمقرر. الرسوب ال يحذف المحاولة واإلعادة
+كالهما AttendanceRecords والحضور في CourseworkGrades محاولة جديدة؛ ال استبدال تلقائي. درجات األعمال الفصلية في
+. CGPA فال يمكن نسبهما لطالب أو مقرر آخر. مصدر السجل األكاديمي و Enrollment Id مرتبط بـ
+للدرجات | المرحلة Data Loader الكاتب: تسجيل الطالب + | Add/Drop قراءة (المنشور) + إنشاء بالتسجيل و — : الطالب 1 الوصول في المرحلة
+Coordinator/Admin : النظام + 2
+Page 80 / 107

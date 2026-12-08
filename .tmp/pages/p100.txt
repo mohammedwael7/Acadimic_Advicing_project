@@ -1,0 +1,46 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+ProgramCoordinatorId int PK معرّف التكليف
+ProgramId int FK→Programs البرنامج
+UserId int FK→Users ) ProgramCoordinator المستخدم المنسق (دوره
+EffectiveFrom date بداية التكليف
+EffectiveTo date NULL حالي) = NULL نهاية التكليف (
+Table Columns Type Why / Query
+ProgramCoordinators ProgramId, EffectiveTo NC إيجاد المنسق الحالي للبرنامج
+ProgramCoordinators UserId NC FK index
+صالحية ← ) CourseOfferings إسناد مرشد لطرح مقرر ( — AdvisorCourseAssignments (Supporting)
+AdvisorAssignments إدخال األعمال والحضور؛ منفصل عن
+Advisors صريحة بين N:M إسناد المنسق لمقرر مطروح (في فصل محدد) إلى مرشد ليدير األعمال الفصلية والحضور لطالبه. عالقة
+إرشاد الطالب). ال يعطي اإلسناد أي اطالع على سجل الطالب ( AdvisorAssignments منفصلة تمامًا** عن ** ، CourseOfferings و
+األكاديمي.
+Column Type Key Default Purpose
+AssignmentId int PK معرّف اإلسناد
+AdvisorId int FK→Advisors المرشد المسؤول عن المقرر
+المقرر في الفصل؛ يحدد الطالب عبر
+OfferingId int FK→CourseOfferings
+Enrollments.OfferingId
+AssignedByUserId int FK→Users ) Admin الذي أسند (أو Program Coordinator
+AssignedAt datetime2 SYSUTCDATETIME()
+سحب اإلسناد (تبقى السجالت المسجَّلة سابقًا وال يُسمح
+RevokedAt datetime2 NULL
+بتعديل جديد)
+RevokedByUserId int NULL FK→Users من سحب اإلسناد
+nvarchar(300)
+Note
+NULL
+Table Columns Type Why / Query
+AdvisorCourseAssignments AdvisorId, RevokedAt NC ) My Courses مقررات المرشد الحالية (
+مع Filtered Unique
+AdvisorId
+AdvisorCourseAssignments OfferingId, RevokedAt من يدير المقرر؛ ومنع تكرار اإلسناد
+RevokedAt IS (
+) NULL
+Enrollments قرار الحرمان/االنسحاب بمرجع قرار ← يرجع إلى — AbsenceDecisions (Historical)
+) 1 كلها قائمة في المرحلة ( AbsenceExcuses و AbsenceThresholdEvents و
+Coordinator/Admin % بال عذر مقبول (محروم) أو بعذر مقبول (منسحب) أو بال إجراء. يسجله 25 القرار األكاديمي النهائي عند بلوغ
+. Transaction في Enrollments بمرجع قرار الجهة المختصة، ثم يُطبَّق على
+Column Type Key Default Purpose
+DecisionId int PK معرّف القرار
+EnrollmentId int FK→Enrollments التسجيل
+EventId bigint FK→AbsenceThresholdEvents التي استدعت القرار PCT_25 واقعة
+Page 100 / 107

@@ -1,0 +1,45 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+وقائع بلوغ حدود الغياب (مرة واحدة لكل حد) ← مصدر اإلنذارات — AbsenceThresholdEvents (Historical)
+PCT_25 وطابور
+%). صف واحد لكل (تسجيل، حد) وهو آلية منع تكرار اإلشعار وتتبّع التصحيح. 25 غيابات أو 5 ، 4 ، 2 واقعة بلوغ حد غياب لتسجيل (
+Column Type Key Default Purpose
+EventId bigint PK معرّف الواقعة
+EnrollmentId int FK→Enrollments التسجيل
+؛ ABS_2 / ABS_4 / ABS_5 / PCT_25
+ThresholdCode nvarchar(10)
+Unique(EnrollmentId, ThresholdCode)
+تراجع العد ّ بتصحيح) / ( Active / Cleared
+Status nvarchar(10) 'Active'
+عولج بقرار) ( Resolved
+ReachedAt datetime2 SYSUTCDATETIME() أول بلوغ
+UnexcusedAtEvent smallint الغيابات بال عذر مقبول وقت البلوغ
+PlannedSessionsAtEvent smallint NULL المقام وقتها
+decimal(5,2)
+AbsencePctAtEvent إن لم يُحدد المقام) NULL النسبة وقتها (
+NULL
+NotifiedAt datetime2 NULL وقت إنشاء إشعار هذا الحد (مرة واحدة)
+آخر موعد لتقديم العذر (غير محدد في الالئحة؛ يضبطه
+ExcuseDueDate date NULL
+) Admin
+ClearedAt datetime2 NULL
+Table Columns Type Why / Query
+AbsenceThresholdEvents EnrollmentId, ThresholdCode Unique واقعة واحدة لكل حد
+AbsenceThresholdEvents ThresholdCode, Status NC الجاهزة للقرار PCT_25 طابور حاالت
+مكونات التقييم المستمر وحدودها لكل طرح مقرر ← مرجع — AssessmentComponents (Reference)
+CourseworkGrades
+. 10 (للمقرر النظري فقط)، منتصف الفصل 10 ، دوري 10 : شفهي 19 مكوّنات األعمال الفصلية (التقييم المستمر) وحدودها العظمى وفق مادة
+الحدود مأخوذة من الالئحة وتُعدَّل باإلعداد ال بالكود.
+Column Type Key Default Purpose
+ComponentCode nvarchar(15) PK ORAL / PERIODIC / MIDTERM
+NameAr nvarchar(60) شفهي / دوري / اختبار منتصف الفصل
+decimal(5,2)
+MaxScoreTheory ) 30 = 10 ، 10 ، 10 الحد األقصى في مقرر نظري فقط (
+NULL
+decimal(5,2) 10 للدوري، NULL شفهي، 10 الحد األقصى في مقرر له عملي (
+MaxScorePractical
+NULL ) 40 عملي نهائي = 20 + 20 منتصف =
+DisplayOrder tinyint
+IsActive bit 1
+) Services و APIs ( Backend امتداد الـ 13.4
+(ال تتطلب إعادة كتابة): 1 نقاط امتداد جاهزة من المرحلة
+Page 104 / 107

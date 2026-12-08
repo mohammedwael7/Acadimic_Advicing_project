@@ -1,0 +1,27 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.11 Register Summer Courses
+Student Actor
+Supporting /
+Academic Rules Engine، Notification Service
+System
+) 5.23 – 5.22 ساعات. (المصدر: 6 ّ تسجيل مقررات الصيف ضمن فترتها وحد Goal
+.) 5.15.1 ؛ الطالب مؤهَّل؛ توصيات الصيف مُولَّدة ( Summer Open فترة Preconditions
+ويرى توصيات النظام والمرشد. Summer Registration . يفتح الطالب 1
+. يختار مقررات مطروحة صيفًا. 2
+س.م.، السعة). SUMMER_ELIGIBLE، PREREQ، LEVEL، ≤ 6 . يتحقق النظام ( 3 Main Flow
+في الفصل الصيفي (محاولة جديدة). Enrollment . يؤكد فيُنشأ 4
+. إشعار تأكيد. 5
+. Fail س.م.: 6 • تجاوز
+• إغالق الفترة: رفض. Alternative Flows
+.] PHASE 2 • مساعدة المرشد (التسجيل المساعَد): [
+Validation &
+بحدود الصيف. 5.2 كما في
+Failures
+. Registered صيفية Enrollments Postconditions
+لنفسه. Student Permissions
+. INSERT: RegistrationRequests، RegistrationRequestItems، Enrollments، RegistrationValidationResults Database Effects
+Summer Credit Limit، Summer Eligibility، Attempts Model Business Rules
+RegistrationRequests، Enrollments، CourseOfferings، RegistrationPeriods Entities
+) ال في الخدمة. 6 حد ، SUMMER_ELIGIBLE ؛ الفرق في مجموعة القواعد ( PeriodType = Summer مع 5.2 المسار نفسه لـ Backend Logic
+] PHASE 1 [ .) 14 وبال حد أدنى 6 حد ( Summer بوضع 5.2 الشاشة نفسها لـ Frontend Behavior
+Page 35 / 107

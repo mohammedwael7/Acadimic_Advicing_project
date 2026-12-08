@@ -1,0 +1,51 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+CourseId int FK→Courses المقرر التابع
+ومنع الدورات في الـ CHECK ≠ CourseId المتطلب السابق؛
+PrerequisiteCourseId int FK→Courses
+Backend
+EffectiveFromSemesterId int FK→Semesters أول فصل يسري فيه
+EffectiveToSemesterId int NULL FK→Semesters ساري) = NULL آخر فصل (
+IsActive bit 1
+StudyPlans (Core) {S}
+لبرنامج أو لشعبة المستوى األول. تُنشأ مرة وتُعاد استخدامها لكل الدفعات؛ التغيير الجوهري = نسخة ) Curriculum Version نسخة منهج (
+.) 29 جديدة بتاريخ سريان، فيبقى الطالب القدامى على نسختهم والجدد على الجديدة (مادة
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+StudyPlanId int PK معرّف الخطة
+لخطة شعبة NULL )؛ 4 – 2 البرنامج (لخطط المستويات
+ProgramId int NULL FK→Programs أحد : CHECK المستوى األول.
+فقط ProgramId/DivisionId
+PlanName nvarchar(150) اسم/نسخة الخطة
+DivisionId int NULL FK→Divisions شعبة المستوى األول (لخطة المستوى األول المشتركة)
+, Unique(ProgramId/DivisionId رقم النسخة؛
+VersionNo smallint 1
+) VersionNo
+nvarchar(100)
+RegulationRef الدفعة/العام) ًلا الالئحة التي تحكم النسخة (مث
+NULL
+EffectiveToSemesterId int NULL FK→Semesters ساري) = NULL آخر فصل تقبل فيه دفعات جديدة (
+Status nvarchar(10) 'Draft' Draft / Active / Retired
+؛ تهيأ حسب 9 وفق مادة 146 إجمالي الساعات المطلوبة (
+TotalRequiredCredits smallint 146
+النسخة)
+EffectiveFromSemesterId int FK→Semesters أول فصل تسري فيه الخطة
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+StudyPlanCourses (Supporting) {S}
+ألنه ال Composite PK مع بيانات العالقة: الفئة، إلزامي/اختياري، المستوى والترم الموصى به. Course و StudyPlan بين Junction
+يوجد جدول آخر يشير إليه.
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+StudyPlanId int PK FK→StudyPlans الخطة
+CourseId int PK FK→Courses المقرر
+داخل هذه )…/ University/College/Major الفئة (
+CategoryId int FK→RequirementCategories
+الخطة
+= اختياري (ضمن 0 = إجباري في هذه الخطة؛ 1
+IsRequired bit 1
+) ElectiveGroupId
+مجموعة االختيار إن كان اختياريًا (مثل: مقرران من ستة
+ElectiveGroupId int NULL FK→PlanElectiveGroups
+ثقافية)
+Page 75 / 107

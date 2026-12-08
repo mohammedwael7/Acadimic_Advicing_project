@@ -1,0 +1,67 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+مالحظات القرار الصيغة / المنطق Attribute
+Calculated +
+والراسب ال يُحتسبان Withdrawn ساعات المقررات المميزة التي لها محاولة ناجحة Σ Earned Credit Hours
+Snapshot
+Calculated + : عدد/ساعات الناجح من المستوى السابق (بدون 10 حسب مادة
+عند اإلغالق Students.AcademicLevel Academic Level
+Snapshot الجامعة) واستيفاء كل مقررات ما قبله
+خارج الخطة ال يُحتسب Calculated المكتسب مقيّدًا بمقررات الخطة وفئتها Earned In Category
+max(0, TotalRequiredCredits − Σ Remaining Credit
+Calculated
+) min(Earned، MinCredits) Hours
+× Σ min(Earned، MinCredits) ÷ Σ MinCredits Graduation Progress
+Calculated
+100 %
+Calculated + من 2 / 1 ؛ إنذار CGPA ≥ 1.0 إن GOOD
+) 14 أو 19 ( MaxCreditLoad يحدد Academic Standing
+Snapshot عند االستمرار DISMISSAL ؛ AcademicWarnings
+AcademicStandings من لألخير بـ 3 ؛ + MaxCreditLoad ≤ العبء ≤ 14
+Calculated Allowed Credit Range
+RegistrationPeriods و للصيفي 6 ؛ Override
+مقررات منهج الطالب غير المجتازة ومطروحة ومتطلباتها
+يغذي التوصية والتحقق معًا Calculated Eligible Courses
+مجتازة وبمستوى مسموح ومتاحة في الفترة
+؛ يحفظ CourseRecommendationItems Stored (Snapshot System
+ترتيب المؤهَّل: إجباري الفصل، إعادة، متطلب أو ًلا ، اختياري
+سبب التوصية وقتها ) Superseded مع Recommendation
+Calculated + عدد مرات الرسوب، ساعات مكتسبة مقابل المتوقع، ، CGPA
+وقت الرصد AcademicRisks.MetricValue Risk Metrics
+Snapshot الغياب ، Midterm
+Expected Graduation
+[DESIGN ASSUMPTION] Calculated ⌉ 19 المتبقي ÷ متوسط آخر فصلين محدودًا بـ ⌈ الفصل الحالي +
+Semester
+يحفظ ما تطلبه مادة ( Enrollments.AttemptNo
+Stored عدد محاوالت المقرر Attempt Number
+) 2 بند 20
+التطبيع والتكرار المقصود 8.6
+؛ الفئة في Enrollment ال في GradeScales في IsPassing اسم المقرر أو المرشد؛ Enrollment ال يخزن : 3 NF التصميم عند
+Snapshots والتكرار المقصود الوحيد هو . CoursePrerequisites ؛ المتطلب في StudyPlanCourses
+واحدة): Transaction في StudentStudyPla ns كمفتاح نطاق يُحدَّث مع Students.ProgramId (و
+الحفاظ على االتساق السبب الموضع
+تُنشأ بوظيفة إغالق الفصل فقط؛ التصحيح يعيد الحساب ، StudentSemesterSummaries (GPA، CGPA
+سجل رسمي لنهاية الفصل وسرعة التقارير
+بتدقيق المستوى) ، Standing الساعات،
+RegistrationRequests.TotalCreditsAtSubmission
+Confirmed ال تُعدَّل بعد تفسير التحقق كما رآه النظام
+/ CgpaAtSubmission
+Enrollments.CreditHoursAtEnrollment /
+تُعبأ آليًا حماية التاريخ من تغيير ساعات المقرر أو السلم
+GradePoints / TotalScorePct / AttemptNo
+AssessmentComponents يُعبأ آليًا من الحد األقصى وقت اإلدخال إن تغيّر إعداد المكوّن CourseworkGrades.MaxScoreAtEntry
+، AbsenceThresholdEvents (UnexcusedAtEvent
+فقط Status ال تُعدَّل؛ التصحيح يغيّر تفسير سبب اإلشعار كما كان وقتها بعد أي تصحيح
+) PlannedSessionsAtEvent، AbsencePctAtEvent
+، AcademicWarnings.CgpaAtIssue
+تُعبأ وقت اإلصدار/الرصد توثيق سبب اإلنذار/الخطر
+AcademicRisks.MetricValue
+تُعبأ وقت اإلرسال إن تغيّر البريد ًلا ما أُرسل إليه فع Notifications.ToEmail
+تحديث عند إغالق الفصل والتشعيب فقط مفتاح نطاق وفلترة سريعة Students.AcademicLevel / ProgramId
+) Backend مقابل Database أين تُفرض القواعد ( 8.7
+الحضور، تكامل Unique(EnrollmentId، ThresholdCode)، CHECK القواعد الخاصة بالحضور والغياب واألعمال الفصلية واألعذار (
+. 2 الجلسات…) تُنفَّذ مع جداول المرحلة
+Frontend Backend Database القاعدة
+Cascade Delete بدون ( PK، Unique، FK
+قوائم اختيار صالحة رسائل واضحة عند التكرار أو غياب المرجع Entity / Referential Integrity
+على السجالت األكاديمية)
+Page 65 / 107

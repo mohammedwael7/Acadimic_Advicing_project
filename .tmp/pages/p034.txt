@@ -1,0 +1,29 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.10 Request Advising Meeting (Optional)
+Academic Advisor [PHASE 2] يطلب) / ( Student Actor
+Supporting /
+Notification Service
+System
+) 5.8 طلب لقاء اختياري (ال شرط لرؤية التوصيات أو الخطة) ومتابعته وعرض ما شاركه المرشد. (المصدر: Goal
+للطالب مرشد حالي. Preconditions
+. RiskId بموضوع إلزامي، وقد يرتبط بـ ) Requested . ينشئ الطالب طلب لقاء ( 1
+مع مالحظات Completed ويُخطَر الطالب؛ إعادة جدولة/إلغاء بسبب؛ Scheduled يحدد المرشد الموعد والمكان فتصير ] PHASE 2 [ . 2
+Main Flow
+. NoShow وتوصيات؛
+.) AcknowledgedAt وتوصياته ويؤكد اطالعه ( ) IsVisibleToStudent . يرى الطالب ما شاركه المرشد ( 3
+• ال لقاء: ال يتأثر الوصول ألي توصية.
+Alternative Flows
+. Append - only • المالحظات تُكتب خارج لقاء وهي
+Validation &
+بال موعد: مرفوض؛ اإللغاء بسبب. Scheduled/Completed
+Failures
+.) 1 المرحلة ( AdvisingMeetings Requested Postconditions
+لطلباته؛ يرى المالحظات المشاركة فقط. Student Permissions
+. UPDATE: AdvisorRecommendations.AcknowledgedAt للمرشد)؛ Notifications +( INSERT: AdvisingMeetings Database Effects
+Meetings Optional (4.3) Business Rules
+AdvisingMeetings، AdvisingNotes، AdvisorRecommendations، Notifications Entities
+فقط؛ IsVisibleToStudent = 1 يعيد GET /students/{id}/notes ؛ GET /meetings و POST /meetings (Subject، RiskId?)
+Backend Logic
+. POST /advisor - recommendations/{id}/acknowledge
+] PHASE 1 [ . 2 نموذج موضوع بسيط وقائمة طلبات بحاالتها؛ قسم "مالحظات وتوصيات المرشد" يظهر فارغًا حتى المرحلة Frontend Behavior
+Page 34 / 107

@@ -1,0 +1,49 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+, SessionId ان مركبان ( FK نسخة تحقق:
+OfferingId int FK→CourseOfferings ) EnrollmentId, OfferingId و( ) OfferingId
+يضمنان أن الجلسة والتسجيل لنفس الطرح
+Status nvarchar(8) Present / Absent
+ال إال مع : CHECK العذر المقدَّم لهذا الغياب (
+ExcuseId int NULL FK→AbsenceExcuses
+) Absent
+RecordedByUserId int FK→Users
+RecordedAt datetime2 SYSUTCDATETIME()
+UpdatedByUserId int NULL FK→Users ) AuditLogs تصحيح الحق (يُدقَّق في
+UpdatedAt datetime2 NULL
+Table Columns Type Why / Query
+AttendanceRecords SessionId, EnrollmentId Unique حضور واحد لكل جلسة وتسجيل
+NC (INCLUDE
+AttendanceRecords EnrollmentId, Status حساب الغياب بال عذر لتسجيل
+ExcuseId)
+AttendanceRecords ExcuseId NC الغيابات المشمولة بعذر
+أعذار الطالب ومراجعتها ← تستبعد غيابًا من الحساب عند القبول — AbsenceExcuses (Transaction)
+. AttendanceRecords.ExcuseId عذر يقدمه الطالب لغياب أو أكثر في تسجيل واحد، وحالة مراجعته. يربط الغيابات المشمولة عبر
+Column Type Key Default Purpose
+ExcuseId int PK معرّف العذر
+EnrollmentId int FK→Enrollments التسجيل المعني
+Reason nvarchar(1000) نص العذر
+nvarchar(300)
+AttachmentRef مرجع مستند داعم
+NULL
+ABS_5 حد الغياب الذي طلب العذر (
+RequestedByEventId bigint NULL FK→AbsenceThresholdEvents
+عادةً)
+Pending / Approved / Rejected
+Status nvarchar(10) 'Pending'
+/ Withdrawn
+SubmittedAt datetime2 SYSUTCDATETIME()
+SubmittedByUserId int FK→Users الطالب (أو منفِّذ نيابة ً بسبب موثق)
+من سجّل القرار
+ReviewedByUserId int NULL FK→Users ؛ الجهة الرسمية Coordinator/Admin (
+تحتاج تأكيدًا)
+ReviewedAt datetime2 NULL
+nvarchar(500)
+ReviewComment سبب القرار؛ إلزامي عند الرفض
+NULL
+nvarchar(100) مرجع قرار لجنة شئون التعليم/مجلس الكلية
+DecisionRef
+NULL إن لزم
+Table Columns Type Why / Query
+AbsenceExcuses EnrollmentId, Status NC ) Status=Pending أعذار تسجيل؛ وطابور المراجعة (
+Page 103 / 107

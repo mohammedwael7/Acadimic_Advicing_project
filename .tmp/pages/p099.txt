@@ -1,0 +1,57 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Business Meaning Cardinality جديد) ( Child.FK قائم) ( Parent
+المرشد المسؤول عن المقرر 1:N · required AdvisorCourseAssignments.AdvisorId Advisors
+المقرر في الفصل؛ يحدد الطالب عبر
+1:N · required AdvisorCourseAssignments.OfferingId CourseOfferings
+Enrollments.OfferingId
+الذي أسند (أو Program Coordinator
+1:N · required AdvisorCourseAssignments.AssignedByUserId Users
+) Admin
+من سحب اإلسناد 1:N · optional AdvisorCourseAssignments.RevokedByUserId Users
+التسجيل 1:N · required AbsenceDecisions.EnrollmentId Enrollments
+التي استدعت القرار PCT_25 واقعة 1:N · required AbsenceDecisions.EventId AbsenceThresholdEvents
+العذر المعتمد/المرفوض الذي بُني عليه 1:N · optional AbsenceDecisions.BasisExcuseId AbsenceExcuses
+من سجّل القرار 1:N · required AbsenceDecisions.DecidedByUserId Users
+الطالب 1:N · required EnrollmentSuspensions.StudentId Students
+أول فصل موقوف 1:N · required EnrollmentSuspensions.FromSemesterId Semesters
+ممتد) = NULL آخر فصل موقوف ( 1:N · optional EnrollmentSuspensions.ToSemesterId Semesters
+من سجّل القرار 1:N · required EnrollmentSuspensions.CreatedByUserId Users
+تسجيل الطالب في المقرر: يحدد الطالب والمقرر
+1:N · required CourseworkGrades.EnrollmentId Enrollments
+والفصل معًا
+, Unique(EnrollmentId المكوّن؛
+1:N · required CourseworkGrades.ComponentCode AssessmentComponents
+) ComponentCode
+نيابةً) Coordinator/Admin المرشد (أو 1:N · required CourseworkGrades.RecordedByUserId Users
+آخر معدِّل 1:N · optional CourseworkGrades.UpdatedByUserId Users
+المقرر في الفصل 1:N · required ClassSessions.OfferingId CourseOfferings
+1:N · required ClassSessions.CreatedByUserId Users
+الجلسة 1:N · required AttendanceRecords.SessionId ClassSessions
+, Unique(SessionId تسجيل الطالب؛
+1:N · required AttendanceRecords.EnrollmentId Enrollments
+) EnrollmentId
+, SessionId ان مركبان ( FK نسخة تحقق:
+, EnrollmentId و( ) OfferingId
+1:N · required AttendanceRecords.OfferingId CourseOfferings
+يضمنان أن الجلسة والتسجيل ) OfferingId
+لنفس الطرح
+ال إال مع : CHECK العذر المقدَّم لهذا الغياب (
+1:N · optional AttendanceRecords.ExcuseId AbsenceExcuses
+) Absent
+1:N · required AttendanceRecords.RecordedByUserId Users
+) AuditLogs تصحيح الحق (يُدقَّق في 1:N · optional AttendanceRecords.UpdatedByUserId Users
+التسجيل المعني 1:N · required AbsenceExcuses.EnrollmentId Enrollments
+عادةً) ABS_5 حد الغياب الذي طلب العذر ( 1:N · optional AbsenceExcuses.RequestedByEventId AbsenceThresholdEvents
+الطالب (أو منفِّذ نيابة ً بسبب موثق) 1:N · required AbsenceExcuses.SubmittedByUserId Users
+؛ Coordinator/Admin من سجّل القرار (
+1:N · optional AbsenceExcuses.ReviewedByUserId Users
+الجهة الرسمية تحتاج تأكيدًا)
+التسجيل 1:N · required AbsenceThresholdEvents.EnrollmentId Enrollments
+إشعار مرتبط بواقعة غياب (العمود محجوز قائم، قيد يُضاف بـ ( Notifications.AbsenceEventId AbsenceThresholdEvents
+1:N · optional
+) 1 وفارغ في المرحلة ) ALTER (جديد)
+Coordinator يحدد المنسق الحالي لكل برنامج ← يبني نطاق — ProgramCoordinators (Historical)
+) Users.UserId و Programs.ProgramId (
+ًلا حتى ال نفقد من كان مسؤو Effective From/To لكل برنامج في فترة زمنية. Program Coordinator/Supervisor تحديد من هو
+وقت قرار معين.
+Page 99 / 107

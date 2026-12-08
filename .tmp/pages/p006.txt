@@ -1,0 +1,51 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+ويُفرض فريدًا. ) lowercase ويُطبَّع ( ) Regex + CHECK البريد اإللكتروني: جزء من ملف المستخدم، يُتحقق من صيغته (
+إشعار داخل ⇒ يحكمان اإلرسال؛ واإلشعار داخل النظام ال يُعطَّل. بريد مفقود/غير صالح/غير متحقق NotifyByEmail و EmailVerifiedAt
+.) 3.5 قسم ( Skipped كـ Email النظام فقط ويُسجَّل
+) Delegated Capabilities مبدأ الهرمية والتفويض ( 2.1
+ال توجد قدرات مفوَّضة مفعَّلة، لكن البنية الواجبة منذ اآلن 1 في المرحلة . AuditLogs كل فعل بنيابة الطالب يحمل المنفِّذ والمتأثر ويُسجَّل في
+:] PHASE 1 READINESS [
+يُفعَّل في 1 ما يُجهَّز في المرحلة أثره على بيانات الطالب ) 1.3 الفعل المفوَّض (من
+واحد (الطالب: Scope Resolver فرض النطاق في طبقة االستعالم عبر
+2 قراءة بيانات طالب من دور أعلى اطالع) ( View
+نفسه فقط)
+ActingUserId و RegistrationRequests.Mode أعمدة
+2 تسجيل بدل الطالب عبر المسار نفسه تنفيذ نيابةً) ( OnBehalf
+فقط Mode=Self موجودة؛ المسار يقبل AssistReason و
+BasedOnSetId/BasedOnPlanId و SourceType أعمدة
+2 توصية/خطة تحسين بنسخة جديدة PlanChange
+وعرض االثنين للطالب
+Rules Engine وقراءته داخل RuleOverrides جدول
+2 استثناء من قاعدة Override
+) Enrollments.OverrideId (
+إدخال الدرجات واألعمال الفصلية والحضور Official Records / Course
+2 Data Loader عرض فقط للطالب؛ إدخال البيانات عبر
+والنشر Scope / Publish
+) Assisted Registration قرار التسجيل المساعَد ( 2.2
+Mode = Assisted ال يسجّل المرشد مقررات الطالب مباشرة ً كسلطة افتراضية، وال يُشترط اعتماده. التسجيل المساعَد ( :} D الخيار المعتمد {
+في .] PHASE 2 [ 2 مساران للمرحلة Override والـ ) AddDrop وسبب إلزامي وإخطار الطالب وحق إلغائه في ActingUserId و
+بحيث يستقبل المنفِّذ والمتأثر كوسيطين من البداية. Registration Service ويُصمَّم ، Mode = Self ب بـ يعمل الطال 1 المرحلة
+) Role - based Navigation القائمة الجانبية والتنقل ( 2.3
+عناصر مفوَّضة عناصر القائمة الدور
+Dashboard، Profile، Transcript، Study Plan، Recommended Courses (System
+— ، Advisor)، Registration، Summer Registration، Graduation Progress / Student [PHASE 1]
+Advising (Risks، Improvement Plan، Meetings)، Notifications
+Advisor و Assist Student أقسام Advisor / Coordinator
+) دون تعديل قائمة الطالب 13.5 جديدة (قسم Capability Groups تُضاف كـ
+Coordinator Tools و Tools / Admin [PHASE 2]
+واحدة تُستدعى Assist Student تُعرض حسب الدور وال تُكرَّر الشاشات؛ شاشة ) Capability Groups تُبنى القائمة من مجموعات قدرات (
+الحقًا من أي دور مفوَّض وتفرض النطاق والتدقيق.
+) Business Rules . القواعد األعمالية ( 3
+AcademicRules/GradeScales/AcademicStandings (IsOfficial = 1) القيم الرقمية الرسمية مأخوذة من الالئحة ومخزنة في
+كما هي دون 1.3 ). نُقلت القواعد أدناه من اإلصدار 12 ؛ وما لم تحدده الالئحة افتراض معلَّم وقابل للضبط (قسم Frontend وال تُكتب في الـ
+). القاعدة التي 2 ( 2 ) وما كتابته من اختصاص أدوار المرحلة 1 ( 1 للطالب في المرحلة ًلا مود "المرحلة" لتمييز ما يُنفَّذ كام تبسيط، وأُضيف ع
+حتى لو كان مُدخل بياناتها من دور الحق. 1 يُطبقها النظام آليًا على الطالب (تحقق، حساب، رصد) تُنفَّذ بالكامل في المرحلة
+قواعد الهيكل والتسجيل 3.1
+المرحلة األساس الوصف (المُشغِّل ← النتيجة) القاعدة
+ال إنشاء حساب ذاتي؛ تسجيل الدخول لمستخدم موجود وفعّال فقط ← غير ذلك يُرفض برسالة Provisioned Users
+1 [REVISION REQ]
+عامة. Only
+[REGULATION لكل طالب مرشد أكاديمي من االلتحاق حتى التخرج؛ يوزّعهم وكيل الكلية/المنسق ← ال تُنشأ
+1 Advisor Assigned
+Art.12] توصية مرشد وال تسجيل مساعَد بدون مرشد حالي.
+Page 6 / 107

@@ -1,0 +1,46 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+Admin ؛ يفتح/يغلق Scheduled / Open / Closed
+State nvarchar(10) 'Scheduled'
+يدويًا قبل/بعد الموعد
+حسب = NULL أدنى ساعات لهذا النوع (
+MinCredits tinyint NULL
+الحالة األكاديمية) / AcademicRules
+MaxCredits tinyint NULL للصيفي) 6 ًلا أقصى ساعات لهذا النوع (مث
+بال حد؛ لم تحدده = NULL أقصى عدد مقررات إن لزم (
+MaxCourses tinyint NULL
+الالئحة)
+OpenedByUserId int NULL FK→Users آخر من غيّر الحالة
+CreatedAt datetime2 SYSUTCDATETIME()
+CourseOfferings (Master) {S}
+المقررات. هنا Admin المقررات المطروحة في فصل بعينه (عادي أو صيفي). يُنشأ للفصل العادي بنسخ آلية من الخطط الفعالة، وللصيفي يختار
+السعة وعدد الجلسات المخطط لها وتفعيل الطرح؛ وهو أيضًا نقطة الربط بين المقرر في الفصل ومَن أُسند إليه
+.) Enrollments وتسجيالت الطالب ( ) ClassSessions وجلساته ( ) AdvisorCourseAssignments (
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+OfferingId int PK معرّف الطرح
+CourseId int FK→Courses المقرر (من الكتالوج العام نفسه)
+SemesterId int FK→Semesters الفصل
+IsActive bit 1 مفعّل للتسجيل
+Capacity int NULL بال حد) = NULL السعة القصوى (
+عدد الجلسات المخطط لها للمقرر في الفصل = مقام نسبة الغياب (مادة
+قبل بدء تسجيل الحضور. Coordinator/Admin )؛ يضبطه 17
+PlannedSessions smallint NULL
+ال تُحسب النسبة وتُحسب العدّادات المطلقة فقط (قيمة غير ⇒ NULL
+معرَّفة في الالئحة المتاحة)
+SummerOnlyForRetake bit 0 في الصيفي: متاح إلعادة ما سبق دراسته فقط (افتراض قابل للضبط)
+GradePublications (Master) {S}
+النتيجة النهائية، المعدل الفصلي، المعدل التراكمي. إدخال ،) Coursework باقي األعمال الفصلية ( ، Midterm التحكم في إتاحة النتائج للطالب:
+الحضور والغياب خارج النشر: يراه الطالب لنفسه دومًا. . Admin ونشرها ثالث مراحل منفصلة، والنشر بيد GPA الدرجة وحساب
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+PublicationId int PK معرّف النشر
+SemesterId int FK→Semesters الفصل
+ProgramId int NULL FK→Programs كل البرامج = NULL
+/ Final الشفهي والدوري) / ( Midterm / Coursework
+ResultType nvarchar(15) ؛ SemesterGpa / CumulativeGpa
+Unique(SemesterId, ProgramId, ResultType)
+IsPublished bit 0 ظاهرة للطالب
+PublishedAt datetime2 NULL
+PublishedByUserId int NULL FK→Users الذي نشر/سحب النشر Admin
+Page 73 / 107

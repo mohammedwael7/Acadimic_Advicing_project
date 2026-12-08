@@ -1,0 +1,54 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+. األمان واالختبار 10
+) Security األمان ( 10.1
+اإلجراء المحور
+؛ قفل مؤقت Refresh Token قصير العمر + JWT ؛ كلمة مرور مؤقتة وتغيير إجباري؛ Sign Up بريد جامعي وكلمة مرور لمستخدم مسجَّل مسبقًا؛ ال
+Authentication
+وسياسة تعقيد وإعادة تعيين برمز مؤقت. Identity بعد محاوالت فاشلة؛ رسائل خطأ عامة؛ تجزئة عبر
+فلترة على مستوى االستعالم. :) IDOR منع ( StudentId يستقبل Endpoint لكل دور + فحص الملكية والنطاق على كل Policies أربعة أدوار فقط.
+Authorization
+فقط. Admin ؛ نشر النتائج DecisionRef فقط بـ Admin للمنسق/ Override ): ال وراثة تلقائية؛ التجاوز 2.1 التفويض الهرمي صريح (قسم
+ويُخطَر الطالب؛ ال انتحال هوية وال جلسة بدل AuditLogs يحمل المنفِّذ والمتأثر والسبب في OnBehalf/Override/PlanChange/Publish كل
+األفعال بالنيابة
+الطالب.
+تحقق من صيغة البريد وتطبيعه؛ ال أسرار في نص الرسالة؛ روابط تقود لتسجيل الدخول؛ حد معدل اإلرسال؛ فشل البريد ال يعطل العملية. البريد واإلشعارات
+فقط، أقل صالحيات لحساب قاعدة البيانات، النتائج غير المنشورة محجوبة على مستوى االستعالم للطالب، وعدم عرض بيانات شخصية غير HTTPS
+البيانات األكاديمية
+. Dashboards الزمة في
+للتأكيد المساعَد، منح/إلغاء االستثناءات، تعديل التقدير، نشر/سحب النتائج، فتح/إغالق التسجيل، تغيير القواعد والمنهج AuditLogs (Append - only)
+Audit Logging
+واألدوار، إغالق الفصل، إصدار/رفع اإلنذار، إعادة التوزيع، االطالع المفوَّض خارج النطاق.
+، Status قوائم بيضاء لقيم ، Backend تحقق دائم في الـ ، Mass Assignment ضد Login، DTOs على Rate Limiting محدد، CORS
+API / Input
+فقط. Parameterized Queries
+) Testing االختبار ( 10.2
+← Unit (Rules Engine، CGPA، Progress، Standing، Risk Monitor، Recommendation، State Machines)
+الملكية × × Endpoints مصفوفة األدوار × ( Authorization و ( Testcontainers) ← API بقاعدة بيانات حقيقية Integration
+توصية ← تسجيل ← درجات ← إغالق ← رصد وإشعار ← صيفي ← تخرج). لكل ( DB ← E2E التفويض) ← اختبار القيود في الـ
+اختبار واحد على األقل. Business Rule
+، وما يخص كتابة األدوار األخرى 1 مقسَّمة بحسب المرحلة: ما يختبره الطالب أو تنفذه عملية آلية تخدمه يدخل المرحلة 1.3 نُقلت سيناريوهات
+. 2 يُؤجَّل الختبارات المرحلة
+] PHASE 1 [ 1 سيناريوهات المرحلة
+المتوقع القاعدة السيناريو
+ويمنع التأكيد Fail (PREREQ) Prerequisites Passed تسجيل مقرر دون اجتياز متطلبه
+لمتخرج: يمر Override ؛ ومع Fail Prerequisites (Art.13) مقرر ومتطلبه في الفصل نفسه (غير متخرج)
+Fail (CREDIT_MAX / CREDIT_MIN) Credit Load Limit ساعة 13 ساعة في فصل عادي / 20 طلب
+14 ؛ الحد Fail Credit Load (Art.14(3)) ساعة 16 يطلب CGPA = 0.9 طالب
+فقط 14 ؛ المسموح Fail Standing (Art.22) 15 مراقب أكاديميًا يطلب
+Fail (SUMMER_ELIGIBLE/6) Summer Credit Limit ساعات 7 تسجيل صيفي
+Fail (PERIOD_OPEN) Registration Period Open Summer تسجيل صيفي خارج فترة
+راسب: مسموح (محاولة جديدة) . Fail مجتاز: No Repeat of Passed Course تسجيل مقرر مجتاز / راسب فيه
+Fail (LEVEL) Level Restriction مقرر مستوى أعلى
+Fail Offered / Capacity مقرر غير مطروح أو سعة ممتلئة
+رفض التأكيد وبقاء المسودة Settings Change Effect إغالق الفترة أثناء مسودة
+Recommendation ≠
+قبل اختيار الطالب Enrollment ال توصية مرشد ال تتحول لتسجيل
+Registration
+؛ إشعار واحد فقط Ongoing ثم New Risk Monitoring / Dedup ثم تكراره بال تغيير CGPA = 0.9 رصد
+InApp Sent و Email Skipped Notifications بريد الطالب مفقود
+ثم إعادة محاولة حتى الحد Failed Notifications فشل خادم البريد
+Improvement Plan
+تظهر للطالب فورًا خطة تحسين دون لقاء
+Independence
+إنذار أول / ثان ٍ مراقب / إحالة للفصل Academic Warning (Art.22) عند اإلغالق / تكرره / استمراره CGPA = 0.95
+Page 90 / 107

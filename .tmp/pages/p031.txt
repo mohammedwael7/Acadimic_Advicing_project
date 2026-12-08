@@ -1,0 +1,34 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+مؤجَّلة] — PHASE 2 [ View Attendance & Absences 5.7
+. 1 مؤجَّلة بقرار المشروع؛ التصميم محفوظ هنا للتكامل المستقبلي وال يُنفَّذ في المرحلة — 2 المرحلة Phase
+Student Actor
+Supporting /
+Absence Evaluator (System)
+System
+) 3.10 ، قسم 5.35 رؤية الحضور والغياب وعددها ونسبتها لكل مقرر وحالة األعذار، دائمًا ودون ارتباط بالنشر. (المصدر: Goal
+في مقرر له جلسات. Registered للطالب تسجيل Preconditions
+. Attendance & Excuses . يفتح الطالب 1
+. PlannedSessions النسبة إن عُرف ،) Approved غياب بال عذر ( U . يرى لكل مقرر: عدد الجلسات المنعقدة، الحضور، الغياب، 2
+Main Flow
+واإلشعارات. ) ABS_2/ABS_4/ABS_5/PCT_25 . يرى الحدود المبلوغة ( 3
+.) None/Pending/Approved/Rejected . يرى كل غياب وحالة عذره ( 4
+غير محدد: تُعرض العدّادات فقط بدون نسبة. PlannedSessions •
+Alternative Flows
+• جلسة ملغاة: ال تُحتسب.
+Validation &
+ال يُعرض حضور غير تسجيالته.
+Failures
+ال تغيير. Postconditions
+لنفسه. Student Permissions
+قراءة فقط. Database Effects
+Session - Based Attendance، Unexcused Absences (U)، Absence Percentage، Thresholds Business Rules
+، ClassSessions، AttendanceRecords، AbsenceThresholdEvents، AbsenceExcuses، Enrollments
+Entities
+CourseOfferings
+ClassSessions مع AttendanceRecords نشط (عدّادات من Enrollment استعالم مجمَّع لكل ← GET /students/me/attendance
+Backend Logic
+. AbsenceThresholdEvents مع وقائع ) U ÷ PlannedSessions × 100 غير الملغاة، استبعاد المعتمد عذره، النسبة =
+.) 5.8 بطاقة لكل مقرر بشريط نسبة وعدّادات ملوّنة عند الحدود؛ تفصيل الغيابات بحالة العذر؛ زر "تقديم عذر" يظهر عند وجود غياب بال عذر (
+Frontend Behavior
+] PHASE 2 [
+Page 31 / 107

@@ -1,0 +1,43 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+ProgramDivisions (Supporting) {S}
+. Programs و Divisions بين N:M ). عالقة 4 بند 11 البرامج التي يحق لطالب كل شعبة ترشيحها عند التشعيب (مادة
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+PK
+DivisionId int الشعبة
+FK→Divisions
+PK
+ProgramId int البرنامج المتاح لها
+FK→Programs
+Semesters (Master) {S}
+). الفصل 6 أسابيع يوليو وأغسطس، مادة 8 ) والصيفي ( 5 دراسة + أسبوعان امتحانات، مادة 13 أسبوعًا: 15 الفصول الدراسية: األول والثاني (
+ال في حالة RegistrationPeriods ال جدول منفصل. فتح/إغالق التسجيل يُدار في Term = Summer الصيفي صف في الجدول نفسه بـ
+الفصل.
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+SemesterId int PK معرّف الفصل
+AcademicYear nvarchar(9) 2027 / 2026 العام الدراسي مثل
+Term nvarchar(10) First / Second / Summer
+StartDate date بداية الفصل
+EndDate date نهاية الفصل
+بال ( Planned ← InProgress ← Closed
+Status nvarchar(20) 'Planned' فتح التسجيل في : RegistrationOpen
+) RegistrationPeriods
+ResultsLocked bit 0 بعد اإلغالق: ال تعديل في التقديرات إال بإعادة حساب مدققة 1
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+RegistrationPeriods (Master) {S}
+الحدود قابلة للضبط لكل . Admin داخل الفصل. يديرها ) Regular / Late / AddDrop / Summer فترات التسجيل وحدودها لكل نوع (
+.) 6 و 15 و 14 و 13 نوع وال تفترض تطابقها (مادة
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+PeriodId int PK معرّف الفترة
+SemesterId int FK→Semesters الفصل (عادي أو صيفي)
+فترة إضافية ( Late قبل بدء الفصل بأسبوع) / ( Regular
+PeriodType nvarchar(10)
+Summer األسبوع األول) / ( AddDrop بعذر) /
+ScheduledOpenAt datetime2 الفتح المجدول
+ScheduledCloseAt datetime2 الفتح > CHECK اإلغالق المجدول؛
+Page 72 / 107

@@ -1,0 +1,51 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+المتوقع القاعدة السيناريو
+AttemptNo=3 الرسوب مرة واحدة + درجة النجاح؛ CGPA (Art.20(2)) رسوب مرتين ثم نجاح
+راسب Course Pass Rule % 29 % / نهائي نظري 59 درجات:
+مرفوض؛ والطالب ال يرى غير المنشور Result Visibility نشر المعدل قبل التقديرات
+Endpoint ال Provisioned Users Only Sign Up طلب عبر
+(ويُدقَّق االطالع المفوَّض لمن يملكه) 404 / 403 Data Access Boundaries مرشد يطلب طالبًا ليس له
+الطالب القدامى على نسختهم والتاريخ لم يتغير Versions تغيير منهج برنامج بنسخة جديدة
+مرفوض Course Withdrawal 6 انسحاب بعد األسبوع
+ويظهر في المتبقي Not Eligible Graduation Eligibility تدريب غير مستوفى / Graduation Project
+] PHASE 1 سيناريوهات إضافية خاصة بتجربة الطالب [
+المتوقع القاعدة السيناريو
+Data Access Boundaries
+دون تسريب 404 / 403 لطالب آخر students/{id}/transcript طالب يطلب /
+(IDOR)
+API الحقل فارغ وال يصل الرقم للـ Result Visibility لنتيجة غير منشورة Transcript استعالم
+تظهر كل مقررات كل فصل بتقديرها ونقاطها ومعدلها الفصلي
+Semester Results لطالب له عدة فصول منشورة Transcript
+والتراكمي
+Draft رفض التأكيد وبقاء Settings Change Effect Seed/Import تأكيد تسجيل أثناء إغالق الفترة من
+كما هو 14 / 19 ال استثناء فعال؛ الحد Credit Load Limit فارغة أثناء التحقق RuleOverrides قراءة
+أو Enrollments.Status محاولة الطالب تعديل
+Endpoint ؛ الواجهة ال تملك 403 Official Records
+GradeLetter
+] PHASE 2 [ 2 سيناريوهات مؤجَّلة للمرحلة
+المتوقع القاعدة السيناريو
+رفض الحفظ Eligibility ≠ Recommendation توصية مرشد لمقرر غير مؤهَّل
+وإشعار الطالب Mode=Assisted ؛ ومعه سبب: 400 Assisted Registration تسجيل مساعَد بال سبب
+403 Override Permissions Override مرشد يمنح
+وال إنذارات مكررة Summaries ال : Idempotent Semester Close Snapshot إغالق الفصل مرتين
+وال تسريب 403 Explicit Course Assignment مرشد غير مُسند إليه المقرر يطلب كشفه/يسجل حضورًا/درجة
+كل الطالب يظهرون للمرشد المُسند بالبيانات المحدودة فقط Cross-Department Students أقسام 3 مقرر مشترك لطالب من
+يرى الطالب في اإلرشاد ال في المقرر، وال يعدّل درجاته Separate Responsibilities مرشد معيَّن لطالب لكن ال يملك مقرره
+؛ السجالت السابقة باقية 403 Revocation إسناد مسحوب ثم محاولة إدخال
+مرفوضة Limits & Validation / دوري لمقرر عملي / درجة سالبة 11 درجة شفهي
+ال مجموع وال تقدير قبل النهائيين Relation to Final Grade إدخال أعمال فصلية فقط
+Unique تحديث ال إدراج؛ Integrity تسجيل حضور مكرر لنفس الجلسة والطالب
+DB رفض في الـ مركب FK حضور لطالب ليس في طرح الجلسة
+يطلب العذر ABS_5 إشعار لكل حد مرة واحدة؛ Thresholds غيابان / أربعة / خمسة بال عذر
+Corrections / Notification Once
+بال إشعار مكرر Active ثم Cleared تصحيح غياب بعد إنذار ثم عودة العد ّ
+Only
+% ال يُحتسب بالخمسة 25 % للثاني؛ حد 12.5 % لألول و 25 Absence Percentage غيابات 5 وكالهما 40 وآخر 20 مقرر عدد جلساته
+وتنبيه للمنسق PCT_25 العدّادات فقط؛ ال Absence Percentage غير محدد PlannedSessions
+يبقى Rejected يُستبعد؛ Approved يُحتسب؛ Pending
+Excuse Flow Rejected ثم Approved ثم Pending عذر
+ويُخطَر بالسبب
+آلي؛ الحالة في طابور المنسق Deprived ال Academic Consequence % بال قرار 25 بلوغ
+مرفوض Academic Consequence DecisionRef قرار محروم بال
+استعادة الحالة وإعادة حساب المعدل بتدقيق Absence Decision Revoked قرار محروم ثم
+Page 91 / 107

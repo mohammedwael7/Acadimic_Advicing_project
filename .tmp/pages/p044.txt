@@ -1,0 +1,37 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+األساس السلوك المطلوب الجانب
+؛ عند التعارض تُعاد قراءة الحالة Enrollments و RegistrationRequests على ConcurrencyToken
+7.1 قسم 1.3 التزامن
+وتُعرض للطالب.
+عند Change Password ؛ مسار حماية يُحوّل Capability Groups قائمة جانبية من
+1.3 2.3 + 5.15 التنقل
+. MustChangePassword
+1.3 3.5 شارة غير مقروء؛ تنبيه لبريد غير صالح/غير متحقق. اإلشعارات
+2 عمود الطالب وأثر المرحلة — المزايا حسب الدور 6.3
+على الميزة نفسها 2 ما تضيفه المرحلة ) 1 المرحلة ( Student الميزة
+يطّلعون بنطاقهم Advisor/Coordinator/Admin (المنشور) ✔ Academic Profile / Transcript / CGPA
+المرشد يراجعها ✔ System-Recommended Courses
+المرشد يؤلف عرض Academic Advisor Recommendations
+Admin من المرشد/المنسق/ Assisted ✔ Course Selection & Registration
+ال يُشترط (مراجعة اختيارية) ال يُشترط Registration Approval
+يمنحون Coordinator/Admin (قراءة داخل المحرك فقط) — Rule Override
+المرشد لمقرراته؛ المنسق لبرنامجه — [PHASE 2] Attendance & Absence Warnings
+) Coordinator مراجعة وتسجيل قرار ( — [PHASE 2] Absence Excuse
+بمرجع قرار Coordinator/Admin — محروم/منسحب) ( Absence Decision
+لوحات المرشد والمنسق وتصعيد استالم Notifications آلي) & ( Risk Monitoring
+إصدار يدوي ورفع عرض Academic Warning
+) Advisor مراجعة/تعديل (نسخة عرض Improvement Plan
+جدولة ومالحظات طلب اختيارية) ( Advising Meetings
+المرشد/المنسق لطالبهم ✔ Graduation Tracking
+) Coordinator قرار التشعيب ( رغبات Student Distribution & Streaming
+إدخال من المرشد المُسند — [PHASE 2] Coursework Grades
+إعداد وإغالق وتسجيل مساعَد ✔ Summer Registration
+Courses, Prerequisites, Curriculum
+) Admin إدارة ( عرض
+Versions
+لوحات األدوار والتقارير (لوحة الطالب) ✔ Dashboards & Reports
+) Architecture . المعمارية والتقنيات ( 7
+Frontend أو الـ Controllers معمارية طبقية مبسطة ألن جوهر المشروع منطق أكاديمي قابل لالختبار يجب أال يتسرب إلى الـ
+مذكورة صراحة ً في 2 (صفوف المرحلة 2 مما يُضاف في المرحلة 1 المخطط التالي يميّز ما يُبنى في المرحلة .] DESIGN DECISION [
+أسماء الخاليا).
+Page 44 / 107

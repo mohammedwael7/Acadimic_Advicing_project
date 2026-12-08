@@ -1,0 +1,37 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+5.1 Authenticate Existing User
+Student Actor
+Supporting /
+Identity Service
+System
+) 5.15 الدخول لمستخدم مسجَّل مسبقًا وربطه بدوره وبياناته األكاديمية؛ ال إنشاء حساب عام. (المصدر: Goal
+. Students وله صف في UserRoles في Student مع دور Users في ) Provisioned الحساب موجود وفعّال ( Preconditions
+. يدخل الطالب البريد وكلمة المرور. 1
+. يتحقق النظام ويفحص القفل المؤقت. 2
+البرنامج/الشعبة، المرشد الحالي). ( Student . يحمّل الدور وملف 3
+Main Flow
+. LastLoginAt ويحدّث Refresh Token و JWT . يصدر 4
+يُوجَّه لتغيير كلمة المرور قبل أي شاشة. MustChangePassword = 1 . إن كانت 5
+.) 2.3 . تُبنى القائمة الجانبية للطالب ( 6
+• بريد غير موجود: رسالة عامة (ال تسريب).
+. LockedUntil • فشل متكرر: قفل
+Alternative Flows
+• حساب معطَّل: رفض.
+. Admin • طالب بال ملف أكاديمي: يُمنع الدخول ويُبلَّغ
+Validation &
+؛ الرسائل عامة؛ الحد من المحاوالت. Registration/Sign Up ال مسار
+Failures
+. Student جلسة صالحة بصالحيات Postconditions
+لجميع المستخدمين المسجَّلين. Permissions
+عند التغيير، UPDATE: Users (LastLoginAt، FailedLoginCount، LockedUntil، PasswordHash
+Database Effects
+.) MustChangePassword
+Provisioned Users Only Business Rules
+Users، UserRoles، Roles، Students Entities
+عدّاد الفشل والقفل ← تحميل األدوار ← إصدار ← Hash مقارنة ← ) lowercase تطبيع البريد ( : POST /auth/login ← AuthService
+للطالب Controller كل . POST /auth/change - password و StudentId ← POST /auth/refresh و Role و UserId يحمل JWT Backend Logic
+.) Ownership Policy و نفسه المطلوب ( ه Token في الـ StudentId يتحقق من أن
+يحوّل إلى Route Guard محمية)؛ Cookie عبر Refresh بحقلين ورسالة خطأ عامة؛ تخزين التوكنات في ذاكرة التطبيق ( Login شاشة
+حسب الدور؛ تسجيل الخروج يمسح الحالة. Capability Groups ؛ بناء القائمة من MustChangePassword عند Change Password Frontend Behavior
+] PHASE 1 [
+Page 25 / 107

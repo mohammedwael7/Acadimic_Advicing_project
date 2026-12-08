@@ -1,0 +1,44 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+decimal(3,2)
+CumulativeGpa عند إغالق الفصل CGPA
+NULL
+TermAttemptedCredits smallint ساعات المحاوالت في الفصل
+TermEarnedCredits smallint ساعات النجاح في الفصل
+CumulativeEarnedCredits smallint مجموع الساعات المكتسبة حتى نهاية الفصل
+AcademicLevel tinyint المستوى المحسوب عند اإلغالق
+CumulativeAttemptedCredits smallint CGPA الساعات المحتسبة في
+StandingCode nvarchar(20) FK→AcademicStandings الحالة األكاديمية عند اإلغالق
+CalculatedAt datetime2 SYSUTCDATETIME() وقت الحساب
+AcademicWarnings (Historical) {S}
+ثم إنذار ثان ٍ (مراقب أكاديميًا) ثم الفصل. يُصدر آليًا عند إغالق الفصل أو CGPA < 1.0 ): إنذار أول عند 22 اإلنذار األكاديمي الرسمي (مادة
+ال بديل عنها. AcademicRisks بقرار مبرَّر، وهو أخطر درجات
+Advisor / Coordinator / Semester Close : 2 المرحلة | Data Loader قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+WarningId int PK معرّف اإلنذار
+StudentId int FK→Students الطالب
+SemesterId int FK→Semesters الفصل الذي صدر فيه
+(اإلنذار األول/الثاني)؛ الفصل بعد استمرار 2 أو 1
+WarningNumber tinyint
+) 3 بند 22 (مادة 1.0 المعدل أقل من
+RiskId bigint NULL FK→AcademicRisks الخطر المرتبط
+ReasonCode nvarchar(30) LowCgpa | Other
+decimal(3,2)
+CgpaAtIssue وقت اإلصدار Snapshot: CGPA
+NULL
+Status nvarchar(15) 'Active' Active | Resolved | Cancelled
+IssuedAt datetime2 SYSUTCDATETIME() وقت اإلصدار
+IssuedByUserId int NULL FK→Users أصدره النظام تلقائيًا = NULL
+ResolvedSemesterId int NULL FK→Semesters الفصل الذي رُفع فيه
+ResolvedAt datetime2 NULL وقت الرفع
+nvarchar(500)
+ResolutionNote سبب/مالحظة الرفع
+NULL
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+RiskDetectionRuns (Historical) {S}
+متى شُغّل وألي فصل وما نتيجته؛ يمنع التكرار ويوضح مصدر كل خطر. :) Idempotent تشغيالت الرصد اآللي (
+تشغيل يدوي) ( Coordinator : 2 المرحلة | Risk Monitor | الكاتب: — — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+RunId bigint PK معرّف التشغيل
+Page 83 / 107

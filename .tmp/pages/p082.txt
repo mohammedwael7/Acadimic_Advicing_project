@@ -1,0 +1,46 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Coordinator / Admin : 2 (يقرؤها المحرك) | الكاتب: فارغ | المرحلة — — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+OverrideId int PK معرّف االستثناء
+StudentId int FK→Students الطالب
+SemesterId int FK→Semesters الفصل
+، CREDIT_LOAD القاعدة المستثناة (
+RuleCode nvarchar(50)
+)… PREREQ_SAME_TERM
+Reason nvarchar(500) المبرر
+DecisionRef nvarchar(100) رقم قرار مجلس الكلية/لجنة شئون التعليم
+GrantedByUserId int FK→Users فقط Admin أو ProgramCoordinator
+GrantedAt datetime2 SYSUTCDATETIME()
+ExpiresAt datetime2 NULL نهاية الصالحية
+Status nvarchar(10) 'Active' Active / Used / Revoked / Expired
+CourseWithdrawalRequests (Transaction) {S}
+): حتى نهاية األسبوع السادس بعد رأي المرشد، وتعرض على لجنة شئون التعليم، وتنفذ بعد موافقة 2 بند 15 طلب االنسحاب من مقرر (مادة
+مجلس الكلية؛ ثم يُرصد "منسحب".
+رأي وقرار) ( Advisor / Coordinator : 2 إنشاء وقراءة | الكاتب: الطالب | المرحلة — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+WithdrawalId int PK معرّف الطلب
+EnrollmentId int FK→Enrollments المحاولة المراد االنسحاب منها
+RequestedAt datetime2 SYSUTCDATETIME()
+Reason nvarchar(500) السبب االضطراري
+nvarchar(500)
+AdvisorOpinion رأي المرشد (إلزامي قبل اإلحالة)
+NULL
+Pending / Referred / Approved / Rejected /
+Status nvarchar(12) 'Pending'
+Cancelled
+nvarchar(100)
+DecisionRef رقم قرار المجلس
+NULL
+DecidedAt datetime2 NULL
+StudentSemesterSummaries (Historical) {S}
+والساعات والحالة األكاديمية وقت اإلغالق. CGPA و GPA في نهاية كل فصل: " Academic Progress Evaluation لـ " Snapshot
+للحفاظ على الرسمية التاريخية ولسرعة التقارير. ) Controlled Denormalization مكرر عمدًا (
+Semester Close (Coordinator) : 2 المرحلة | Data Loader قراءة (المنشور) | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+SummaryId int PK معرّف
+StudentId int FK→Students الطالب
+SemesterId int FK→Semesters الفصل
+decimal(3,2) إن لم توجد NULL الفصل ( GPA
+SemesterGpa
+NULL مقررات مرصودة)
+Page 82 / 107

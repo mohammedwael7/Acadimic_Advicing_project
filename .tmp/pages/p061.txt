@@ -1,0 +1,54 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Business Meaning Cardinality Child.FK Parent
+الطالب 1:N · required AdvisorAssignments.StudentId Students
+المرشد 1:N · required AdvisorAssignments.AdvisorId Advisors
+من أجرى التوزيع 1:N · required AdvisorAssignments.AssignedByUserId Users
+الطالب 1:N · required StudentStudyPlans.StudentId Students
+الخطة 1:N · required StudentStudyPlans.StudyPlanId StudyPlans
+عام لكل البرامج = NULL 1:N · optional AcademicRules.ProgramId Programs
+بداية السريان 1:N · optional AcademicRules.EffectiveFromSemesterId Semesters
+الطالب 1:N · required RegistrationRequests.StudentId Students
+فصل التسجيل 1:N · required RegistrationRequests.SemesterId Semesters
+فترة التسجيل التي تمت فيها 1:N · required RegistrationRequests.PeriodId RegistrationPeriods
+) Self المنفِّذ الفعلي (= الطالب في 1:N · required RegistrationRequests.ActingUserId Users
+الطلب 1:N · required RegistrationRequestItems.RequestId RegistrationRequests
+المقرر المطلوب 1:N · required RegistrationRequestItems.CourseId Courses
+= NULL التوصية التي اختير منها المقرر (
+1:N · optional RegistrationRequestItems.SourceRecItemId CourseRecommendationItems
+اختيار حر ضمن المؤهَّل)
+الطلب 1:N · required RegistrationValidationResults.RequestId RegistrationRequests
+على الطلب كله) = NULL المادة المعنية ( 1:N · optional RegistrationValidationResults.ItemId RegistrationRequestItems
+الطالب 1:N · required Enrollments.StudentId Students
+المقرر 1:N · required Enrollments.CourseId Courses
+الفصل 1:N · required Enrollments.SemesterId Semesters
+الطرح الذي سُجّل فيه (إلزامي لكل تسجيل
+فقط لما استُورد/عُوِّض NULL عبر النظام؛
+مركّب Exempted). FK
+1:N · optional Enrollments.OfferingId CourseOfferings
+, OfferingId, CourseId (
+يمنع تعارض ) SemesterId
+المقرر/الفصل مع الطرح
+للبيانات NULL المصدر (
+1:0..1 · optional Enrollments.RegistrationRequestItemId RegistrationRequestItems
+المستوردة/المعادلة)
+التقدير النهائي 1:N · optional Enrollments.GradeLetter GradeScales
+من أنشأ التسجيل فعليًا 1:N · required Enrollments.RegisteredByUserId Users
+االستثناء المعتمد إن وُجد 1:N · optional Enrollments.OverrideId RuleOverrides
+الطالب 1:N · required RuleOverrides.StudentId Students
+الفصل 1:N · required RuleOverrides.SemesterId Semesters
+Admin أو ProgramCoordinator
+1:N · required RuleOverrides.GrantedByUserId Users
+فقط
+المحاولة المراد االنسحاب منها 1:N · required CourseWithdrawalRequests.EnrollmentId Enrollments
+الطالب 1:N · required StudentSemesterSummaries.StudentId Students
+الفصل 1:N · required StudentSemesterSummaries.SemesterId Semesters
+الحالة األكاديمية عند اإلغالق 1:N · required StudentSemesterSummaries.StandingCode AcademicStandings
+الطالب 1:N · required AcademicWarnings.StudentId Students
+الفصل الذي صدر فيه 1:N · required AcademicWarnings.SemesterId Semesters
+الخطر المرتبط 1:N · optional AcademicWarnings.RiskId AcademicRisks
+أصدره النظام تلقائيًا = NULL 1:N · optional AcademicWarnings.IssuedByUserId Users
+الفصل الذي رُفع فيه 1:N · optional AcademicWarnings.ResolvedSemesterId Semesters
+الفصل 1:N · required RiskDetectionRuns.SemesterId Semesters
+الطالب 1:N · required AcademicRisks.StudentId Students
+فصل الرصد 1:N · required AcademicRisks.SemesterId Semesters
+Page 61 / 107

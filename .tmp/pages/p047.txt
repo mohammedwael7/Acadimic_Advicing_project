@@ -1,0 +1,17 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+) 1 المحتوى (المرحلة Sprint
+Data Loader حسم الـ ، CI هيكل المشروع و ، ERD )، الـ 12 اعتماد المتطلبات واألسئلة المفتوحة (قسم 0
+بالتحميل Provisioning األربعة و Roles و Users و ) Sign Up بال ( Authentication 1
+قراءة + تحميل) ( Semesters و Prerequisites و Courses و Programs و Divisions و Departments 2
+قراءة + تحميل) ( GradeScales و Academic Rules و Graduation Requirements و Study Plans 3
+) CumulativeGpa و SemesterGpa و Final وحجب النشر ( Transcript و CGPA والتعيينات والسجل األكاديمي و Advisors و Students 4
+Add/Drop و Register Courses و Rules Engine و Registration Periods و Course Offerings 5
+Study Plan وعرض توصيات المرشد و Recommendation Service (System) 6
+بنتائج كل فصل دراسي كاملة (المقررات، التقدير، النقاط، المعدالن) وتحميلها ونشرها Semester Results: Transcript ب 6
+وطلب اللقاء Advising و Improvement Plans (System) و Notifications (Email + InApp) و Risk Monitor 7
+Data Loader عرض) واستيراد الدرجات عبر ( Academic Warning و Graduation Progress 8
+طلب) ( Withdrawal رغبات) و ( Streaming و Summer Registration 9
+) والتسليم 13.8 ( 2 اختبار شامل لتجربة الطالب وجاهزية المرحلة 10
+مطبّق، الصالحيات Migration كود مراجَع، اختبارات الوحدة والتكامل ناجحة، القواعد المعنية مغطاة باختبارات، : Definition of Done
+. 3 وقواعد قسم 5 القصص تُشتق من حاالت االستخدام في قسم . Sprint Review (الملكية) مختبرة، وعُرض في
+Page 47 / 107

@@ -1,0 +1,53 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+/ CHECK: Admin اسم الدور البرمجي؛
+RoleName nvarchar(50) UQ ProgramCoordinator / AcademicAdvisor / Student
+فقط
+، Student = 1 مستوى السلطة في الهرم:
+RoleLevel tinyint ، AcademicAdvisor، 3=ProgramCoordinator = 2
+للتفويض األدنى فقط؛ ال يمنح صالحيات تلقائيًا) ( Admin = 4
+nvarchar(200)
+Description وصف الدور
+NULL
+Users (Core) {S}
+يفصل الهوية عن الملف األكاديمي. ال يُنشأ الحساب بتسجيل ذاتي: يُحمَّل من بيانات .) Authentication حساب الدخول المشترك لكل األدوار (
+يحمل البريد الرسمي المستخدم في اإلشعارات. . Admin (Provisioning) الجامعة أو يُنشئه
+: 2 المرحلة | Seed + AuthService وكلمة المرور | الكاتب: NotifyByEmail قراءة ملفه + تحديث — : الطالب 1 الوصول في المرحلة
+Admin
+Column Type Key Default Purpose
+UserId int PK معرّف المستخدم
+البريد الجامعي الرسمي = اسم الدخول وعنوان اإلشعارات؛
+Email nvarchar(256) UQ
+) lowercase لصيغة صحيحة، ومنطق تطبيع ( CHECK
+PasswordHash nvarchar(512) تجزئة كلمة المرور (ال تخزن كلمة المرور نفسها)
+FullNameAr nvarchar(150) االسم بالعربية
+nvarchar(150)
+FullNameEn االسم باإلنجليزية
+NULL
+nvarchar(20)
+PhoneNumber رقم التواصل
+NULL
+غير مُتحقَّق فيُعرض تنبيه = NULL وقت التحقق من البريد؛
+EmailVerifiedAt datetime2 NULL
+Email وال تُرسل رسائل
+تفضيل المستخدم الستالم اإلشعارات بالبريد؛ اإلشعار داخل
+NotifyByEmail bit 1
+النظام ال يُعطَّل
+يُجبر على تغيير كلمة المرور عند أول دخول بعد اإلنشاء
+MustChangePassword bit 1
+اإلداري
+FailedLoginCount tinyint 0 محاوالت دخول فاشلة متتالية (قفل مؤقت)
+LockedUntil datetime2 NULL نهاية القفل المؤقت
+IsActive bit 1 تعطيل الحساب دون حذفه
+LastLoginAt datetime2 NULL آخر دخول (أمني)
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+UpdatedAt datetime2 NULL آخر تعديل : Audit
+UserRoles (Supporting) {D}
+وسياسات الـ RoleLevel ؛ والصالحيات المفوَّضة تُشتق من MVP ربط المستخدم بدوره (الدور الفعلي: دور رئيسي واحد لكل مستخدم في
+ال من أدوار إضافية). كل مستخدم بدور واحد على األقل. Backend
+Admin : 2 المرحلة | Seed | الكاتب: — — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+UserId int PK FK→Users المستخدم
+RoleId int PK FK→Roles الدور الممنوح
+AssignedAt datetime2 SYSUTCDATETIME() وقت منح الدور
+Page 70 / 107

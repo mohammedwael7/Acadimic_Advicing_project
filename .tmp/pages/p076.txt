@@ -1,0 +1,44 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+RecommendedLevel tinyint NULL المستوى/السنة الموصى بها
+RecommendedTerm tinyint NULL ) 2 أو 1 الترم الموصى به داخل المستوى (
+PlanElectiveGroups (Supporting) {S}
+.) 9 مجموعة اختيار داخل الخطة: عدد الساعات/المقررات المطلوب اختيارها من قائمة (مثل مقرران ثقافيان من ستة في متطلبات الجامعة، مادة
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+ElectiveGroupId int PK معرّف المجموعة
+StudyPlanId int FK→StudyPlans الخطة
+NameAr nvarchar(150) اسم المجموعة
+RequiredCredits tinyint الساعات المطلوب اجتيازها من المجموعة
+RequiredCourses tinyint NULL عدد المقررات المطلوب (اختياري)
+GraduationRequirements (Core) {S}
+Graduation داخل كل خطة؛ أساس ) University/College/Major/Graduation Project الحد األدنى للساعات لكل فئة (
+. Progress. Composite PK (StudyPlanId, CategoryId)
+Admin : 2 المرحلة | Seed / Import قراءة | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+StudyPlanId int PK FK→StudyPlans الخطة
+PK
+CategoryId int الفئة
+FK→RequirementCategories
+University 8، College الحد األدنى للساعات في الفئة (
+MinCredits smallint
+) 9 وفق مادة Major 108 ، 30
+Students (Core) {S}
+) وال يُنشأ بتسجيل ذاتي. شعبة القبول إلزامية؛ والبرنامج يُحدَّد بعد التشعيب. 1:1 موجود مسبقًا ( Users الملف األكاديمي للطالب، مرتبط بحساب
+تشعيب) ( Admin / Coordinator : 2 المرحلة | Seed / Import قراءة ملفه | الكاتب: — : الطالب 1 الوصول في المرحلة
+Column Type Key Default Purpose
+StudentId int PK ) Surrogate معرّف الطالب (
+UserId int FK→Users UQ ) 1:1 حساب دخول الطالب (
+StudentNumber nvarchar(20) UQ ) Natural/Alternate Key الرقم الجامعي (
+DivisionId int FK→Divisions ) 8 شعبة القبول (مادة
+يُحدَّث عند إغالق Snapshot ( 4 – 1 المستوى الحالي
+AcademicLevel tinyint 1 ؛ للمحوَّلين يحدده مجلس 4 – 2 بند 10 الفصل وفق مادة
+الكلية)
+في المستوى األول حتى التشعيب. NULL البرنامج الحالي؛
+ProgramId int NULL FK→Programs StudentStudyPlans مفتاح نطاق للمنسق ويُحدَّث مع
+واحدة Transaction في
+AdmissionSemesterId int FK→Semesters فصل االلتحاق
+Dismissed وقف قيد) / ( Active / Suspended
+Status nvarchar(15) 'Active' قيد ملغى)؛ ( Graduated / Withdrawn (فصل) /
+CHECK
+Page 76 / 107

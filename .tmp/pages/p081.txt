@@ -1,0 +1,71 @@
+Academic Advising Management System — Phase 1: Student Portal — نظام اإلرشاد األكاديمي
+Column Type Key Default Purpose
+EnrollmentId int PK معرّف المحاولة
+StudentId int FK→Students الطالب
+CourseId int FK→Courses المقرر
+SemesterId int FK→Semesters الفصل
+الطرح الذي سُجّل فيه (إلزامي لكل
+فقط لما NULL تسجيل عبر النظام؛
+Exempted). FK استُورد/عُوِّض
+OfferingId int NULL FK→CourseOfferings
+, OfferingId, CourseId مركّب (
+يمنع تعارض ) SemesterId
+المقرر/الفصل مع الطرح
+FK→RegistrationRequestItems للبيانات NULL المصدر (
+RegistrationRequestItemId int NULL
+UQ المستوردة/المعادلة)
+/ Registered / Completed
+من، = Withdrawn (GradeLetter
+Deprived ال يُحتسب) /
+Status nvarchar(15) 'Registered'
+مح، يُحتسب راسبًا) = GradeLetter (
+حذف في األسبوع ( Dropped /
+األول: ال يظهر في السجل)
+التقدير: أ/ب/ج/د للناجح، ر/غ للراسب،
+nvarchar(3)
+GradeLetter FK→GradeScales NULL من للمنسحب، مح للمحروم؛
+NULL
+Registered/Dropped فقط لـ
+قد Admin للساعات ( Snapshot
+CreditHoursAtEnrollment tinyint
+يغيّر ساعات المقرر الحقًا)
+RegistrationMode nvarchar(10) 'Self' Self / Assisted / Override
+RegisteredByUserId int FK→Users من أنشأ التسجيل فعليًا
+OverrideId int NULL FK→RuleOverrides االستثناء المعتمد إن وُجد
+) 100 من 20 النهائي العملي/التطبيقي (
+decimal(5,2) PracticalHours>0 للمقررات ذات
+PracticalScore
+NULL 19 مادة ( Coordinator فقط؛ يدخلها
+ثانيًا)
+للنظري 70 االمتحان التحريري النهائي:
+decimal(5,2)
+FinalWrittenScore للمقرر ذي العملي؛ يدخله 60 فقط و
+NULL
+Coordinator
+Σ = 100 المجموع من
++ CourseworkGrades
+decimal(5,2)
+TotalScorePct + PracticalScore
+NULL
+؛ يُحسب عند FinalWrittenScore
+اكتمال المكونات وال يُحسب مبكرًا
+decimal(3,2) النقاط المحسوبة من النسبة
+GradePoints
+NULL عند رصد التقدير) Snapshot (
+رقم المحاولة لهذا المقرر؛ يُثبَّت عند
+AttemptNo tinyint اإلنشاء (يحفظ عدد مرات األداء، مادة
+) 2 بند 20
+datetime2
+WithdrawnAt وقت االنسحاب
+NULL
+datetime2
+GradeEnteredAt وقت رصد التقدير
+NULL
+CreatedAt datetime2 SYSUTCDATETIME() وقت اإلنشاء : Audit
+datetime2
+UpdatedAt آخر تعديل : Audit
+NULL
+RuleOverrides (Historical) {S}
+، أو طرح 13 ، أو تسجيل مقرر ومتطلبه للمتخرجين مادة 14 ساعات للفصل األخير مادة 3 استثناء مُعتمد من قاعدة أكاديمية (مثل زيادة العبء
+مقرر في غير موعده). ليس مجرد عرض أو تسجيل نيابةً، ويتطلب قرارًا موثّقًا وصالحية أعلى.
+Page 81 / 107
