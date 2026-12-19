@@ -2,17 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, ChevronLeft, ChevronRight, Info } from "lucide-react";
 import { getAdvisorStudents } from "../../services/advisorService";
+import { LEVELS, STANDINGS } from "./studentLabels";
 import "./Students.css";
 
 const PAGE_SIZE = 9;
-
-const LEVELS = { 1: "الأول", 2: "الثاني", 3: "الثالث", 4: "الرابع" };
-
-const STANDINGS = {
-  GOOD: { label: "منتظم", tone: "success" },
-  WARNING: { label: "معرّض للإنذار", tone: "danger" },
-  NEW: { label: "مستجد", tone: "neutral" },
-};
 
 function Students() {
   const navigate = useNavigate();

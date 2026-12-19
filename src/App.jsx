@@ -20,6 +20,8 @@ import GraduationProgress from "./pages/GraduationProgress";
 import Notifications from "./pages/Notifications";
 import Settings from "./pages/Settings";
 import AdvisorStudents from "./pages/advisor/Students";
+import AdvisorDashboard from "./pages/advisor/AdvisorDashboard";
+import StudentProfile from "./pages/advisor/StudentProfile";
 
 function App() {
   return (
@@ -60,9 +62,10 @@ function App() {
           </ProtectedRoute>
         }
       >
-        <Route index element={<Navigate to="students" replace />} />
-        <Route path="dashboard" element={<Placeholder title="لوحة المرشد" />} />
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<AdvisorDashboard />} />
         <Route path="students" element={<AdvisorStudents />} />
+        <Route path="students/:studentId" element={<StudentProfile />} />
         <Route path="meetings" element={<Placeholder title="اللقاءات" />} />
         <Route path="notifications" element={<Placeholder title="الإشعارات" />} />
         <Route path="settings" element={<Placeholder title="الإعدادات" />} />
