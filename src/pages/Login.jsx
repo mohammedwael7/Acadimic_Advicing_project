@@ -38,7 +38,7 @@ function Login() {
     try {
       setLoading(true);
       const data = await login(form);
-      loginUser(data.token, data.student);
+      loginUser(data.token, data.student, "student");
       navigate("/dashboard");
     } catch (err) {
       setServerError(err.response?.data?.message || "بيانات الدخول غير صحيحة");
@@ -107,6 +107,14 @@ function Login() {
 
             <button type="submit" className="app-btn app-btn-dark login-submit" disabled={loading}>
               {loading ? "جاري الدخول..." : "تسجيل الدخول"}
+            </button>
+
+            <button
+              type="button"
+              className="app-btn app-btn-outline login-submit"
+              onClick={() => navigate("/advisor-login")}
+            >
+              تسجيل الدخول كمرشد
             </button>
           </form>
         </div>

@@ -54,6 +54,27 @@ export function loginMock() {
   });
 }
 
+// دخول المرشد (بنفس أسلوب loginMock: من غير تحقق)
+export function advisorLoginMock() {
+  return wait({
+    token: raw.auth.studentLoginResponse.accessToken,
+    advisor: { name: pr.advisor.nameAr, email: pr.email },
+  });
+}
+
+/* ---------- نسيت كلمة المرور (للمرشد) ---------- */
+// كود التأكيد الصحيح في وضع الـ mock
+const MOCK_RESET_CODE = "12345";
+
+export const forgotPasswordMock = () => wait({ ok: true });
+
+export function verifyResetCodeMock(code) {
+  if (code !== MOCK_RESET_CODE) return fail("كود التأكيد غير صحيح");
+  return wait({ ok: true });
+}
+
+export const resetPasswordMock = () => wait({ ok: true });
+
 export function studentLookupMock(nationalId) {
   if (nationalId !== pr.nationalNumber) return fail("لم يتم العثور على بيانات لهذا الرقم القومي");
   return wait({

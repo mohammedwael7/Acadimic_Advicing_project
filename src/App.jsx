@@ -1,9 +1,12 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
+import AdvisorLogin from "./pages/AdvisorLogin";
+import ForgotPassword from "./pages/ForgotPassword";
 import GetCode from "./pages/GetCode";
 import Dashboard from "./pages/Dashboard";
 import Placeholder from "./pages/Placeholder";
 import MainLayout from "./layouts/MainLayout";
+import AdvisorLayout from "./layouts/AdvisorLayout";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AcademicProfile from "./pages/AcademicProfile";
 import StudyPlan from "./pages/StudyPlan";
@@ -16,16 +19,20 @@ import MeetingSent from "./pages/MeetingSent";
 import GraduationProgress from "./pages/GraduationProgress";
 import Notifications from "./pages/Notifications";
 import Settings from "./pages/Settings";
+import AdvisorStudents from "./pages/advisor/Students";
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
+      <Route path="/advisor-login" element={<AdvisorLogin />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/get-code" element={<GetCode />} />
 
+      {/* صفحات الطالب */}
       <Route
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRole="student">
             <MainLayout />
           </ProtectedRoute>
         }
@@ -40,9 +47,25 @@ function App() {
         <Route path="/advising" element={<Advising />} />
         <Route path="/advising/request" element={<MeetingRequest />} />
         <Route path="/advising/sent" element={<MeetingSent />} />
-        <Route path="/advising" element={<Placeholder title="الإرشاد الأكاديمي" />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/settings" element={<Settings />} />
+      </Route>
+
+      {/* صفحات المرشد */}
+      <Route
+        path="/advisor"
+        element={
+          <ProtectedRoute allowedRole="advisor">
+            <AdvisorLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Navigate to="students" replace />} />
+        <Route path="dashboard" element={<Placeholder title="لوحة المرشد" />} />
+        <Route path="students" element={<AdvisorStudents />} />
+        <Route path="meetings" element={<Placeholder title="اللقاءات" />} />
+        <Route path="notifications" element={<Placeholder title="الإشعارات" />} />
+        <Route path="settings" element={<Placeholder title="الإعدادات" />} />
       </Route>
     </Routes>
   );

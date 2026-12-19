@@ -81,3 +81,16 @@
     margin-bottom: var(--space-24);
   }
 }
+.app-btn-outline {
+  background: #fff;
+  color: #0b3a5e;
+  border: 1px solid #0b3a5e;
+}
+
+.app-btn-outline:hover {
+  background: #f1f6fa;
+}
+
+.login-form .login-submit + .login-submit {
+  margin-top: 12px;
+}

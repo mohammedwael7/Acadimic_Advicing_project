@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "mode": "mock",
+    "advisorId": 7001
+  },
+  "students": [
+    {
+      "studentId": 5001,
+      "studentNumber": "76576548735476",
+      "fullNameAr": "مريم حاتم العشري",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 4,
+      "cumulativeGpa": 3.65,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5002,
+      "studentNumber": "76576548735513",
+      "fullNameAr": "أحمد محمود السيد",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 1.14,
+      "academicStanding": "WARNING"
+    },
+    {
+      "studentId": 5003,
+      "studentNumber": "76576548735550",
+      "fullNameAr": "سلمى علي إبراهيم",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 2,
+      "cumulativeGpa": 2.63,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5004,
+      "studentNumber": "76576548735587",
+      "fullNameAr": "عمر محمد حسن",
+      "program": {
+        "code": "SCI-CS-BSC",
+        "nameAr": "حاسب"
+      },
+      "academicLevel": 4,
+      "cumulativeGpa": 1.24,
+      "academicStanding": "WARNING"
+    },
+    {
+      "studentId": 5005,
+      "studentNumber": "76576548735624",
+      "fullNameAr": "ندى خالد عبد الله",
+      "program": {
+        "code": "SCI-CS-BSC",
+        "nameAr": "حاسب"
+      },
+      "academicLevel": 4,
+      "cumulativeGpa": 1.67,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5006,
+      "studentNumber": "76576548735661",
+      "fullNameAr": "يوسف أحمد محمود",
+      "program": {
+        "code": "SCI-CS-BSC",
+        "nameAr": "حاسب"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 3.32,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5007,
+      "studentNumber": "76576548735698",
+      "fullNameAr": "منة الله سامي فؤاد",
+      "program": {
+        "code": "SCI-CS-BSC",
+        "nameAr": "حاسب"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 2.77,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5008,
+      "studentNumber": "76576548735735",
+      "fullNameAr": "كريم عادل مصطفى",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 2.64,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5009,
+      "studentNumber": "76576548735772",
+      "fullNameAr": "هبة إسماعيل رشاد",
+      "program": {
+        "code": "SCI-CS-BSC",
+        "nameAr": "حاسب"
+      },
+      "academicLevel": 2,
+      "cumulativeGpa": 1.13,
+      "academicStanding": "WARNING"
+    },
+    {
+      "studentId": 5010,
+      "studentNumber": "76576548735809",
+      "fullNameAr": "آية طارق الشافعي",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 2.17,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5011,
+      "studentNumber": "76576548735846",
+      "fullNameAr": "محمود سامح فؤاد",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 1.86,
+      "academicStanding": "NEW"
+    },
+    {
+      "studentId": 5012,
+      "studentNumber": "76576548735883",
+      "fullNameAr": "فاطمة الزهراء كمال",
+      "program": {
+        "code": "SCI-CS-BSC",
+        "nameAr": "حاسب"
+      },
+      "academicLevel": 2,
+      "cumulativeGpa": 2.63,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5013,
+      "studentNumber": "76576548735920",
+      "fullNameAr": "مصطفى ياسر عبد الحميد",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 1.27,
+      "academicStanding": "WARNING"
+    },
+    {
+      "studentId": 5014,
+      "studentNumber": "76576548735957",
+      "fullNameAr": "رنا وليد الجندي",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 2,
+      "cumulativeGpa": 1.17,
+      "academicStanding": "WARNING"
+    },
+    {
+      "studentId": 5015,
+      "studentNumber": "76576548735994",
+      "fullNameAr": "إسراء محمد نبيل",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 4,
+      "cumulativeGpa": 2.91,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5016,
+      "studentNumber": "76576548736031",
+      "fullNameAr": "عبد الرحمن هشام",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 4,
+      "cumulativeGpa": 2.3,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5017,
+      "studentNumber": "76576548736068",
+      "fullNameAr": "جهاد أسامة عوض",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 2,
+      "cumulativeGpa": 1.84,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5018,
+      "studentNumber": "76576548736105",
+      "fullNameAr": "بسمة ناصر الدسوقي",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 3.18,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5019,
+      "studentNumber": "76576548736142",
+      "fullNameAr": "زياد أيمن البنا",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 4,
+      "cumulativeGpa": 1.84,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5020,
+      "studentNumber": "76576548736179",
+      "fullNameAr": "شيماء رضا عطية",
+      "program": {
+        "code": "SCI-MATH-BSC",
+        "nameAr": "رياضيات"
+      },
+      "academicLevel": 3,
+      "cumulativeGpa": 3.04,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5021,
+      "studentNumber": "76576548736216",
+      "fullNameAr": "محمد عصام الشرقاوي",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 3.74,
+      "academicStanding": "GOOD"
+    },
+    {
+      "studentId": 5022,
+      "studentNumber": "76576548736253",
+      "fullNameAr": "لمياء حسام الدين",
+      "program": {
+        "code": "SCI-STAT-BSC",
+        "nameAr": "إحصاء"
+      },
+      "academicLevel": 1,
+      "cumulativeGpa": 2.17,
+      "academicStanding": "NEW"
+    },
+    {
+      "studentId": 5023,
+      "studentNumber": "76576548736290",
+      "fullNameAr": "طارق فتحي سليم",
+      "program": {
+        "code": "SCI-CS-BSC",
+        "nameAr": "حاسب"
+      },
+      "academicLevel": 4,
+      "cumulativeGpa": 3.61,
+      "academicStanding": "GOOD"
+    }
+  ]
+}
